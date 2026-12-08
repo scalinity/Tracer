@@ -176,7 +176,7 @@ body[data-at="0"] .rail{opacity:0}
   .slide:has(.screen)>h2{grid-area:1/1/2/3}
   .slide:has(.screen)>.stage{grid-area:2/1;container-type:normal;display:block}
   .slide:has(.screen) .screen{width:100%}
-  .slide:has(.screen)>.plain{grid-area:2/2;margin-top:0;min-height:calc(var(--u)*33.41);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*2.6) calc(var(--u)*2.2) calc(var(--u)*2.2)}
+  .slide:has(.screen)>.plain{grid-area:2/2;margin-top:0;min-height:calc(var(--u)*59.4*9/16);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*2.6) calc(var(--u)*2.2) calc(var(--u)*2.2)}
   .plain .legend{grid-template-columns:1fr;row-gap:calc(var(--u)*1.9)}
   .legend span{grid-template-columns:1fr;row-gap:.5em;text-wrap:balance}
   .legend span::before{margin-top:0 !important;transform:scale(1.25);transform-origin:0 50%}
@@ -188,7 +188,7 @@ body[data-at="0"] .rail{opacity:0}
 .slide:has(.phone)>h2{grid-area:1/1}
 .slide:has(.phone)>.stage{grid-area:2/1}
 .slide:has(.phone)>.plain{grid-area:3/1}
-.phone{grid-area:1/2/4/3;align-self:center;height:var(--ph);width:calc((var(--ph) - var(--u)*1.6)*0.5571 + var(--u)*1.6);padding:calc(var(--u)*.8);border-radius:calc(var(--u)*3.3);
+.phone{grid-area:1/2/4/3;align-self:center;height:var(--ph);width:calc((var(--ph) - var(--u)*1.6)*390/702 + var(--u)*1.6);padding:calc(var(--u)*.8);border-radius:calc(var(--u)*3.3);
   background:#1d2437;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 calc(var(--u)*1.6) calc(var(--u)*5) calc(var(--u)*-1.6) #000;cursor:default}
 .glass{display:block;position:relative;width:100%;height:100%;border-radius:calc(var(--u)*2.5);overflow:hidden;background:#0c1417}
 .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
@@ -264,6 +264,7 @@ body[data-at="0"] .rail{opacity:0}
 .bar-row .lab{font:500 calc(var(--u)*2.4)/1.15 var(--ui);color:var(--lede)}
 .bar-row.top .lab{font-weight:600;color:var(--text)}
 .plot{display:flex;align-items:center;gap:calc(var(--u)*1.6)}
+/* 23.3 is the longest bar's value, so TracerNet's bar fills the row. */
 .bar{display:block;height:calc(var(--u)*4.6);width:calc(var(--v)/23.3*(100% - calc(var(--u)*12)));border-radius:calc(var(--u)*.5) calc(var(--u)*1.1) calc(var(--u)*1.1) calc(var(--u)*.5);background:var(--lift);transform-origin:0 50%}
 .bar-row.top .bar{background:var(--infer);box-shadow:0 0 calc(var(--u)*3) rgba(185,156,255,.35)}
 .bar-row.mid .bar{background:rgba(185,156,255,.22);box-shadow:inset 0 0 0 calc(var(--u)*.2) var(--infer)}
