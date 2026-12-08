@@ -30,8 +30,9 @@
   --u:min(1vw,1.78vh);
   --side:calc(var(--u)*6);
 }
-/* Keep in step with natural() in the script below. */
 @media (max-aspect-ratio: 4/5){ :root{ --u:min(1.85vw,1.05vh); --side:max(16px,calc(var(--u)*2.4)); } }
+/* A hidden ruler 100 units wide: the script reads the unit from it, so these rules stay its only source. */
+#unit{position:absolute;left:0;top:0;width:calc(var(--u)*100);height:0;visibility:hidden;pointer-events:none}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.4 var(--ui);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;overflow:hidden}
@@ -441,6 +442,7 @@ body.presenter .pnav{display:flex}
 </style>
 </head>
 <body>
+<i id="unit" aria-hidden="true"></i>
 
 <div class="chrome" aria-label="Slide controls">
   <button type="button" id="b-prev" aria-label="Previous slide">←</button>
@@ -961,11 +963,8 @@ body.presenter .pnav{display:flex}
     });
   });
 
-  /* The unit the stylesheet starts from: the same formulas as --u in :root and its tall-screen media query. */
-  function natural() {
-    if (window.matchMedia("(max-aspect-ratio: 4/5)").matches) return Math.min(window.innerWidth * 0.0185, window.innerHeight * 0.0105);
-    return Math.min(window.innerWidth / 100, window.innerHeight * 1.78 / 100);
-  }
+  /* The unit the stylesheet starts from, measured on the hidden ruler rather than worked out again here. */
+  function natural() { return document.getElementById("unit").getBoundingClientRect().width / 100; }
 
   /* Shrink a slide's type until it fits the screen; every size on a slide is a multiple of --u. */
   function fit(s) {

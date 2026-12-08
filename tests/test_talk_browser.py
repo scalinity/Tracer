@@ -79,7 +79,7 @@ const { chromium } = require(PLAYWRIGHT);
       await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
       slides.push(await page.evaluate(() => {
         const s = document.querySelector(".slide.on");
-        const natural = Math.min(innerWidth / 100, innerHeight * 1.78 / 100);
+        const natural = document.getElementById("unit").getBoundingClientRect().width / 100;
         const set = s.style.getPropertyValue("--u");
         const content = [...s.children].filter((c) => !c.matches(".foot, .notes-src"));
         const foot = s.querySelector(".foot");
