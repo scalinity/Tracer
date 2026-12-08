@@ -191,7 +191,7 @@ body[data-at="0"] .rail{opacity:0}
   background:#1d2437;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 calc(var(--u)*1.6) calc(var(--u)*5) calc(var(--u)*-1.6) #000;cursor:default}
 .glass{display:block;position:relative;width:100%;height:100%;border-radius:calc(var(--u)*2.5);overflow:hidden;background:#0c1417}
 .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.glass:has(.game.ready) .shot{visibility:hidden}
+@media screen{ .glass:has(.game.ready) .shot{visibility:hidden} }  /* print shows the picture, since it hides the game */
 .game{position:absolute;left:0;top:0;width:390px;height:702px;border:0;transform-origin:0 0;color-scheme:dark;background:#0c1417;opacity:0;transition:opacity .25s ease}
 .game.ready{opacity:1}
 .s5{display:grid;grid-template-columns:calc(var(--u)*20) minmax(0,1fr);column-gap:calc(var(--u)*3.2);row-gap:calc(var(--u)*1.3);align-content:center;align-items:center}
