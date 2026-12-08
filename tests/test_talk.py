@@ -136,7 +136,7 @@ def test_the_two_speakers_split_the_time_evenly_and_trade_often():
     Both parts are written out, so the words written are counted. Each section's stage direction gives its length
     too ("About 50 words"), and it has to be close to the words written.
     """
-    words, order = {"Daniel": 0, "Karissa": 0}, []
+    words, order, spoken = {"Daniel": 0, "Karissa": 0}, [], generator().spoken_words  # the page's own counter
     for n, lines in sorted(script_notes().items()):
         blocks, who = [], None
         for line in lines:
@@ -148,8 +148,7 @@ def test_the_two_speakers_split_the_time_evenly_and_trade_often():
                 stated = re.search(r"\[About (\d+) words", line)
                 if stated:
                     blocks[-1][2] = int(stated.group(1))
-                if not re.fullmatch(r"\[[^\]]*\]", line):
-                    blocks[-1][1] += len(re.sub(r"\[[^\]]*\]", " ", line).split())
+                blocks[-1][1] += spoken(line)
         for who, written, stated in blocks:
             assert stated, f"slide {n}: {who}'s section gives no word count"
             assert abs(written - stated) <= max(10, stated * 0.15), (n, who, written, stated)
