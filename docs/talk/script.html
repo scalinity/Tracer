@@ -7,13 +7,14 @@
 <meta name="description" content="Every line of the Tracer talk, CAI 5724, December 9, with each slide, its plain-terms line, the run of show and a talk clock. Built from docs/talk/README.md by scripts/build_talk_script.py; do not edit by hand.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%2363C4D3' stroke-width='2'/%3E%3C/svg%3E">
 <style>
-/* The deck's tokens (docs/talk/index.html). Cyan is the clock and the current beat; each speaker has a colour.
+/* The page's own palette, beside the deck's (docs/talk/index.html). Cyan is the clock and the current beat; each
+   speaker has a colour, the deck's own in the dark theme and darker ones that read on white in light and print.
    Dark is the default whatever the OS says; L or the button switches. Keys: S starts or resets the clock, L theme. */
 :root{ color-scheme:dark;
   --canvas:#0C1417; --panel:#111C20; --raised:#16242A; --hair:#22343A; --hair-soft:#1A2A2F;
   --ink:#E4EDEF; --ink-dim:#A8BEC4; --ink-mute:#7A939A;
   --observed:#63C4D3; --infer:#9D8DF1; --warn:#E3A33C; --alarm:#D05A4A; --ok:#69B08A;
-  --daniel:#63C4D3; --karissa:#E8A0C8;
+  --daniel:#a8b6dc; --karissa:#f4ecd8;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
@@ -155,9 +156,10 @@ strong{font-weight:650}
   .beat{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);column-gap:44px;align-items:start}
   .beat-head{grid-column:1;grid-row:1 / span 12;position:sticky;top:calc(var(--stick,53px) + 16px)}
   .beat > .block{grid-column:2}
-  .beat > .block:first-of-type{margin-top:0}
+  .beat-head + .block{margin-top:0}
 }
 .screen-label{color:var(--ink-dim);font-weight:600;margin-right:.35em}
+[data-filter="karissa"] #before{display:none}  /* the setup holds commands, and Karissa's view carries none */
 
 .block{margin-top:30px;padding-left:22px;border-left:2px solid var(--c)}
 .block .who{color:var(--c);margin-bottom:8px}
@@ -166,8 +168,6 @@ strong{font-weight:650}
 .line{max-width:62ch;color:var(--ink)}
 .line + .line{margin-top:.75em}
 .line.t-note{color:var(--ink-dim)}
-.line.point{font:400 clamp(19px,13px + .8vw,23px)/1.45 var(--sans)}
-.line.point + .line.point{margin-top:.45em}
 .sd{font-family:var(--sans);font-style:italic;font-weight:400;font-size:.7em;letter-spacing:0;color:var(--ink-mute)}
 p.line.sd{font:italic 400 15.5px/1.5 var(--sans)}
 .line + p.line.sd,p.line.sd + .line{margin-top:1em}
@@ -272,7 +272,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
   .after{padding:0;border:0;margin-top:14pt}
   .beat{display:grid;grid-template-columns:2.3in minmax(0,1fr);column-gap:14pt;align-items:start;padding:8pt 0 0;margin-top:12pt;border:0;border-top:1.5pt solid var(--ink)}
   .beat > .block{grid-column:2}
-  .beat > .block:first-of-type{margin-top:0}
+  .beat-head + .block{margin-top:0}
   .thumb{margin-top:5pt;max-width:none}
   .thumb img{border:.5pt solid #9A9A9A;border-radius:3pt}
   .plain-box{margin-top:5pt;max-width:none;padding:5pt 6pt;border:0;border-radius:2pt;background:#FFF4D6;font:400 9pt/1.4 var(--sans)}
@@ -320,7 +320,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     <button type="button" class="btn btn-primary t-ui" id="b-start" title="Start the clock (S)">Start</button>
     <button type="button" class="btn t-ui" id="b-reset" title="Reset the clock (S while it runs)">Reset</button>
     <p class="clock-read" id="clock-read"><span class="t-clock"><span id="elapsed">0:00</span> <span class="of">of 15:00</span></span> <span class="beat-left t-meta" id="beat-left">Press S or Start</span></p>
-    <button type="button" class="btn t-ui" id="b-follow" aria-pressed="true" title="Scroll to each beat as the clock reaches it">Follow</button>
+    <button type="button" class="btn t-ui" id="b-follow" aria-pressed="false" title="Scroll to each beat as the clock reaches it">Follow</button>
   </div>
   <div class="filter t-ui" role="group" aria-label="Show lines for">
     <button type="button" data-filter-btn="both" aria-pressed="true">Both</button>
@@ -378,7 +378,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">Before 0:00</span> <span class="slide-no">Slide 0</span></p>
 <h2 class="beat-name t-beat" id="beat-0-name">Title</h2>
 <p class="beat-who t-meta"><span class="room">The room is: settling in</span></p>
-<figure class="thumb"><img src="thumbs/slide-00.jpg" alt="Slide 0: Title" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-00.jpg" alt="Slide 0: Title" width="640" height="360" decoding="async"></figure>
 <p class="screen t-small"><span class="screen-label">On screen</span> Tracer, with a scan dot and a dotted line running off into silence. Tracer warns the lab when a specimen goes quiet. Daniel Escalante and Karissa Kocourek, CAI 5724, December 9. Under the title, a strip of the talk's beats in order, each as long as its minutes and colored by its speaker, so the even split shows at a glance.</p>
 </header>
 <div class="block notes">
@@ -393,7 +393,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">0:00 to 1:00</span> <span class="slide-no">Slide 1</span></p>
 <h2 class="beat-name t-beat" id="beat-1-name">A specimen goes silent</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Karissa">Karissa</span></span><span class="room">The room is: voting with hands</span></p>
-<figure class="thumb"><img src="thumbs/slide-01.jpg" alt="Slide 1: A specimen goes silent" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-01.jpg" alt="Slide 1: A specimen goes silent" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> A tube is scanned when it leaves the patient and again when the lab gets it. In between, nobody knows where it is.</p>
 <p class="screen t-small"><span class="screen-label">On screen</span> &quot;A specimen goes silent.&quot; When would you start to worry? A collection scan, a dotted silence marked at 15 minutes, 30 minutes and 1 hour, and an empty circle where the receipt scan should be.</p>
 </header>
@@ -412,7 +412,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">1:00 to 1:50</span> <span class="slide-no">Slide 2</span></p>
 <h2 class="beat-name t-beat" id="beat-2-name">Why it matters</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Karissa">Karissa</span></span><span class="room">The room is: listening</span></p>
-<figure class="thumb"><img src="thumbs/slide-02.jpg" alt="Slide 2: Why it matters" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-02.jpg" alt="Slide 2: Why it matters" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> If urine sits out too long, bacteria keep growing and the result can't be trusted. The patient has to give a new sample.</p>
 <p class="screen t-small"><span class="screen-label">On screen</span> &quot;Every specimen is on a clock.&quot; 60 minutes for unpreserved urine at room temperature, drawn as a bar that runs out at a red line. Missed means collecting it again. 62% of lab errors happen before testing. Source: the IDSA and ASM guides and one stat laboratory's audit.</p>
 </header>
@@ -429,7 +429,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">1:50 to 2:40</span> <span class="slide-no">Slide 3</span></p>
 <h2 class="beat-name t-beat" id="beat-3-name">What Tracer does</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Daniel">Daniel</span></span><span class="room">The room is: listening</span></p>
-<figure class="thumb"><img src="thumbs/slide-03.jpg" alt="Slide 3: What Tracer does" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-03.jpg" alt="Slide 3: What Tracer does" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> Tracer is an early-warning system. It uses only the scans a lab already has, and flags late tubes while there is still time to find them.</p>
 <p class="screen t-small"><span class="screen-label">On screen</span> &quot;Every 5 minutes, Tracer asks three questions.&quot; Three pictures: will it miss its deadline (silence running past where trips like it usually arrive), where is it likely (three places, the likeliest drawn largest), who should go look (an alert bell).</p>
 </header>
@@ -446,16 +446,16 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">2:40 to 3:40</span> <span class="slide-no">Slide 4</span></p>
 <h2 class="beat-name t-beat" id="beat-4-name">Watch it work</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Daniel">Daniel</span></span><span class="room">The room is: watching</span></p>
-<figure class="thumb"><img src="thumbs/slide-04.jpg" alt="Slide 4: Watch it work" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-04.jpg" alt="Slide 4: Watch it work" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> The white capsule is the real tube. The glow is Tracer's best guess of where it is. The bar is the risk that it arrives too late.</p>
 <p class="screen t-small"><span class="screen-label">On screen</span> &quot;Watch Tracer catch a stalled tube.&quot; A one-minute video of the 3D demo plays inside the slide: the stalled tube, its alert at 25 minutes, and 95 minutes of warning.</p>
 </header>
 <div class="block" data-who="Daniel">
 <p class="who t-label">Daniel</p>
 <p class="line">Here's one specimen in our 3D demo. The white capsule is where the tube really is. The glow is where Tracer thinks it is, because Tracer never sees the tube itself. The clock at the bottom counts minutes since it left the ward, and the bar is the risk that it misses its two-hour deadline.</p>
-<p class="line sd">[Point at the bar as it climbs.]</p>
+<p class="line sd">[Point at the bar as it climbs. The alert fires about 27 seconds in; say the next part once it shows.]</p>
 <p class="line">The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes of silence the risk crosses the line, and Tracer raises the alert: check the tube station. That's ninety-five minutes before the deadline. Someone finds it, and it's scanned in at sixty-eight minutes, well inside its window. That alert is TracerNet's own, on synthetic data.</p>
-<p class="line sd">[About 115 words. The video starts by itself when the slide opens: the alert fires about 27 seconds in, and the end card shows at about 51 seconds and holds on its last frame.]</p>
+<p class="line sd">[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame.]</p>
 </div>
 </section>
 
@@ -465,14 +465,14 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">3:40 to 6:10</span> <span class="slide-no">Slide 5</span> <span class="tag-hands">Hands-on</span></p>
 <h2 class="beat-name t-beat" id="beat-5-name">Beat Tracer</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Daniel">Daniel</span>, then <span class="chip" data-chip="Karissa">Karissa</span></span><span class="room">The room is: playing on phones</span></p>
-<figure class="thumb"><img src="thumbs/slide-05.jpg" alt="Slide 5: Beat Tracer" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-05.jpg" alt="Slide 5: Beat Tracer" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> Six tubes leave. One will be late. Spot it before the computer does. Too early and you may pick wrong; too late and there's no warning.</p>
-<p class="screen t-small"><span class="screen-label">On screen</span> &quot;Beat Tracer.&quot; The QR code for the seeded game, so everyone plays the same rounds, and the rule in one line: One will be late. Tap it before Tracer does. Beside it, the game itself, live inside the slide, which Daniel plays on the shared screen.</p>
+<p class="screen t-small"><span class="screen-label">On screen</span> &quot;Beat Tracer.&quot; The QR code for the seeded game, so everyone plays the same rounds, and the rule in one line: One will be late. Tap it before Tracer does. Beside it, the game itself, live inside the slide, which Daniel plays on the shared screen. Daniel's copy plays other rounds than the room's, so the shared screen never gives away which tube is late.</p>
 </header>
 <div class="block" data-who="Daniel">
 <p class="who t-label">Daniel</p>
 <p class="line">Now you get to compete with it. Scan this code; everyone gets the same rounds. Each round, six specimens leave, and one will be late. Tap it before Tracer does. You get one tap a round. Tap too early and you may pick the wrong one. Wait too long, and you've given no warning. I'll play along up here. Go.</p>
-<p class="line sd">[About 60 words. Play two rounds on the slide, about a minute and a half. Click the slide outside the game, or press the right arrow, to move on.]</p>
+<p class="line sd">[About 60 words. Play two rounds on the slide, about a minute and a half.]</p>
 </div>
 <div class="block" data-who="Karissa">
 <p class="who t-label">Karissa</p>
@@ -481,7 +481,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="line">What made you call it?</p>
 <p class="line sd">[Take one answer.]</p>
 <p class="line">That's the idea: the silence itself is telling you something. To teach a model to read that silence, we needed data that doesn't exist yet.</p>
-<p class="line sd">[About 55 words plus one answer from the room.]</p>
+<p class="line sd">[About 55 words plus one answer from the room. Then Daniel moves on with the right arrow.]</p>
 </div>
 </section>
 
@@ -491,7 +491,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">6:10 to 7:10</span> <span class="slide-no">Slide 6</span></p>
 <h2 class="beat-name t-beat" id="beat-6-name">The v2 lab weeks</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Karissa">Karissa</span></span><span class="room">The room is: listening</span></p>
-<figure class="thumb"><img src="thumbs/slide-06.jpg" alt="Slide 6: The v2 lab weeks" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-06.jpg" alt="Slide 6: The v2 lab weeks" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> Like a flight simulator for a lab. AI described thousands of different hospitals and bad days; our code played out every specimen, minute by minute.</p>
 <p class="screen t-small"><span class="screen-label">On screen</span> &quot;We simulated 8,547 weeks of hospital labs.&quot; A pipeline in three steps: an AI model writes a lab week (hospital type, routes, staffing, what goes wrong), our simulator plays out every specimen, and out come the scans and the hidden truth. Eight kinds of hospital, and four kinds of week: normal, stressed, disrupted and rare edge cases.</p>
 </header>
@@ -508,7 +508,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">7:10 to 8:10</span> <span class="slide-no">Slide 7</span></p>
 <h2 class="beat-name t-beat" id="beat-7-name">How TracerNet works</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Daniel">Daniel</span></span><span class="room">The room is: listening</span></p>
-<figure class="thumb"><img src="thumbs/slide-07.jpg" alt="Slide 7: How TracerNet works" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-07.jpg" alt="Slide 7: How TracerNet works" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> Like a traffic app: it can't see your car, but if every car that left with you has arrived and yours hasn't, something's wrong.</p>
 <p class="screen t-small"><span class="screen-label">On screen</span> &quot;TracerNet reads the whole lab.&quot; Four inputs flow into one network: this specimen (its type, deadline and silence), the lab's last 3 hours in 5-minute steps, up to 16 specimens that left with it, and how this lab's trips usually go. Out comes a forecast of when the receipt scan will come, including never; the share after the deadline is the risk.</p>
 </header>
@@ -525,7 +525,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">8:10 to 8:55</span> <span class="slide-no">Slide 8</span></p>
 <h2 class="beat-name t-beat" id="beat-8-name">A fair test</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Karissa">Karissa</span></span><span class="room">The room is: listening</span></p>
-<figure class="thumb"><img src="thumbs/slide-08.jpg" alt="Slide 8: A fair test" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-08.jpg" alt="Slide 8: A fair test" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> Like a clinical trial that registers its goal before it enrolls anyone: no moving the goalposts after seeing the results.</p>
 <p class="screen t-small"><span class="screen-label">On screen</span> &quot;We wrote the test before we ran it.&quot; A timeline: the first rule could not tell any method apart; the second rule written down; 776 new lab weeks made; scored once; passed.</p>
 </header>
@@ -542,7 +542,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">8:55 to 9:55</span> <span class="slide-no">Slide 9</span></p>
 <h2 class="beat-name t-beat" id="beat-9-name">Does it work</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Daniel">Daniel</span></span><span class="room">The room is: listening</span></p>
-<figure class="thumb"><img src="thumbs/slide-09.jpg" alt="Slide 9: Does it work" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-09.jpg" alt="Slide 9: Does it work" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> A late tube got about 23 minutes of heads-up from TracerNet, against under 8 from a simple timer. That is time to go and find it.</p>
 <p class="screen t-small"><span class="screen-label">On screen</span> &quot;TracerNet gives the most warning.&quot; One chart: minutes of warning per late specimen, at 6 alerts a shift. TracerNet 23.3, our survival model 13.6, a simple deadline rule 7.6. 776 fresh synthetic lab weeks, scored once.</p>
 </header>
@@ -559,7 +559,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">9:55 to 10:55</span> <span class="slide-no">Slide 10</span></p>
 <h2 class="beat-name t-beat" id="beat-10-name">Limits</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Karissa">Karissa</span></span><span class="room">The room is: listening</span></p>
-<figure class="thumb"><img src="thumbs/slide-10.jpg" alt="Slide 10: Limits" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-10.jpg" alt="Slide 10: Limits" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> It works on practice data. Before any lab relies on it, it has to be checked on that lab's own specimens.</p>
 <p class="screen t-small"><span class="screen-label">On screen</span> &quot;What Tracer cannot tell you yet.&quot; Four limits side by side: synthetic data, no clinical review; blind to leaks and wrong labels; about half the alerts are false; 10 of 44 policy rows are assumptions. Next: a real lab's scan log.</p>
 </header>
@@ -576,7 +576,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">10:55 to 11:40</span> <span class="slide-no">Slide 11</span></p>
 <h2 class="beat-name t-beat" id="beat-11-name">What we would tell a lab</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Daniel">Daniel</span>, then <span class="chip" data-chip="Karissa">Karissa</span></span><span class="room">The room is: listening</span></p>
-<figure class="thumb"><img src="thumbs/slide-11.jpg" alt="Slide 11: What we would tell a lab" width="640" height="360" loading="lazy" decoding="async"></figure>
+<figure class="thumb"><img src="thumbs/slide-11.jpg" alt="Slide 11: What we would tell a lab" width="640" height="360" decoding="async"></figure>
 <p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> Tracer turns &quot;we don't know where it is&quot; into an early heads-up. The next step is proving it on a real lab's data.</p>
 <p class="screen t-small"><span class="screen-label">On screen</span> &quot;What we would tell a lab.&quot; Two take-home lines, one under each speaker's name, and the limits in one line beneath them.</p>
 </header>
@@ -598,8 +598,8 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="beat-meta t-meta"><span class="window">11:40 to 15:00</span> <span class="slide-no">Slide 12</span></p>
 <h2 class="beat-name t-beat" id="beat-12-name">Questions</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Daniel">Daniel</span> and <span class="chip" data-chip="Karissa">Karissa</span></span><span class="room">The room is: asking</span></p>
-<figure class="thumb"><img src="thumbs/slide-12.jpg" alt="Slide 12: Questions" width="640" height="360" loading="lazy" decoding="async"></figure>
-<p class="screen t-small"><span class="screen-label">On screen</span> &quot;Questions?&quot; The phone page's QR code, and three addresses: try it (the phone page), read it (the short explainer), code (the repository).</p>
+<figure class="thumb"><img src="thumbs/slide-12.jpg" alt="Slide 12: Questions" width="640" height="360" decoding="async"></figure>
+<p class="screen t-small"><span class="screen-label">On screen</span> &quot;Questions?&quot; Under it, the title's sentence again: Tracer warns the lab when a specimen goes quiet. The phone page's QR code, and three addresses: scan to try it (the phone page), read it (the short explainer), code (the repository).</p>
 </header>
 <div class="block notes">
 <p class="who t-label">Notes</p>
@@ -618,7 +618,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 </li>
 <li class="answer" data-who="Daniel" id="answer-2">
 <div class="q-row"><p class="q t-question"><span class="q-num t-num">2</span> Why not just alert on everything after 30 minutes?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
-<p class="a t-answer">That's close to the simple rule we compared against. It ignores the window, and the windows in our table run from 60 minutes for unpreserved urine to days for a swab in transport medium, so one time limit is too late for some and far too early for others.</p>
+<p class="a t-answer">One time limit can't fit every specimen: the windows in our table run from 60 minutes for unpreserved urine to days for a swab in transport medium. Even our simple deadline rule waits a fixed share of each specimen's own window, and TracerNet gave about three times its warning.</p>
 </li>
 <li class="answer" data-who="Karissa" id="answer-3">
 <div class="q-row"><p class="q t-question"><span class="q-num t-num">3</span> What would someone actually do with an alert?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
@@ -710,19 +710,23 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <tr><td>14</td><td>Questions. Stop at 15:00 even mid-question, and offer to talk after.</td></tr>
 </tbody>
 </table></div>
-<p class="prose">If the talk runs long, cut in this order: the second Beat Tracer round (Daniel plays one round, then Karissa asks for hands), then the answer from the room in the debrief, then Daniel's sentence on one alert a shift on slide 9. Never cut the result chart or the limits.</p>
+<p class="prose">If the talk runs long, cut in this order: the second Beat Tracer round (Daniel plays one round, then Karissa asks for hands), then the answer from the room in the debrief, then Daniel's sentence on one alert a shift on slide 9, then Daniel's last sentence on slide 11 (&quot;And it runs on the scans a lab already has.&quot;), which slide 3 already said. Never cut the result chart or the limits.</p>
 </section>
 
 <section class="after" id="before" aria-labelledby="before-h">
 <h2 class="t-h2" id="before-h">Before the talk</h2>
 <p class="prose">The slides run on the M5, whose screen is shared. The script is read from a second laptop, the M1. Nothing on the M5 changes window during the talk.</p>
 <ol class="list">
-<li>On the M5, open the slides in a Chrome window with no toolbar: <code>open -na &quot;Google Chrome&quot; --args --app=https://scalinity.github.io/Tracer/talk/</code>. Press <strong>F</strong> for full screen, then share that screen.</li>
-<li>Step through all thirteen slides once before class, so the video and the game have loaded, then press <strong>Home</strong> to go back to the title.</li>
-<li>On the M1, open the script: <a class="url" href="https://scalinity.github.io/Tracer/talk/script.html">https://scalinity.github.io/Tracer/talk/script.html</a>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker advances by the slide numbers in the script.</li>
+<li>Turn on Do Not Disturb on both laptops.</li>
+<li>On the M5, open the slides in a Chrome window with no toolbar: <code>open -na &quot;Google Chrome&quot; --args --app=https://scalinity.github.io/Tracer/talk/</code>. Press <strong>Cmd-0</strong>, since Chrome remembers a zoom level for each site, then <strong>F</strong> for full screen.</li>
+<li>Share the M5's whole screen at its own resolution, not mirrored to 1080p, so the small labels inside the slide 4 video stay readable. After the share starts, come back to the slides with <strong>Cmd-Tab</strong>, not a click, since a click moves to the next slide. Until then the arrows and the clicker go to the sharing app, so check that the right and left arrows move the slides.</li>
+<li>Step through all thirteen slides once, so the video and the game have loaded, then press <strong>Home</strong> to go back to the title. Home also puts the game back to its first round if anyone played it. A reload (<strong>Cmd-R</strong>) after this drops what was loaded, so step through again after one.</li>
+<li>Try the clicker both ways. On many clickers the start or stop button sends F5 or Esc, which leaves full screen; if that happens, press <strong>F</strong>.</li>
+<li>On the M1, open the script: <a class="url" href="https://scalinity.github.io/Tracer/talk/script.html">https://scalinity.github.io/Tracer/talk/script.html</a>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker keeps their place by the slide numbers in the script. The script's <strong>Follow</strong> button, off at first, scrolls to each beat as the talk clock reaches it.</li>
 </ol>
-<p class="prose">Slide keys: right arrow, space, Page Down or click for next; left arrow or Page Up for back; <strong>Home</strong> and <strong>End</strong> for the first and last slide; <strong>F</strong> full screen; <strong>N</strong> notes on this screen (for rehearsal, not for the shared screen); <strong>S</strong> starts or resets the talk clock; <strong>P</strong> a presenter window with the notes and the clock; the number keys 0 to 9 jump to slides 0 to 9. A slide clicker that sends Page Down and Page Up works too.</p>
-<p class="prose">Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on.</p>
+<p class="prose">Daniel advances every slide from the M5, with the clicker or the right arrow: at the last sentence of each beat, and on Karissa's slides at Karissa's last sentence. Daniel moves to slide 1 as Karissa says &quot;Good afternoon.&quot;</p>
+<p class="prose">Slide keys: right arrow, space, Page Down or a click for next (on slide 5 a click belongs to the game, so use the right arrow there); left arrow or Page Up for back; <strong>Home</strong> and <strong>End</strong> for the first and last slide; <strong>F</strong> full screen; <strong>N</strong> notes on this screen and <strong>P</strong> a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; <strong>S</strong> starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9; for 10 and 11, press <strong>End</strong> for slide 12, then the left arrow. A slide clicker that sends Page Down and Page Up works too.</p>
+<p class="prose">Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On a laptop the slides keep the whole video in memory once it has loaded, a few seconds after they open, so a network that drops mid-talk cannot stop it. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on.</p>
 <p class="prose">The backups: the phone hotspot, and an offline copy of <code>docs/</code> on the M5. The slides and the video open straight from disk, but the live game needs a server, so serve the copy first and open <a class="url" href="http://localhost:8000/talk/">http://localhost:8000/talk/</a>:</p>
 <pre class="code"><code data-lang="sh">cd docs &amp;&amp; python3 -m http.server 8000</code></pre>
 </section>
@@ -757,7 +761,8 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     if (c.since !== null && (typeof c.since !== "number" || !isFinite(c.since))) return null;
     return { acc: c.acc, since: c.since };
   }
-  var follow = true, current = -1;
+  /* Follow starts off: a reader mid-sentence is never moved by the clock, which runs ahead of or behind the talk. */
+  var follow = false, current = -1;
   var $ = function (id) { return document.getElementById(id); };
 
   function secs(t) { if (!t) return null; var p = t.split(":"); return +p[0] * 60 + +p[1]; }
@@ -844,9 +849,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     var spoken = Array.prototype.filter.call(block.querySelectorAll(".line"), function (p) { return !p.classList.contains("sd"); });
     if (!spoken.length) return;
     var text = spoken[spoken.length - 1].textContent.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim();
-    var point = spoken[spoken.length - 1].classList.contains("point");
-    var m = point ? null : text.match(/[^.?!]*[.?!]+["'”’)]*$/);
-    if (point) text = "her last point, " + text.replace(/^\d+\.\s*/, "");
+    var m = text.match(/[^.?!]*[.?!]+["'”’)]*$/);
     var cue = document.createElement("p"), who = document.createElement("span");
     cue.className = "cue";
     who.className = "cue-who";

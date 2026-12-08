@@ -562,18 +562,18 @@ ol.todo .due { color: var(--alert); font-size: .9rem; white-space: nowrap; }
   </table></div>
   </div></details>
   <details class="more" id="karissa"><summary><span>More detail: <b>Karissa's policy table</b></span></summary><div class="more-body">
-  <p>Karissa Kocourek is a clinical microbiology scientist. She wrote the policy table that every part of Tracer runs on, owns clinical review, and gives the clinical half of the talk.</p>
+  <p>Karissa Kocourek is a clinical microbiology scientist who wrote the policy table that every part of Tracer runs on, owns clinical review, and gives the clinical half of the talk.</p>
   <h3>The policy table</h3>
-  <p>44 rows across the five specimen families in scope (urine, body fluid, bronchoalveolar lavage, culture swabs, tissue) and their tests. Each row holds the stability window in minutes, where the clock stops, the urgency tier, transport temperature, preservative, whether a stain is needed, rejection criteria, and the source. Karissa checked 30 rows against a published source herself and initialed them: most cite the IDSA and ASM 2024 guide to microbiology specimen collection, by table, and the eSwab rows cite Copan's instructions for use. Every row runs the clock from collection to receipt in the lab.</p>
+  <p>44 rows across the five specimen families in scope (urine, body fluid, bronchoalveolar lavage, culture swabs, tissue) and their tests. Each row holds the stability window in minutes, where the clock stops, the urgency tier, transport temperature, preservative, whether a stain is needed, rejection criteria, and the source. Karissa checked 30 rows against a published source and initialed them: most cite the IDSA and ASM 2024 guide to microbiology specimen collection, by table, and the eSwab rows cite Copan's instructions for use. Every row runs the clock from collection to receipt in the lab.</p>
   <h3>How it drives the system</h3>
   <ul>
     <li><strong>It defines a miss.</strong> A specimen not received within its window is a breach. That is the label the test scores against.</li>
     <li><strong>It sets each specimen's deadline.</strong> The window is the deadline in the risk formula, so the same 40 minutes of silence means far more for urine (60 minutes) than for a swab (24 hours).</li>
     <li><strong>It sets urgency.</strong> The tier becomes the alert weight: tissue and lavage cannot be collected again, so they alert sooner.</li>
     <li><strong>It settles multi-test specimens.</strong> A specimen with several tests takes the shortest window among them.</li>
-    <li><strong>It is locked to the results.</strong> Every result carries a fingerprint of the table, and scoring refuses one that does not match, so no number can drift away from her table unnoticed.</li>
+    <li><strong>It is locked to the results.</strong> Every result carries a fingerprint of the table, and scoring refuses one that does not match, so no number can drift away from Karissa's table unnoticed.</li>
   </ul>
-  <p>The fairest credit is in the results: most of Tracer's gain over the plan's simple rule comes from using the window, and the window is hers. A rule built on her windows alone gets 45 minutes of warning where the plan's rule gets 30.</p>
+  <p>The fairest credit is in the results: most of Tracer's gain over the plan's simple rule comes from using the window, and the window is Karissa's. A rule built on those windows alone gets 45 minutes of warning where the plan's rule gets 30.</p>
   <h3>Rows still marked assumed</h3>
   <p>10 of the 44 rows have no published source for their window yet. They are labeled assumed everywhere and never called sourced.</p>
   <div class="tablewrap"><table>
@@ -657,8 +657,8 @@ ol.todo .due { color: var(--alert); font-size: .9rem; white-space: nowrap; }
 <section id="left" aria-labelledby="left-h">
   <h2 id="left-h">What's left</h2>
   <ol class="todo">
-    <li><span><span class="owner">Karissa</span>Read her written lines in <a href="https://scalinity.github.io/Tracer/talk/script.html?who=karissa">her part of the script</a> and change any wording to her own.</span><span class="due">Before Dec 9</span></li>
-    <li><span><span class="owner">Daniel</span>Practice the result slide, "TracerNet wins".</span><span class="due">By Dec 6</span></li>
+    <li><span><span class="owner">Karissa</span>Read the lines in <a href="https://scalinity.github.io/Tracer/talk/script.html?who=karissa">Karissa's part of the script</a> and reword anything that doesn't sound natural to say.</span><span class="due">Before Dec 9</span></li>
+    <li><span><span class="owner">Daniel</span>Practice the result slide, "TracerNet gives the most warning."</span><span class="due">By Dec 6</span></li>
     <li><span><span class="owner">Both</span>Check the 3D demo, now on TracerNet's alerts, for one full loop on the laptop we present from (it works the GPU hard), and the phone page at phone width.</span><span class="due">By Dec 6</span></li>
     <li><span><span class="owner">Both</span>Rehearse the full 15-minute talk at least once.</span><span class="due">By Dec 6</span></li>
     <li><span><span class="owner">Both</span>Freeze everything, then present.</span><span class="due">Freeze Dec 6, present Dec 9</span></li>
@@ -770,7 +770,7 @@ ol.todo .due { color: var(--alert); font-size: .9rem; white-space: nowrap; }
     <a href="https://scalinity.github.io/Tracer/demo/?seed=18#beat"><b>Beat Tracer, seed 18</b><span>The room's three rounds</span></a>
     <a href="https://scalinity.github.io/Tracer/demo/play/"><b>3D demo</b><span>Plays by itself</span></a>
     <a href="https://scalinity.github.io/Tracer/talk/"><b>Slides</b><span>scalinity.github.io/Tracer/talk/</span></a>
-    <a href="https://scalinity.github.io/Tracer/talk/script.html?who=karissa"><b>Karissa's part</b><span>Her lines, in order</span></a>
+    <a href="https://scalinity.github.io/Tracer/talk/script.html?who=karissa"><b>Karissa's part</b><span>Karissa's lines, in order</span></a>
     <a href="https://github.com/scalinity/Tracer"><b>Code and data</b><span>github.com/scalinity/Tracer</span></a>
   </div>
 </section>

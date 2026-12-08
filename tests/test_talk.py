@@ -64,7 +64,7 @@ class Slides(HTMLParser):
             self._in_notes = True
         if self._in_notes and tag == "p":
             self._p = []
-        for key in ("href", "src"):
+        for key in ("href", "src", "data-src", "poster"):
             if a.get(key):
                 self.links.append(a[key])
 
@@ -104,27 +104,49 @@ def test_the_run_of_show_runs_its_length_with_no_gap():
     assert f"It runs {LENGTH}" in SCRIPT, "the script must say how long the talk runs"
     for a, b in zip(timed, timed[1:]):
         assert a["data-end"] == b["data-start"], (a["data-beat"], b["data-beat"])
-    for d in timed:
-        assert f"{d['data-start']} to {d['data-end']}" in SCRIPT, d["data-beat"]
+    for n, s in enumerate(parsed().slides):
+        d = s["data"]
+        if d.get("data-start"):
+            heading = re.search(rf"^### Slide {n} · .*$", SCRIPT, flags=re.M)
+            assert heading and f"· {d['data-start']} to {d['data-end']} ·" in heading.group(0), (n, d["data-beat"])
     hands_on = sum(secs(d["data-end"]) - secs(d["data-start"]) for d in timed if d.get("data-hands"))
     assert hands_on == 150  # Beat Tracer, 2:30
 
 
 def test_every_local_link_on_the_slides_exists():
-    for link in parsed().links:
+    """Links, images, the video and its poster, the game's frame and every url() in the slides' stylesheet."""
+    css = re.findall(r"url\(\s*['\"]?([^'\")\s]+)", DECK.split("</style>")[0])
+    assert css, "the stylesheet's fonts should be found"
+    for link in parsed().links + css:
         if link.startswith(("http", "data:", "#")):
             continue
         path = link.split("#")[0].split("?")[0]
         if path:
-            assert (TALK / path).resolve().is_file(), link
+            target = (TALK / path).resolve()
+            assert (target / "index.html" if target.is_dir() else target).is_file(), link
 
 
-def test_the_slides_that_show_the_demo_or_its_numbers_say_it_is_synthetic():
-    for chunk in re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S):
-        visible = chunk.split("<aside")[0]
-        demo = re.search(r'(href|src)="\.\./demo/(?!exhibit)', visible) is not None
-        if demo or "min</span>" in visible:
-            assert "Synthetic data, no clinical review" in visible, plain(visible)[:60]
+def test_the_title_strip_is_the_run_of_show():
+    """The strip on slide 0 is drawn from fixed lengths; it must match the slides' times and speakers."""
+    slides = parsed().slides
+    timed = [s["data"] for s in slides if s["data"].get("data-start")]
+    tone = lambda who: "dk" if ("Both" in who or ("Daniel" in who and "Karissa" in who)) else ("k" if "Karissa" in who else "d")
+    title = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)[0]
+    segs = [(cls, int(t)) for cls, t in re.findall(r'<i class="(k|d|dk)" style="--t:(\d+)"', title)]
+    assert segs == [(tone(d["data-who"]), secs(d["data-end"]) - secs(d["data-start"])) for d in timed]
+    for group in re.findall(r'<li style="--t:(\d+)">(.*?)</li>', title, flags=re.S):
+        assert int(group[0]) == sum(int(t) for t in re.findall(r'--t:(\d+)', group[1])), group
+
+
+def test_slides_4_to_12_say_in_their_footer_that_the_data_is_synthetic():
+    """Every slide from the demo on shows the demo or its numbers, and its footer says so; the ones before do not."""
+    chunks = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)
+    assert len(chunks) == SLIDES
+    for n, chunk in enumerate(chunks):
+        foot = re.search(r'<div class="foot">(.*?)</div>', chunk, flags=re.S)
+        assert foot, f"slide {n} has no footer"
+        caveat = '<span class="caveat">Synthetic data, no clinical review.</span>' in foot.group(1)
+        assert caveat == (n >= 4), f"slide {n}: the synthetic-data caveat should be {'on' if n >= 4 else 'off'}"
 
 
 def test_the_two_speakers_split_the_time_evenly_and_trade_often():
@@ -133,7 +155,7 @@ def test_the_two_speakers_split_the_time_evenly_and_trade_often():
     Both parts are written out, so the words written are counted. Each section's stage direction gives its length
     too ("About 50 words"), and it has to be close to the words written.
     """
-    words, order = {"Daniel": 0, "Karissa": 0}, []
+    words, order, spoken = {"Daniel": 0, "Karissa": 0}, [], generator().spoken_words  # the page's own counter
     for n, lines in sorted(script_notes().items()):
         blocks, who = [], None
         for line in lines:
@@ -142,11 +164,10 @@ def test_the_two_speakers_split_the_time_evenly_and_trade_often():
                 order.append(who)
                 blocks.append([who, 0, None])
             elif who:
-                stated = re.search(r"\[(?:In her own words, about|About) (\d+) words", line)
+                stated = re.search(r"\[About (\d+) words", line)
                 if stated:
                     blocks[-1][2] = int(stated.group(1))
-                if not re.fullmatch(r"\[[^\]]*\]", line):
-                    blocks[-1][1] += len(re.sub(r"\[[^\]]*\]", " ", line).split())
+                blocks[-1][1] += spoken(line)
         for who, written, stated in blocks:
             assert stated, f"slide {n}: {who}'s section gives no word count"
             assert abs(written - stated) <= max(10, stated * 0.15), (n, who, written, stated)
@@ -156,6 +177,18 @@ def test_the_two_speakers_split_the_time_evenly_and_trade_often():
     assert "changes speaker eight times" in SCRIPT
     for who in words:
         assert f"{words[who]} words for {who}" in SCRIPT or f"{words[who]} for {who}" in SCRIPT, (who, words[who])
+
+
+def test_a_speakers_time_never_reads_sixty_seconds():
+    duration = generator().duration
+    assert [duration(n) for n in (0, 129, 130, 519, 569, 580)] == ["0:00", "1:00", "1:00", "4:00", "4:23", "4:28"]
+
+
+def test_a_script_without_one_speakers_lines_is_refused():
+    import pytest
+
+    with pytest.raises(ValueError, match="Karissa has no lines"):
+        generator().render(re.sub(r"\*\*Karissa:\*\*", "**Daniel:**", SCRIPT))
 
 
 def test_both_parts_are_written_out():
@@ -184,7 +217,7 @@ def test_every_explaining_slide_says_it_in_plain_terms():
     assert sorted(lines) == list(range(1, 12)), sorted(lines)
     chunks = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)
     for n, chunk in enumerate(chunks):
-        band = re.search(r'<div class="plain">(.*?)</div>', chunk, flags=re.S)
+        band = re.search(r'<div class="plain">(.*?)</div>\s*<div class="foot">', chunk, flags=re.S)
         if n in lines:
             assert band, f"slide {n} has no plain-terms band"
             assert lines[n] in plain(band.group(1)), (n, lines[n], plain(band.group(1)))
@@ -199,7 +232,8 @@ def words(text: str) -> int:
 def on_screen(chunk: str) -> str:
     """A slide's visible text, SVG labels included: no notes, no footer caveat, no alt or aria text."""
     chunk = re.sub(r"<aside.*?</aside>", " ", chunk, flags=re.S)
-    chunk = re.sub(r'<div class="(?:foot|plain)">.*?</div>', " ", chunk, flags=re.S)
+    chunk = re.sub(r'<div class="plain">.*?</div>(?=\s*<div class="foot">)', " ", chunk, flags=re.S)
+    chunk = re.sub(r'<div class="foot">.*?</div>', " ", chunk, flags=re.S)
     return plain(re.sub(r"<[^>]+>", " ", chunk))
 
 
@@ -226,10 +260,17 @@ def test_every_slide_reads_at_a_glance():
 
 
 def test_the_result_slide_shows_exactly_the_three_results():
+    """The three bars are the frozen fresh-set results at 6 alerts a shift (TracerNet and the local refit at 3-2-1
+    weights, the window rule unweighted), rounded as the slide shows them."""
+    import json
+
+    points = json.loads((ROOT / "results" / "neural" / "test_fresh" / "evaluation.json").read_text())["operating_points"]["6/shift"]
+    bars = [f'{points[m][w]["capped_mean_warning_min"]["point"]:.1f}'
+            for m, w in (("tracernet", "3-2-1"), ("analytic_local", "3-2-1"), ("window_rule", "none"))]
     chunk = next(c for c in re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S) if 'class="bars"' in c)
     text = on_screen(chunk)
-    assert re.findall(r"\d+(?:\.\d+)?", text) == ["6", "23.3", "13.6", "7.6", "776"], text
-    assert [plain(v) for v in re.findall(r'<span class="val">(.*?)</span>', chunk)] == ["23.3", "13.6", "7.6"]
+    assert re.findall(r"\d+(?:\.\d+)?", text) == ["6", *bars, "776"], text
+    assert [plain(v) for v in re.findall(r'<span class="val">(.*?)</span>', chunk)] == bars == ["23.3", "13.6", "7.6"]
     assert [plain(v) for v in re.findall(r'<p class="lab">(.*?)</p>', chunk)] == ["TracerNet", "Our survival model", "Simple deadline rule"]
     assert "capped" not in text.lower() and "Synthetic data, no clinical review." in chunk
 

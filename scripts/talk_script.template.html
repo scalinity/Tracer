@@ -7,13 +7,14 @@
 <meta name="description" content="Every line of the Tracer talk, CAI 5724, December 9, with each slide, its plain-terms line, the run of show and a talk clock. Built from docs/talk/README.md by scripts/build_talk_script.py; do not edit by hand.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%2363C4D3' stroke-width='2'/%3E%3C/svg%3E">
 <style>
-/* The deck's tokens (docs/talk/index.html). Cyan is the clock and the current beat; each speaker has a colour.
+/* The page's own palette, beside the deck's (docs/talk/index.html). Cyan is the clock and the current beat; each
+   speaker has a colour, the deck's own in the dark theme and darker ones that read on white in light and print.
    Dark is the default whatever the OS says; L or the button switches. Keys: S starts or resets the clock, L theme. */
 :root{ color-scheme:dark;
   --canvas:#0C1417; --panel:#111C20; --raised:#16242A; --hair:#22343A; --hair-soft:#1A2A2F;
   --ink:#E4EDEF; --ink-dim:#A8BEC4; --ink-mute:#7A939A;
   --observed:#63C4D3; --infer:#9D8DF1; --warn:#E3A33C; --alarm:#D05A4A; --ok:#69B08A;
-  --daniel:#63C4D3; --karissa:#E8A0C8;
+  --daniel:#a8b6dc; --karissa:#f4ecd8;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
@@ -155,9 +156,10 @@ strong{font-weight:650}
   .beat{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);column-gap:44px;align-items:start}
   .beat-head{grid-column:1;grid-row:1 / span 12;position:sticky;top:calc(var(--stick,53px) + 16px)}
   .beat > .block{grid-column:2}
-  .beat > .block:first-of-type{margin-top:0}
+  .beat-head + .block{margin-top:0}
 }
 .screen-label{color:var(--ink-dim);font-weight:600;margin-right:.35em}
+[data-filter="karissa"] #before{display:none}  /* the setup holds commands, and Karissa's view carries none */
 
 .block{margin-top:30px;padding-left:22px;border-left:2px solid var(--c)}
 .block .who{color:var(--c);margin-bottom:8px}
@@ -166,8 +168,6 @@ strong{font-weight:650}
 .line{max-width:62ch;color:var(--ink)}
 .line + .line{margin-top:.75em}
 .line.t-note{color:var(--ink-dim)}
-.line.point{font:400 clamp(19px,13px + .8vw,23px)/1.45 var(--sans)}
-.line.point + .line.point{margin-top:.45em}
 .sd{font-family:var(--sans);font-style:italic;font-weight:400;font-size:.7em;letter-spacing:0;color:var(--ink-mute)}
 p.line.sd{font:italic 400 15.5px/1.5 var(--sans)}
 .line + p.line.sd,p.line.sd + .line{margin-top:1em}
@@ -272,7 +272,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
   .after{padding:0;border:0;margin-top:14pt}
   .beat{display:grid;grid-template-columns:2.3in minmax(0,1fr);column-gap:14pt;align-items:start;padding:8pt 0 0;margin-top:12pt;border:0;border-top:1.5pt solid var(--ink)}
   .beat > .block{grid-column:2}
-  .beat > .block:first-of-type{margin-top:0}
+  .beat-head + .block{margin-top:0}
   .thumb{margin-top:5pt;max-width:none}
   .thumb img{border:.5pt solid #9A9A9A;border-radius:3pt}
   .plain-box{margin-top:5pt;max-width:none;padding:5pt 6pt;border:0;border-radius:2pt;background:#FFF4D6;font:400 9pt/1.4 var(--sans)}
@@ -320,7 +320,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     <button type="button" class="btn btn-primary t-ui" id="b-start" title="Start the clock (S)">Start</button>
     <button type="button" class="btn t-ui" id="b-reset" title="Reset the clock (S while it runs)">Reset</button>
     <p class="clock-read" id="clock-read"><span class="t-clock"><span id="elapsed">0:00</span> <span class="of">of {{TOTAL}}</span></span> <span class="beat-left t-meta" id="beat-left">Press S or Start</span></p>
-    <button type="button" class="btn t-ui" id="b-follow" aria-pressed="true" title="Scroll to each beat as the clock reaches it">Follow</button>
+    <button type="button" class="btn t-ui" id="b-follow" aria-pressed="false" title="Scroll to each beat as the clock reaches it">Follow</button>
   </div>
   <div class="filter t-ui" role="group" aria-label="Show lines for">
     <button type="button" data-filter-btn="both" aria-pressed="true">Both</button>
@@ -409,7 +409,8 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     if (c.since !== null && (typeof c.since !== "number" || !isFinite(c.since))) return null;
     return { acc: c.acc, since: c.since };
   }
-  var follow = true, current = -1;
+  /* Follow starts off: a reader mid-sentence is never moved by the clock, which runs ahead of or behind the talk. */
+  var follow = false, current = -1;
   var $ = function (id) { return document.getElementById(id); };
 
   function secs(t) { if (!t) return null; var p = t.split(":"); return +p[0] * 60 + +p[1]; }
@@ -496,9 +497,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     var spoken = Array.prototype.filter.call(block.querySelectorAll(".line"), function (p) { return !p.classList.contains("sd"); });
     if (!spoken.length) return;
     var text = spoken[spoken.length - 1].textContent.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim();
-    var point = spoken[spoken.length - 1].classList.contains("point");
-    var m = point ? null : text.match(/[^.?!]*[.?!]+["'”’)]*$/);
-    if (point) text = "her last point, " + text.replace(/^\d+\.\s*/, "");
+    var m = text.match(/[^.?!]*[.?!]+["'”’)]*$/);
     var cue = document.createElement("p"), who = document.createElement("span");
     cue.className = "cue";
     who.className = "cue-who";

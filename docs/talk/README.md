@@ -59,19 +59,24 @@ Minute by minute, for whoever keeps time:
 | 13 | Questions. |
 | 14 | Questions. Stop at 15:00 even mid-question, and offer to talk after. |
 
-If the talk runs long, cut in this order: the second Beat Tracer round (Daniel plays one round, then Karissa asks for hands), then the answer from the room in the debrief, then Daniel's sentence on one alert a shift on slide 9. Never cut the result chart or the limits.
+If the talk runs long, cut in this order: the second Beat Tracer round (Daniel plays one round, then Karissa asks for hands), then the answer from the room in the debrief, then Daniel's sentence on one alert a shift on slide 9, then Daniel's last sentence on slide 11 ("And it runs on the scans a lab already has."), which slide 3 already said. Never cut the result chart or the limits.
 
 ## Before the talk
 
 The slides run on the M5, whose screen is shared. The script is read from a second laptop, the M1. Nothing on the M5 changes window during the talk.
 
-1. On the M5, open the slides in a Chrome window with no toolbar: `open -na "Google Chrome" --args --app=https://scalinity.github.io/Tracer/talk/`. Press **F** for full screen, then share that screen.
-2. Step through all thirteen slides once before class, so the video and the game have loaded, then press **Home** to go back to the title.
-3. On the M1, open the script: <https://scalinity.github.io/Tracer/talk/script.html>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker advances by the slide numbers in the script.
+1. Turn on Do Not Disturb on both laptops.
+2. On the M5, open the slides in a Chrome window with no toolbar: `open -na "Google Chrome" --args --app=https://scalinity.github.io/Tracer/talk/`. Press **Cmd-0**, since Chrome remembers a zoom level for each site, then **F** for full screen.
+3. Share the M5's whole screen at its own resolution, not mirrored to 1080p, so the small labels inside the slide 4 video stay readable. After the share starts, come back to the slides with **Cmd-Tab**, not a click, since a click moves to the next slide. Until then the arrows and the clicker go to the sharing app, so check that the right and left arrows move the slides.
+4. Step through all thirteen slides once, so the video and the game have loaded, then press **Home** to go back to the title. Home also puts the game back to its first round if anyone played it. A reload (**Cmd-R**) after this drops what was loaded, so step through again after one.
+5. Try the clicker both ways. On many clickers the start or stop button sends F5 or Esc, which leaves full screen; if that happens, press **F**.
+6. On the M1, open the script: <https://scalinity.github.io/Tracer/talk/script.html>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker keeps their place by the slide numbers in the script. The script's **Follow** button, off at first, scrolls to each beat as the talk clock reaches it.
 
-Slide keys: right arrow, space, Page Down or click for next; left arrow or Page Up for back; **Home** and **End** for the first and last slide; **F** full screen; **N** notes on this screen (for rehearsal, not for the shared screen); **S** starts or resets the talk clock; **P** a presenter window with the notes and the clock; the number keys 0 to 9 jump to slides 0 to 9. A slide clicker that sends Page Down and Page Up works too.
+Daniel advances every slide from the M5, with the clicker or the right arrow: at the last sentence of each beat, and on Karissa's slides at Karissa's last sentence. Daniel moves to slide 1 as Karissa says "Good afternoon."
 
-Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on.
+Slide keys: right arrow, space, Page Down or a click for next (on slide 5 a click belongs to the game, so use the right arrow there); left arrow or Page Up for back; **Home** and **End** for the first and last slide; **F** full screen; **N** notes on this screen and **P** a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; **S** starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9; for 10 and 11, press **End** for slide 12, then the left arrow. A slide clicker that sends Page Down and Page Up works too.
+
+Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On a laptop the slides keep the whole video in memory once it has loaded, a few seconds after they open, so a network that drops mid-talk cannot stop it. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on.
 
 The backups: the phone hotspot, and an offline copy of `docs/` on the M5. The slides and the video open straight from disk, but the live game needs a server, so serve the copy first and open <http://localhost:8000/talk/>:
 
@@ -139,15 +144,15 @@ Thanks, Karissa. Tracer watches that silence. Every five minutes, for every spec
 
 Here's one specimen in our 3D demo. The white capsule is where the tube really is. The glow is where Tracer thinks it is, because Tracer never sees the tube itself. The clock at the bottom counts minutes since it left the ward, and the bar is the risk that it misses its two-hour deadline.
 
-[Point at the bar as it climbs.]
+[Point at the bar as it climbs. The alert fires about 27 seconds in; say the next part once it shows.]
 
 The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes of silence the risk crosses the line, and Tracer raises the alert: check the tube station. That's ninety-five minutes before the deadline. Someone finds it, and it's scanned in at sixty-eight minutes, well inside its window. That alert is TracerNet's own, on synthetic data.
 
-[About 115 words. The video starts by itself when the slide opens: the alert fires about 27 seconds in, and the end card shows at about 51 seconds and holds on its last frame.]
+[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame.]
 
 ### Slide 5 · Beat Tracer · 3:40 to 6:10 · Daniel, then Karissa · hands-on
 
-**Screen:** "Beat Tracer." The QR code for the seeded game, so everyone plays the same rounds, and the rule in one line: One will be late. Tap it before Tracer does. Beside it, the game itself, live inside the slide, which Daniel plays on the shared screen.
+**Screen:** "Beat Tracer." The QR code for the seeded game, so everyone plays the same rounds, and the rule in one line: One will be late. Tap it before Tracer does. Beside it, the game itself, live inside the slide, which Daniel plays on the shared screen. Daniel's copy plays other rounds than the room's, so the shared screen never gives away which tube is late.
 
 **In plain terms:** Six tubes leave. One will be late. Spot it before the computer does. Too early and you may pick wrong; too late and there's no warning.
 
@@ -155,7 +160,7 @@ The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes
 
 Now you get to compete with it. Scan this code; everyone gets the same rounds. Each round, six specimens leave, and one will be late. Tap it before Tracer does. You get one tap a round. Tap too early and you may pick the wrong one. Wait too long, and you've given no warning. I'll play along up here. Go.
 
-[About 60 words. Play two rounds on the slide, about a minute and a half. Click the slide outside the game, or press the right arrow, to move on.]
+[About 60 words. Play two rounds on the slide, about a minute and a half.]
 
 **Karissa:**
 
@@ -169,7 +174,7 @@ What made you call it?
 
 That's the idea: the silence itself is telling you something. To teach a model to read that silence, we needed data that doesn't exist yet.
 
-[About 55 words plus one answer from the room.]
+[About 55 words plus one answer from the room. Then Daniel moves on with the right arrow.]
 
 ### Slide 6 · The v2 lab weeks · 6:10 to 7:10 · Karissa
 
@@ -251,7 +256,7 @@ And from me: a missed window costs a patient a second collection, so every minut
 
 ### Slide 12 · Questions · 11:40 to 15:00 · Both
 
-**Screen:** "Questions?" The phone page's QR code, and three addresses: try it (the phone page), read it (the short explainer), code (the repository).
+**Screen:** "Questions?" Under it, the title's sentence again: Tracer warns the lab when a specimen goes quiet. The phone page's QR code, and three addresses: scan to try it (the phone page), read it (the short explainer), code (the repository).
 
 **Notes:** Take questions. Either of us can answer any of them; the prepared answers are below. Stop at 15:00 even mid-question, and offer to talk after.
 
@@ -260,7 +265,7 @@ And from me: a missed window costs a patient a second collection, so every minut
 The suggested speaker is in brackets. Either of us can take any of them. Keep each answer to two or three sentences, and say what we don't know.
 
 1. **What if a scanner just misses a scan?** [Daniel] We didn't plant missed scans in the data, so that's a gap. A missed receipt scan would look like a late specimen, so Tracer would raise its risk and someone would check, which costs one alert.
-2. **Why not just alert on everything after 30 minutes?** [Daniel] That's close to the simple rule we compared against. It ignores the window, and the windows in our table run from 60 minutes for unpreserved urine to days for a swab in transport medium, so one time limit is too late for some and far too early for others.
+2. **Why not just alert on everything after 30 minutes?** [Daniel] One time limit can't fit every specimen: the windows in our table run from 60 minutes for unpreserved urine to days for a swab in transport medium. Even our simple deadline rule waits a fixed share of each specimen's own window, and TracerNet gave about three times its warning.
 3. **What would someone actually do with an alert?** [Karissa] They'd go to the place Tracer names, like the tube station or the unit that collected it, and look. Who gets which alert is our assumption; a real lab would decide that itself, the way it decides who gets a critical-value call.
 4. **Why trust lab weeks written by AI?** [Karissa] We don't trust any single one. The AI only describes each lab: its units, routes, staffing and bad days. Our code checks every description against limits and the policy table, drops the implausible ones, and plays out every specimen itself. No clinical reviewer has checked them yet, so they're practice data, not evidence about a real lab.
 5. **Isn't it circular to test on data you generated?** [Daniel] Partly, yes. The fresh lab weeks came from the same generator, so a good result shows TracerNet learned the simulator's world, not that it works in a real lab. That's why the next step is a real lab's log with receipt scans.

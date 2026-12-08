@@ -23,15 +23,16 @@
   --ink:#0b0f1a; --bench:#121829; --lift:#1c2439; --edge:rgba(255,255,255,.13); --edge-soft:rgba(255,255,255,.07);
   --text:#eef2fa; --lede:#c7cee0; --mute:#9ea8c2;
   --scan:#7fe3ff; --infer:#b99cff; --alert:#ffb454; --deadline:#ff6b86; --ok:#8fe8a8;
-  --karissa:#f4ecd8; --daniel:#8d9fd0;
+  --karissa:#f4ecd8; --daniel:#a8b6dc;
   --qr-paper:#ffffff;
   --ui:"Outfit",Arial,sans-serif; --mono:"DM Mono",ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
   --u:min(1vw,1.78vh);
   --side:calc(var(--u)*6);
 }
-/* Keep in step with natural() in the script below. */
 @media (max-aspect-ratio: 4/5){ :root{ --u:min(1.85vw,1.05vh); --side:max(16px,calc(var(--u)*2.4)); } }
+/* A hidden ruler 100 units wide: the script reads the unit from it, so these rules stay its only source. */
+#unit{position:absolute;left:0;top:0;width:calc(var(--u)*100);height:0;visibility:hidden;pointer-events:none}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.4 var(--ui);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;overflow:hidden}
@@ -80,10 +81,10 @@ body[data-at="0"] .rail{opacity:0}
 .track{display:flex;align-items:center;gap:calc(var(--u)*.3);width:100%;height:100%}
 .track li{flex:1 1 0;height:calc(var(--u)*.24);border-radius:99px;background:var(--c);opacity:.28;transition:opacity .25s ease,height .25s var(--ease)}
 .track li.k{--c:var(--karissa)} .track li.d{--c:var(--daniel)}
+.track li.d:not(.past):not(.now){opacity:.38}  /* Daniel's darker tone needs more to read as unplayed as Karissa's does */
 .track li.dk{background:linear-gradient(90deg,var(--daniel) 0 50%,var(--karissa) 50% 100%)}
 .track li.past{opacity:.6}
 .track li.now{opacity:1;height:calc(var(--u)*.7)}
-.where{display:none}
 
 /* ── 0. Title: the wordmark, the scan and the silence running off, and the run of show by speaker ── */
 .slide[data-layout="title"]{justify-content:center;padding-top:calc(var(--u)*4);padding-bottom:calc(var(--u)*7)}
@@ -147,11 +148,11 @@ body[data-at="0"] .rail{opacity:0}
 .asks svg{width:100%;height:auto;border-radius:calc(var(--u)*1.6);background:var(--bench)}
 .asks p{font:500 calc(var(--u)*3)/1.15 var(--ui);letter-spacing:-.01em;text-wrap:balance}
 .pic text{font-family:var(--ui);font-size:19px;font-weight:500}
-.pic .usual{fill:var(--mute);opacity:.3}
+.pic .usual{fill:var(--mute);opacity:.55}
 .pic .silent{stroke:var(--infer);stroke-width:5.5;stroke-linecap:round;stroke-dasharray:.1 12;fill:none}
 .pic .scan{fill:var(--scan)} .pic .now{fill:var(--infer)} .pic .halo{fill:var(--infer);opacity:.22}
 .pic .post{stroke:var(--deadline);stroke-width:5;stroke-linecap:round}
-.pic .route{stroke:var(--edge);stroke-width:4;stroke-linecap:round;fill:none}
+.pic .route{stroke:rgba(255,255,255,.34);stroke-width:4;stroke-linecap:round;fill:none}
 .pic .bell{fill:none;stroke:var(--alert);stroke-linecap:round;stroke-linejoin:round}
 .pic .body{fill:none;stroke:var(--text);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .pic .t-mute{fill:var(--mute)} .pic .t-infer{fill:var(--infer)} .pic .t-dead{fill:var(--deadline)} .pic .t-lede{fill:var(--lede)}
@@ -167,7 +168,7 @@ body[data-at="0"] .rail{opacity:0}
 .legend span{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.5em;align-items:start}
 .legend span::before{content:""}
 .legend span:nth-child(1)::before{width:1.5em;height:.64em;margin-top:.34em;border-radius:99px;background:var(--text)}
-.legend span:nth-child(2)::before{width:.74em;height:.74em;margin:.29em .26em 0;border-radius:50%;background:var(--infer);box-shadow:0 0 0 .26em rgba(185,156,255,.28)}
+.legend span:nth-child(2)::before{width:.74em;height:.74em;margin:.29em .26em 0;border-radius:50%;background:var(--scan);box-shadow:0 0 0 .26em rgba(127,227,255,.28)}  /* cyan, like the glow in the video */
 .legend span:nth-child(3)::before{width:1.6em;height:.46em;margin-top:.43em;border-radius:99px;background:linear-gradient(90deg,var(--alert) 0 62%,var(--lift) 62% 100%)}
 /* On a 16:9 screen the key moves beside the video, so the video can be larger. */
 @media (min-aspect-ratio: 5/3), print{
@@ -175,7 +176,7 @@ body[data-at="0"] .rail{opacity:0}
   .slide:has(.screen)>h2{grid-area:1/1/2/3}
   .slide:has(.screen)>.stage{grid-area:2/1;container-type:normal;display:block}
   .slide:has(.screen) .screen{width:100%}
-  .slide:has(.screen)>.plain{grid-area:2/2;margin-top:0;min-height:calc(var(--u)*33.41);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*2.6) calc(var(--u)*2.2) calc(var(--u)*2.2)}
+  .slide:has(.screen)>.plain{grid-area:2/2;margin-top:0;min-height:calc(var(--u)*59.4*9/16);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*2.6) calc(var(--u)*2.2) calc(var(--u)*2.2)}
   .plain .legend{grid-template-columns:1fr;row-gap:calc(var(--u)*1.9)}
   .legend span{grid-template-columns:1fr;row-gap:.5em;text-wrap:balance}
   .legend span::before{margin-top:0 !important;transform:scale(1.25);transform-origin:0 50%}
@@ -187,16 +188,17 @@ body[data-at="0"] .rail{opacity:0}
 .slide:has(.phone)>h2{grid-area:1/1}
 .slide:has(.phone)>.stage{grid-area:2/1}
 .slide:has(.phone)>.plain{grid-area:3/1}
-.phone{grid-area:1/2/4/3;align-self:center;height:var(--ph);width:calc((var(--ph) - var(--u)*1.6)*0.5571 + var(--u)*1.6);padding:calc(var(--u)*.8);border-radius:calc(var(--u)*3.3);
+.phone{grid-area:1/2/4/3;align-self:center;height:var(--ph);width:calc((var(--ph) - var(--u)*1.6)*390/702 + var(--u)*1.6);padding:calc(var(--u)*.8);border-radius:calc(var(--u)*3.3);
   background:#1d2437;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 calc(var(--u)*1.6) calc(var(--u)*5) calc(var(--u)*-1.6) #000;cursor:default}
 .glass{display:block;position:relative;width:100%;height:100%;border-radius:calc(var(--u)*2.5);overflow:hidden;background:#0c1417}
 .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.glass:has(.game.ready) .shot{visibility:hidden}
+@media screen{ .glass:has(.game.ready) .shot{visibility:hidden} }  /* print shows the picture, since it hides the game */
 .game{position:absolute;left:0;top:0;width:390px;height:702px;border:0;transform-origin:0 0;color-scheme:dark;background:#0c1417;opacity:0;transition:opacity .25s ease}
 .game.ready{opacity:1}
-.s5{display:grid;grid-template-columns:calc(var(--u)*20) minmax(0,1fr);column-gap:calc(var(--u)*3.2);row-gap:calc(var(--u)*1.3);align-content:center;align-items:center}
+.s5{display:grid;grid-template-columns:calc(var(--u)*22) minmax(0,1fr);column-gap:calc(var(--u)*3.2);row-gap:calc(var(--u)*1.3);align-content:center;align-items:center}
 .qr{background:var(--qr-paper);padding:calc(var(--u)*.9);border-radius:calc(var(--u)*.9);line-height:0}
 .qr img{width:100%;height:auto;image-rendering:pixelated}
+.s5 .qr{padding:calc(var(--u)*.3)}  /* the image carries its own quiet zone; slide 12's code keeps its padding */
 .how{display:grid;row-gap:calc(var(--u)*1.4)}
 .scanit{display:flex;align-items:center;gap:.5em;font:500 calc(var(--u)*2.3)/1.2 var(--ui);color:var(--scan)}
 .rule{font:600 calc(var(--u)*3.5)/1.12 var(--ui);letter-spacing:-.018em;text-wrap:balance}
@@ -232,7 +234,7 @@ body[data-at="0"] .rail{opacity:0}
 .inputs{display:grid;row-gap:calc(var(--u)*1.2)}
 .inputs li{display:grid;grid-template-columns:calc(var(--u)*5.4) 1fr;column-gap:calc(var(--u)*1.5);align-items:center;height:calc(var(--u)*5.4);font:500 calc(var(--u)*2.2)/1.15 var(--ui);text-wrap:balance}
 .inputs svg{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);border-radius:calc(var(--u)*1.2);background:var(--bench)}
-.wires{width:calc(var(--u)*8);height:calc(var(--u)*25.2)}
+.wires{width:calc(var(--u)*7);height:calc(var(--u)*25.2);justify-self:end}  /* a gap after the longest label */
 .wires path{fill:none;stroke:var(--infer);stroke-width:2.5;stroke-linecap:round;opacity:.7}
 .net{display:grid;justify-items:center;row-gap:calc(var(--u)*.9);font:600 calc(var(--u)*2.5)/1.1 var(--ui);letter-spacing:-.01em}
 .net svg{width:calc(var(--u)*11.5);height:calc(var(--u)*11.5)}
@@ -262,6 +264,7 @@ body[data-at="0"] .rail{opacity:0}
 .bar-row .lab{font:500 calc(var(--u)*2.4)/1.15 var(--ui);color:var(--lede)}
 .bar-row.top .lab{font-weight:600;color:var(--text)}
 .plot{display:flex;align-items:center;gap:calc(var(--u)*1.6)}
+/* 23.3 is the longest bar's value, so TracerNet's bar fills the row. */
 .bar{display:block;height:calc(var(--u)*4.6);width:calc(var(--v)/23.3*(100% - calc(var(--u)*12)));border-radius:calc(var(--u)*.5) calc(var(--u)*1.1) calc(var(--u)*1.1) calc(var(--u)*.5);background:var(--lift);transform-origin:0 50%}
 .bar-row.top .bar{background:var(--infer);box-shadow:0 0 calc(var(--u)*3) rgba(185,156,255,.35)}
 .bar-row.mid .bar{background:rgba(185,156,255,.22);box-shadow:inset 0 0 0 calc(var(--u)*.2) var(--infer)}
@@ -317,6 +320,8 @@ body.pointer .chrome,.chrome:focus-within{opacity:.92}
 body:not(.pointer):not(.presenter){cursor:none}
 .chrome button{border:1px solid var(--edge);background:var(--bench);padding:6px 11px;border-radius:8px;font:500 13px var(--ui);transition:border-color .15s ease}
 .chrome button:hover{border-color:var(--scan)}
+/* In full screen, the screen the room sees, neither the controls nor the notes ever show. */
+:root:fullscreen .chrome,:root:fullscreen .notes{display:none}
 
 /* ── notes (N) and the presenter window (P) ── */
 .notes{position:fixed;left:0;right:0;bottom:0;max-height:46vh;overflow:auto;background:var(--bench);border-top:1px solid var(--edge);
@@ -438,6 +443,7 @@ body.presenter .pnav{display:flex}
 </style>
 </head>
 <body>
+<i id="unit" aria-hidden="true"></i>
 
 <div class="chrome" aria-label="Slide controls">
   <button type="button" id="b-prev" aria-label="Previous slide">←</button>
@@ -446,7 +452,7 @@ body.presenter .pnav{display:flex}
   <button type="button" id="b-presenter">Presenter</button>
 </div>
 <p class="count sr" id="count" aria-live="polite"></p>
-<nav class="rail" aria-hidden="true"><ol class="track" id="track"></ol><p class="where" id="where"></p></nav>
+<nav class="rail" aria-hidden="true"><ol class="track" id="track"></ol></nav>
 <svg class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="tube" viewBox="0 0 72 28"><rect x="1" y="2" width="70" height="24" rx="12" fill="#eef2fa"/><rect x="25" y="2" width="22" height="24" fill="#0b0f1a" opacity=".1"/><path d="M30 8.5v11M33.5 8.5v11M37 8.5v11M41.5 8.5v11" fill="none" stroke="#0b0f1a" stroke-width="1.7" opacity=".6"/></symbol>
 <symbol id="tube-ghost" viewBox="0 0 72 28"><rect x="2" y="3" width="68" height="22" rx="11" fill="none" stroke="#9ea8c2" stroke-width="2.2" stroke-dasharray="5 5"/></symbol>
@@ -584,12 +590,12 @@ body.presenter .pnav{display:flex}
   <div class="stage s4">
     <div class="screen">
       <img class="still" src="media/stalled-tube.jpg" alt="">
-      <video class="clip" src="media/stalled-tube.mp4" poster="media/stalled-tube.jpg" muted playsinline preload="auto" aria-label="The 3D demo: a tube stalls at a tube station, Tracer raises its alert at 25 minutes of silence, and the tube is found with 95 minutes of warning."></video>
+      <video class="clip" src="media/stalled-tube.mp4" poster="media/stalled-tube.jpg" muted playsinline preload="metadata" aria-label="The 3D demo: a tube stalls at a tube station, Tracer raises its alert at 25 minutes of silence, and the tube is found with 95 minutes of warning."></video>
     </div>
   </div>
   <div class="plain"><span class="tag">In plain terms</span><p class="legend"><span>The white capsule is the real tube.</span> <span>The glow is Tracer's best guess of where it is.</span> <span>The bar is the risk that it arrives too late.</span></p></div>
   <div class="foot"><span class="who d">Daniel</span><span class="beat">Watch it work</span><span class="caveat">Synthetic data, no clinical review.</span></div>
-  <aside class="notes-src"><p class="who">Daniel</p><p>Here's one specimen in our 3D demo. The white capsule is where the tube really is. The glow is where Tracer thinks it is, because Tracer never sees the tube itself. The clock at the bottom counts minutes since it left the ward, and the bar is the risk that it misses its two-hour deadline.</p><p><em>[Point at the bar as it climbs.]</em></p><p>The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes of silence the risk crosses the line, and Tracer raises the alert: check the tube station. That's ninety-five minutes before the deadline. Someone finds it, and it's scanned in at sixty-eight minutes, well inside its window. That alert is TracerNet's own, on synthetic data.</p><p><em>[About 115 words. The video starts by itself when the slide opens: the alert fires about 27 seconds in, and the end card shows at about 51 seconds and holds on its last frame.]</em></p></aside>
+  <aside class="notes-src"><p class="who">Daniel</p><p>Here's one specimen in our 3D demo. The white capsule is where the tube really is. The glow is where Tracer thinks it is, because Tracer never sees the tube itself. The clock at the bottom counts minutes since it left the ward, and the bar is the risk that it misses its two-hour deadline.</p><p><em>[Point at the bar as it climbs. The alert fires about 27 seconds in; say the next part once it shows.]</em></p><p>The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes of silence the risk crosses the line, and Tracer raises the alert: check the tube station. That's ninety-five minutes before the deadline. Someone finds it, and it's scanned in at sixty-eight minutes, well inside its window. That alert is TracerNet's own, on synthetic data.</p><p><em>[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame.]</em></p></aside>
 </section>
 
 <!-- 5 -->
@@ -606,12 +612,12 @@ body.presenter .pnav{display:flex}
   <div class="phone">
     <span class="glass">
       <img class="shot" src="media/beat-tracer.png" alt="">
-      <iframe class="game" data-src="../demo/?seed=18#beat" title="Beat Tracer, the game, live"></iframe>
+      <iframe class="game" data-src="../demo/?seed=1#beat" title="Beat Tracer, the game, live"></iframe>
     </span>
   </div>
   <div class="plain"><span class="tag">In plain terms</span><p>Six tubes leave. One will be late. Spot it before the computer does. Too early and you may pick wrong; too late and there's no warning.</p></div>
   <div class="foot"><span class="who d">Daniel</span><span>then</span><span class="who k">Karissa</span><span class="beat">Beat Tracer</span><span class="caveat">Synthetic data, no clinical review.</span></div>
-  <aside class="notes-src"><p class="who">Daniel</p><p>Now you get to compete with it. Scan this code; everyone gets the same rounds. Each round, six specimens leave, and one will be late. Tap it before Tracer does. You get one tap a round. Tap too early and you may pick the wrong one. Wait too long, and you've given no warning. I'll play along up here. Go.</p><p><em>[About 60 words. Play two rounds on the slide, about a minute and a half. Click the slide outside the game, or press the right arrow, to move on.]</em></p><p class="who">Karissa</p><p>The end screen puts your warning next to Tracer's, on the same rounds. Hands up if you beat Tracer.</p><p><em>[Pause.]</em></p><p>What made you call it?</p><p><em>[Take one answer.]</em></p><p>That's the idea: the silence itself is telling you something. To teach a model to read that silence, we needed data that doesn't exist yet.</p><p><em>[About 55 words plus one answer from the room.]</em></p></aside>
+  <aside class="notes-src"><p class="who">Daniel</p><p>Now you get to compete with it. Scan this code; everyone gets the same rounds. Each round, six specimens leave, and one will be late. Tap it before Tracer does. You get one tap a round. Tap too early and you may pick the wrong one. Wait too long, and you've given no warning. I'll play along up here. Go.</p><p><em>[About 60 words. Play two rounds on the slide, about a minute and a half.]</em></p><p class="who">Karissa</p><p>The end screen puts your warning next to Tracer's, on the same rounds. Hands up if you beat Tracer.</p><p><em>[Pause.]</em></p><p>What made you call it?</p><p><em>[Take one answer.]</em></p><p>That's the idea: the silence itself is telling you something. To teach a model to read that silence, we needed data that doesn't exist yet.</p><p><em>[About 55 words plus one answer from the room. Then Daniel moves on with the right arrow.]</em></p></aside>
 </section>
 
 <!-- 6 -->
@@ -786,10 +792,11 @@ body.presenter .pnav{display:flex}
 <!-- 12 -->
 <section class="slide" data-beat="Questions" data-who="Both" data-start="11:40" data-end="15:00">
   <h2>Questions?</h2>
+  <p class="lead">Tracer warns the lab when a specimen goes quiet.</p>
   <div class="stage s12">
     <p class="qr"><img src="../demo/qr.png" alt="QR code for the Tracer phone page"></p>
     <dl class="addrs">
-      <dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Try it</dt>
+      <dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Scan to try it</dt>
       <dd><a href="https://scalinity.github.io/Tracer/demo/" target="_blank" rel="noopener" tabindex="-1">scalinity.github.io/Tracer/demo/</a></dd>
       <dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>Read it</dt>
       <dd><a href="https://scalinity.github.io/Tracer/explained/short/" target="_blank" rel="noopener" tabindex="-1">scalinity.github.io/Tracer/explained/short/</a></dd>
@@ -803,7 +810,7 @@ body.presenter .pnav{display:flex}
 
 </main>
 
-<div class="notes" id="notes" aria-live="polite">
+<div class="notes" id="notes">
   <div class="pnav"><button type="button" id="p-prev">← Back</button><button type="button" id="p-next">Next →</button><button type="button" id="p-clock">Start the clock</button><a href="script.html" target="_blank" rel="noopener">Script</a></div>
   <div class="nhead" id="nhead"></div>
   <div class="nbody" id="nbody"></div>
@@ -864,7 +871,6 @@ body.presenter .pnav{display:flex}
       li.classList.toggle("past", k < state.i);
       li.classList.toggle("now", k === state.i);
     });
-    document.getElementById("where").textContent = state.i === 0 ? "" : slides[state.i].dataset.beat;
   }
 
   function show(i, quiet) {
@@ -885,12 +891,25 @@ body.presenter .pnav{display:flex}
     if (!quiet) share();
   }
 
+  /* The game on the slide plays seed 1, while the room's code is seed 18: the two share no specimen, so when a round
+     ends on the shared screen it never shows the room which tube was late. */
   /* The recorded 3D demo and the live game. The video rewinds and plays each time its slide opens, pauses on any
      other slide and holds its last frame when it ends. The game loads once, when the video's slide or its own
      opens, so it is ready the moment it is shown, and then stays loaded. The presenter window runs neither. */
   var clip = document.querySelector("video.clip"), game = document.querySelector("iframe.game");
   var CLIP_AT = clip ? slides.indexOf(clip.closest(".slide")) : -1, GAME_AT = game ? slides.indexOf(game.closest(".slide")) : -1;
   var shown = -1;
+  /* On a laptop the whole video is fetched into memory once, because a browser buffers only about 15 seconds ahead
+     of a paused video and a network that drops mid-talk would freeze it at the alert. It takes the video's place
+     whenever its slide is not showing. Phones, which only visit, stream it when the slide opens. */
+  var wholeClip = null;
+  function swapClip() { if (wholeClip && clip.src !== wholeClip && state.i !== CLIP_AT) clip.src = wholeClip; }
+  if (clip && !PRESENTER && window.fetch && !window.matchMedia("(max-aspect-ratio: 4/5)").matches) {
+    fetch(clip.getAttribute("src"))
+      .then(function (r) { if (!r.ok) throw new Error("video " + r.status); return r.blob(); })
+      .then(function (b) { wholeClip = URL.createObjectURL(b); swapClip(); })
+      .catch(function () {});
+  }
   function media() {
     if (PRESENTER || state.i === shown) return;
     shown = state.i;
@@ -899,10 +918,15 @@ body.presenter .pnav{display:flex}
         clip.currentTime = 0;
         var playing = clip.play();
         if (playing && playing.catch) playing.catch(function () {});
-      } else clip.pause();
+      } else { clip.pause(); swapClip(); }
     }
     if (game) {
       if ((shown === GAME_AT || shown === CLIP_AT) && !game.hasAttribute("src")) game.setAttribute("src", game.getAttribute("data-src"));
+      /* The game keeps its state, and its "Play again" picks random rounds, so the title (Home) puts a played game
+         back to its first round. */
+      if (shown === 0 && game.hasAttribute("src")) {
+        try { if (game.contentWindow.TracerDemo.game().phase !== "ready") game.contentWindow.location.reload(); } catch (e) {}
+      }
       if (shown !== GAME_AT && document.activeElement === game) { game.blur(); window.focus(); }
     }
   }
@@ -923,7 +947,14 @@ body.presenter .pnav{display:flex}
         if (rules[r].media && /prefers-color-scheme:\s*light/.test(rules[r].media.mediaText)) sheet.deleteRule(r);
       }
     });
+    /* "Back to Tracer" on the game's end screen would swap the deck's seeded game for the demo's front page. */
+    var hide = doc.createElement("style");
+    hide.textContent = ".bt-back{display:none}";
+    doc.head.appendChild(hide);
     game.classList.add("ready");
+    /* The game focuses its first card at the start of each round, and keeps playing after its slide is left. Off its
+       slide that would swallow the keys only this page knows (space, the digits, N, S, P), so focus comes back here. */
+    doc.addEventListener("focusin", function () { if (state.i !== GAME_AT) { game.blur(); window.focus(); } });
     doc.addEventListener("keydown", function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       var k = e.key;
@@ -937,11 +968,8 @@ body.presenter .pnav{display:flex}
     });
   });
 
-  /* The unit the stylesheet starts from: the same formulas as --u in :root and its tall-screen media query. */
-  function natural() {
-    if (window.matchMedia("(max-aspect-ratio: 4/5)").matches) return Math.min(window.innerWidth * 0.0185, window.innerHeight * 0.0105);
-    return Math.min(window.innerWidth / 100, window.innerHeight * 1.78 / 100);
-  }
+  /* The unit the stylesheet starts from, measured on the hidden ruler rather than worked out again here. */
+  function natural() { return document.getElementById("unit").getBoundingClientRect().width / 100; }
 
   /* Shrink a slide's type until it fits the screen; every size on a slide is a multiple of --u. */
   function fit(s) {
@@ -963,8 +991,9 @@ body.presenter .pnav{display:flex}
     });
   }
 
-  function renderNotes() {
-    var s = slides[state.i], d = s.dataset;
+  /* The notes' heading: the beat, its speakers, its planned time and the clock. It alone changes every second. */
+  function renderHead() {
+    var d = slides[state.i].dataset;
     var head = '<span class="beat">' + state.i + ". " + esc(d.beat) + "</span>";
     if (d.who) head += "<span>" + speakers(d.who) + "</span>";
     if (d.start) head += "<span>planned " + d.start + " to " + d.end + "</span>";
@@ -978,7 +1007,12 @@ body.presenter .pnav{display:flex}
       head += '<span class="clk idle">Clock not started. Press S to start it.</span>';
     }
     document.getElementById("nhead").innerHTML = head;
-    var src = s.querySelector(".notes-src"), body = document.getElementById("nbody"), block = null;
+    document.getElementById("p-clock").textContent = started() ? "Reset the clock" : "Start the clock";
+  }
+
+  function renderNotes() {
+    renderHead();
+    var s = slides[state.i], src = s.querySelector(".notes-src"), body = document.getElementById("nbody"), block = null;
     body.innerHTML = src ? src.innerHTML : "";
     /* Group each speaker's paragraphs so their tone runs down the left edge. */
     Array.prototype.slice.call(body.children).forEach(function (p) {
@@ -992,13 +1026,12 @@ body.presenter .pnav{display:flex}
     });
     var nx = slides[state.i + 1];
     document.getElementById("nextup").textContent = nx ? "Next: " + nx.dataset.beat + (nx.dataset.who ? ", " + nx.dataset.who : "") : "Last slide. Stop at " + clock(TOTAL) + ".";
-    document.getElementById("p-clock").textContent = started() ? "Reset the clock" : "Start the clock";
   }
 
   function toggleClock() {
     state.clock = started() ? { acc: 0, since: null } : { acc: 0, since: Date.now() };
     state.clockKnown = true;
-    renderNotes();
+    renderHead();
     share();
   }
 
@@ -1022,14 +1055,15 @@ body.presenter .pnav{display:flex}
     else if (k === "Home") show(0);
     else if (k === "End") show(slides.length - 1);
     else if (/^[0-9]$/.test(k)) show(+k);
-    else if (k === "n" || k === "N") document.body.classList.toggle("shownotes");
+    else if ((k === "n" || k === "N") && !document.fullscreenElement) document.body.classList.toggle("shownotes");
     else if (k === "s" || k === "S") toggleClock();
     else if (k === "f" || k === "F") fullscreen();
-    else if (k === "p" || k === "P") presenter();
+    else if ((k === "p" || k === "P") && !document.fullscreenElement) presenter();
   });
-  /* A click moves on, except on a link or a button, and anywhere on the phone that holds the game. */
+  /* A click moves on, except on a link or a button, and anywhere on the game's slide, where a click that misses the
+     phone's narrow frame would end a round early. The right arrow moves on from there. */
   document.getElementById("deck").addEventListener("click", function (e) {
-    if (e.target.closest("a,button,.phone")) return;
+    if (e.target.closest("a,button,.phone") || state.i === GAME_AT) return;
     if (window.getSelection && String(window.getSelection())) return;
     next();
   });
@@ -1057,11 +1091,11 @@ body.presenter .pnav{display:flex}
     var c = validClock(d.clock);
     if (c) { state.clock = c; state.clockKnown = true; }
     if (typeof d.i === "number" && d.i % 1 === 0 && d.i >= 0 && d.i < slides.length) show(d.i, true);
-    else if (c) renderNotes();
+    else if (c) renderHead();
   };
 
   if (PRESENTER) { document.body.classList.add("presenter"); document.title = "Tracer talk, presenter"; }
-  setInterval(function () { if (state.clock.since) renderNotes(); }, 1000);
+  setInterval(function () { if (state.clock.since) renderHead(); }, 1000);
   show(fromHash(), true);
   /* The type is measured again once the slides' own typeface has loaded. */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(slides[state.i]); });

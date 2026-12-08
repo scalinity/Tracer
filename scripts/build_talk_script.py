@@ -193,8 +193,6 @@ def line(para: str) -> str:
     text = " ".join(para.split())
     if DIRECTION.fullmatch(text):
         return f'<p class="line sd">{esc(text)}</p>'
-    if re.match(r"\d+\. ", text):  # one of Karissa's points: she says it in her own words
-        return f'<p class="line point">{inline(text, directions=True)}</p>'
     return f'<p class="line">{inline(text, directions=True)}</p>'
 
 
@@ -216,7 +214,7 @@ def beat_html(beat: dict, slide: dict) -> str:
         f'<p class="beat-who t-meta">{who_html}<span class="room">The room is: {esc(beat["room"])}</span></p>',
     ]
     out.append(f'<figure class="thumb"><img src="thumbs/slide-{n:02d}.jpg" alt="Slide {n}: {esc(beat["name"])}" '
-               f'width="640" height="360" loading="lazy" decoding="async"></figure>')
+               f'width="640" height="360" decoding="async"></figure>')
     if slide["plain"]:
         out.append(f'<p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> {inline(slide["plain"])}</p>')
     if slide["screen"]:
@@ -259,6 +257,12 @@ def spoken_words(text: str) -> int:
     return sum(1 for w in DIRECTION.sub(" ", text).split() if re.search(r"[A-Za-z0-9]", w))
 
 
+def duration(count: int) -> str:
+    """How long count words take at PACE, as M:SS, rounded once so the seconds never read 60."""
+    total = round(count * 60 / PACE)
+    return f"{total // 60}:{total % 60:02d}"
+
+
 def speakers_html(beats: list[dict], slides: dict[int, dict]) -> str:
     """One card per speaker: the slides they speak on, their words, and the time those words take at PACE."""
     cards = []
@@ -266,18 +270,19 @@ def speakers_html(beats: list[dict], slides: dict[int, dict]) -> str:
         on = [b["n"] for b in beats for block in slides[b["n"]]["speakers"] if block["who"] == name]
         count = sum(spoken_words(p) for b in beats for block in slides[b["n"]]["speakers"] if block["who"] == name
                     for p in block["paras"])
-        minutes = count / PACE
         listed = sorted(set(on))
+        if not listed:
+            raise ValueError(f"{name} has no lines in the script")
         where = ", ".join(str(n) for n in listed[:-1]) + f" and {listed[-1]}" if len(listed) > 1 else str(listed[0])
         cards.append(
             f'<li class="speaker" data-who="{name}"><span class="speaker-name">{FULL_NAMES[name]}</span>'
             f'<span class="speaker-meta t-meta">Slides {where}</span>'
-            f'<span class="speaker-meta t-meta">{count} words, about {int(minutes)}:{round(minutes % 1 * 60):02d}</span></li>')
+            f'<span class="speaker-meta t-meta">{count} words, about {duration(count)}</span></li>')
     return '<ul class="speakers" aria-label="Who speaks when">\n' + "\n".join(cards) + "\n</ul>"
 
 
 def answers_html(body: str) -> tuple[str, str, str]:
-    """The note above the answers, the ten answers, and the questions for a quiet room."""
+    """The note above the answers, the prepared answers, and the questions for a quiet room."""
     items = blocks(body)
     note = next(v for kind, v in items if kind == "p")
     answers = next(v for kind, v in items if kind == "ol")
