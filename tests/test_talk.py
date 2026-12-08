@@ -393,7 +393,7 @@ def test_the_script_page_carries_every_line():
 def test_the_script_page_keeps_the_answers_and_run_of_show():
     page = script_page()
     tags = re.findall(r"^\d+\. \*\*.+?\*\* \[(Daniel|Karissa)\]", SCRIPT, flags=re.M)
-    assert len(tags) == 12 and page.answers == tags
+    assert len(tags) == 13 and page.answers == tags
     assert page.nav == [(str(n), f"#beat-{n}") for n in range(SLIDES)]
 
 
@@ -455,7 +455,7 @@ def test_the_script_page_keeps_every_prepared_question_and_answer():
               for n, q, who, a in re.findall(r"^(\d+)\. \*\*(.+?)\*\* \[(Daniel|Karissa)\] (.+)$", section, flags=re.M)]
     quiet = [md_plain(q) for q in re.findall(r"^- (.+)$", section, flags=re.M)]
     page = script_page()
-    assert len(readme) == 12 and page.qa == readme, "a prepared question or answer differs from docs/talk/README.md"
+    assert len(readme) == 13 and page.qa == readme, "a prepared question or answer differs from docs/talk/README.md"
     assert len(quiet) == 2 and page.quiet == quiet, "the questions for a quiet room differ from docs/talk/README.md"
 
 

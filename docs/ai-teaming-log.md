@@ -672,6 +672,13 @@ The history holds the design documents, system map and milestone submissions (Oc
 - **Went wrong:** the bug reviewer's agent type was refused by the Fable model, so it was relaunched as a general-purpose agent. The first focus test passed even without its fix, because every game button is disabled during the countdown; it now focuses a button it adds, and fails without the fix. A refactor of the notes panel left the clock button's label in the wrong function, and the clock-protocol browser test caught it before the commit.
 - **Assumed:** slide 11, the one beat over its slot, gets a named cut rather than trimmed lines, since Karissa's lines are Karissa's to reword. Daniel advances every slide, Karissa's included, at the last sentence of each.
 
+### Dec 8 · Final talk · An answer for the video's two-hour deadline (this pull request)
+
+- **Agent:** added prepared answer 3, for Daniel: the slide 4 video ends "before the 120-minute deadline" while slide 2 gives urine 60 minutes, because the tube in the video is a lung wash, whose window in the policy table is 120 minutes (IDSA and ASM 2024, Table 27). The later answers move down one, the sources table cites the window, and `script.html` is rebuilt.
+- **Daniel:** agreed to add the answer after a reviewer's side note pointed out the two windows.
+- **Went wrong:** two tests fix the number of prepared answers at 12; both now say 13.
+- **Assumed:** Daniel gives the answer, since slide 4 and its video are Daniel's part, which leaves Karissa's material unchanged.
+
 ## The Claude API jobs
 
 The dataset jobs (D4 to J2) call `claude-haiku-5-5` at low effort with thinking off. The demo's specimen stories (J3) and search briefs (J4) call `claude-sonnet-5-5`, the model for text a person reads. The reply must match a JSON schema, so replies parse and retries stay rare. Bulk jobs run through the Batch API at half price, and every call is logged to `data/claude/usage.jsonl` (kept local). The order for each job is a token count, a pilot, then the batch, and a job's estimate must be under the plan's gate before it starts.
