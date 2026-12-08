@@ -161,6 +161,11 @@ def test_the_two_speakers_split_the_time_evenly_and_trade_often():
         assert f"{words[who]} words for {who}" in SCRIPT or f"{words[who]} for {who}" in SCRIPT, (who, words[who])
 
 
+def test_a_speakers_time_never_reads_sixty_seconds():
+    duration = generator().duration
+    assert [duration(n) for n in (0, 129, 130, 519, 569, 580)] == ["0:00", "1:00", "1:00", "4:00", "4:23", "4:28"]
+
+
 def test_both_parts_are_written_out():
     """Both speakers' lines are written word for word (decided December 8), so no section is a list of points."""
     for n, lines in script_notes().items():
