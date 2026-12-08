@@ -1,6 +1,6 @@
 """The talk's slides on a real screen (docs/talk/).
 
-Loads the deck in headless Chrome at a 1920 by 1080 projector, a 1280 by 800 laptop and a 390 by 844 phone. On
+Loads the deck in headless Chrome at a 1920 by 1080 shared screen, 1440 by 900 and 1280 by 800 laptops and a 390 by 844 phone. On
 every slide nothing runs into the footer or off the screen, the caveat and the progress rail do not overlap, the
 projected type is not shrunk to fit, nothing projected is too small to read from the back of a room, and the
 slides that show the demo or its numbers say on screen that the data is synthetic. Then it presses
@@ -25,9 +25,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 DECK = (ROOT / "docs" / "talk" / "index.html").read_text(encoding="utf-8")
 NODE = shutil.which("node")
-SYNTHETIC = {4, 5, 6, 7, 9}  # the slides that show the demo or its numbers
+SYNTHETIC = set(range(4, 13))  # the slides that show the demo or its numbers
 LENGTH = "15:00"  # the talk's length, where its last beat ends
-SLIDES = 10
+SLIDES = 13
 PROJECTED = {1920, 1280}  # the widths where the type must not shrink
 SMALLEST_PX = 24  # the shortest line of text allowed on the 1280 by 800 screen
 
@@ -64,7 +64,7 @@ const { chromium } = require(PLAYWRIGHT);
     page.on("console", (m) => { if (m.type() === "error") list.push(m.text()); });
   };
 
-  for (const [width, height] of [[1920, 1080], [1280, 800], [390, 844]]) {
+  for (const [width, height] of [[1920, 1080], [1440, 900], [1280, 800], [390, 844]]) {
     const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
     const page = await ctx.newPage();
     const errors = [];

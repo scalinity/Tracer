@@ -14,9 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LENGTH = "15:00"  # the run of show, the length of the slot
-SLIDES = 10
+SLIDES = 13
 HEADLINE_WORDS = 8  # a headline a first-time viewer reads at a glance
-SLIDE_WORDS = 23  # the headline and at most about 15 more words on screen
+SLIDE_WORDS = 38  # the headline and at most 30 more words on screen, besides the plain-terms line
 RESULT = {"caption": "Minutes of warning per late specimen, at 6 alerts a shift.",
           "source": "776 fresh synthetic lab weeks, scored once."}  # the shared wording every surface uses
 TALK = ROOT / "docs" / "talk"
@@ -43,7 +43,7 @@ def script_notes() -> dict[int, list[str]]:
                     lines.append(m.group(1))
                 if m.group(2):
                     lines.append(plain(m.group(2)))
-            elif para.startswith("**Screen:**"):
+            elif para.startswith(("**Screen:**", "**In plain terms:**")):
                 speaking = False
             elif speaking:
                 lines.append(plain(para))
@@ -106,9 +106,8 @@ def test_the_run_of_show_runs_its_length_with_no_gap():
         assert a["data-end"] == b["data-start"], (a["data-beat"], b["data-beat"])
     for d in timed:
         assert f"{d['data-start']} to {d['data-end']}" in SCRIPT, d["data-beat"]
-    hands_on = sum(secs(d["data-end"]) - secs(d["data-start"]) for d in timed
-                   if d["data-beat"] in ("Try it on your phone", "Beat Tracer", "Does it work"))
-    assert hands_on == 420  # 7 minutes, as the script says
+    hands_on = sum(secs(d["data-end"]) - secs(d["data-start"]) for d in timed if d.get("data-hands"))
+    assert hands_on == 150  # Beat Tracer, 2:30
 
 
 def test_every_local_link_on_the_slides_exists():
@@ -129,11 +128,10 @@ def test_the_slides_that_show_the_demo_or_its_numbers_say_it_is_synthetic():
 
 
 def test_the_two_speakers_split_the_time_evenly_and_trade_often():
-    """The script says the speaking time is split about evenly and the talk changes speaker six times.
+    """The script says the speaking time is split evenly and the talk changes speaker eight times.
 
-    Daniel's lines are written out, so his words are counted. Karissa's sections are points she says in her own
-    words, so each one's length is the word count its stage direction gives ("about 50 words"). Daniel's
-    directions give a count too, and it has to be close to the words written, so the two are comparable.
+    Both parts are written out, so the words written are counted. Each section's stage direction gives its length
+    too ("About 50 words"), and it has to be close to the words written.
     """
     words, order = {"Daniel": 0, "Karissa": 0}, []
     for n, lines in sorted(script_notes().items()):
@@ -151,27 +149,47 @@ def test_the_two_speakers_split_the_time_evenly_and_trade_often():
                     blocks[-1][1] += len(re.sub(r"\[[^\]]*\]", " ", line).split())
         for who, written, stated in blocks:
             assert stated, f"slide {n}: {who}'s section gives no word count"
-            if who == "Daniel":
-                assert abs(written - stated) <= max(10, stated * 0.15), (n, written, stated)
-                words[who] += written
-            else:
-                words[who] += stated
+            assert abs(written - stated) <= max(10, stated * 0.15), (n, who, written, stated)
+            words[who] += written
     assert 0.45 <= words["Daniel"] / sum(words.values()) <= 0.55, words
-    assert sum(a != b for a, b in zip(order, order[1:])) == 6, order
-    assert "changes speaker six times" in SCRIPT
+    assert sum(a != b for a, b in zip(order, order[1:])) == 8, order
+    assert "changes speaker eight times" in SCRIPT
+    for who in words:
+        assert f"{words[who]} words for {who}" in SCRIPT or f"{words[who]} for {who}" in SCRIPT, (who, words[who])
 
 
-def test_karissa_has_an_outline_not_lines():
-    """Karissa writes her own lines (Daniel's rule of November 12), so her sections are numbered points."""
+def test_both_parts_are_written_out():
+    """Both speakers' lines are written word for word (decided December 8), so no section is a list of points."""
     for n, lines in script_notes().items():
-        who = None
         for line in lines:
-            if line in ("Daniel", "Karissa"):
-                who = line
-            elif who == "Karissa" and not re.fullmatch(r"\[[^\]]*\]", line):
-                assert re.match(r"\d+\. ", line), f"slide {n}: Karissa has a written line, not a point: {line[:60]}"
-    for answer in re.findall(r"^\d+\. \*\*.+?\*\* \[Karissa\] (.+)$", SCRIPT, flags=re.M):
-        assert answer.startswith("Points: "), answer[:60]
+            assert not re.match(r"\d+\. ", line), f"slide {n} has a point, not a line: {line[:60]}"
+    for answer in re.findall(r"^\d+\. \*\*.+?\*\* \[(?:Daniel|Karissa)\] (.+)$", SCRIPT, flags=re.M):
+        assert not answer.startswith("Points: "), answer[:60]
+
+
+def plain_terms() -> dict[int, str]:
+    """Each slide's plain-terms line from the script."""
+    parts = re.split(r"^### Slide (\d+) .*$", SCRIPT, flags=re.M)
+    out = {}
+    for k in range(1, len(parts), 2):
+        m = re.search(r"^\*\*In plain terms:\*\* (.+)$", parts[k + 1].split("\n## ")[0], flags=re.M)
+        if m:
+            out[int(parts[k])] = plain(m.group(1))
+    return out
+
+
+def test_every_explaining_slide_says_it_in_plain_terms():
+    """Slides 1 to 11 each carry their plain-terms line, word for word, on screen and in the script."""
+    lines = plain_terms()
+    assert sorted(lines) == list(range(1, 12)), sorted(lines)
+    chunks = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)
+    for n, chunk in enumerate(chunks):
+        band = re.search(r'<div class="plain">(.*?)</div>', chunk, flags=re.S)
+        if n in lines:
+            assert band, f"slide {n} has no plain-terms band"
+            assert lines[n] in plain(band.group(1)), (n, lines[n], plain(band.group(1)))
+        else:
+            assert not band, f"slide {n} has a plain-terms band the script does not give"
 
 
 def words(text: str) -> int:
@@ -181,15 +199,16 @@ def words(text: str) -> int:
 def on_screen(chunk: str) -> str:
     """A slide's visible text, SVG labels included: no notes, no footer caveat, no alt or aria text."""
     chunk = re.sub(r"<aside.*?</aside>", " ", chunk, flags=re.S)
-    chunk = re.sub(r'<div class="foot">.*?</div>', " ", chunk, flags=re.S)
+    chunk = re.sub(r'<div class="(?:foot|plain)">.*?</div>', " ", chunk, flags=re.S)
     return plain(re.sub(r"<[^>]+>", " ", chunk))
 
 
 def test_every_slide_reads_at_a_glance():
     """A first-time viewer gets each slide in about five seconds: a short headline and little else to read.
 
-    The synthetic-data caveat in the footer is not counted, since it is the same line on every slide that needs
-    it. The result slide also carries the shared caption and source line every surface uses, word for word.
+    The footer and the plain-terms band are not counted: the footer is the same on every slide, and the band is
+    the slide said again in plain words. The result slide also carries the shared caption and source line every
+    surface uses, word for word.
     """
     chunks = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)
     assert len(chunks) == SLIDES
@@ -333,7 +352,7 @@ def test_the_script_page_carries_every_line():
 def test_the_script_page_keeps_the_answers_and_run_of_show():
     page = script_page()
     tags = re.findall(r"^\d+\. \*\*.+?\*\* \[(Daniel|Karissa)\]", SCRIPT, flags=re.M)
-    assert len(tags) == 10 and page.answers == tags
+    assert len(tags) == 12 and page.answers == tags
     assert page.nav == [(str(n), f"#beat-{n}") for n in range(SLIDES)]
 
 
@@ -395,7 +414,7 @@ def test_the_script_page_keeps_every_prepared_question_and_answer():
               for n, q, who, a in re.findall(r"^(\d+)\. \*\*(.+?)\*\* \[(Daniel|Karissa)\] (.+)$", section, flags=re.M)]
     quiet = [md_plain(q) for q in re.findall(r"^- (.+)$", section, flags=re.M)]
     page = script_page()
-    assert len(readme) == 10 and page.qa == readme, "a prepared question or answer differs from docs/talk/README.md"
+    assert len(readme) == 12 and page.qa == readme, "a prepared question or answer differs from docs/talk/README.md"
     assert len(quiet) == 2 and page.quiet == quiet, "the questions for a quiet room differ from docs/talk/README.md"
 
 
@@ -409,20 +428,11 @@ def test_stage_directions_are_only_directions():
         assert " ".join(section["lines"]) == " ".join(readme), f"beat {n}: spoken text was lost"
 
 
-def test_karissas_outline_is_the_scripts_outline():
-    """docs/talk/karissa-outline.md is Karissa's part of this script on its own, so a change here is copied there."""
-    outline = (TALK / "karissa-outline.md").read_text(encoding="utf-8")
-    mine = re.findall(r"^\*\*Karissa:\*\*\n\n(.+?)(?=\n\n\*\*|\n\n### |\n\n## |\Z)", SCRIPT, flags=re.M | re.S)
-    assert len(mine) == 6  # her six sections across slides 1, 2, 5, 6, 8 and 9
-    points = []
-    for block in mine:
-        for para in (p.strip() for p in block.split("\n\n")):
-            if para.startswith("[In her own words, about "):
-                para = "[About " + para[len("[In her own words, about "):]
-            assert para in outline, para
-            points.append(para)
-    for para in (p.strip() for p in outline.split("\n\n")):
-        if re.match(r"\d+\. |\[About ", para):
-            assert para in points, para
-    for q, a in re.findall(r"^\d+\. (\*\*.+?\*\*) \[Karissa\] (.+)$", SCRIPT, flags=re.M):
-        assert f"- {q} {a}" in outline, q
+def test_the_script_page_shows_each_slide_and_its_plain_terms():
+    """Each beat on the script page shows its slide, from docs/talk/thumbs/, and its plain-terms line."""
+    page = SCRIPT_PAGE.read_text(encoding="utf-8")
+    for n in range(SLIDES):
+        assert f'src="thumbs/slide-{n:02d}.jpg"' in page, n
+        assert (TALK / "thumbs" / f"slide-{n:02d}.jpg").is_file(), f"docs/talk/thumbs/slide-{n:02d}.jpg is missing"
+    boxes = [plain(b) for b in re.findall(r'<p class="plain-box">(.*?)</p>', page, flags=re.S)]
+    assert boxes == [f"In plain terms, on the slide {line}" for _, line in sorted(plain_terms().items())]
