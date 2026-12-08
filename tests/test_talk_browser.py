@@ -6,12 +6,14 @@ projected type is not shrunk to fit, nothing projected is too small to read from
 slides that show the demo or its numbers say on screen that the data is synthetic. Then it presses
 the keys the presenter uses (N, S, P and the arrows), opens the script page from the presenter window and checks
 that the three share one talk clock, and opens the script page on one speaker's lines at phone width.
-Needs node, Playwright (from visuals/exhibit-3d/node_modules) and Google Chrome, and is skipped without them.
+Needs node, Playwright (from visuals/exhibit-3d/node_modules) and Google Chrome, and is skipped without them, unless
+TRACER_REQUIRE_BROWSER=1 is set, when a missing one fails the run instead (use it before a talk or a push).
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import socket
@@ -290,13 +292,18 @@ const { chromium } = require(PLAYWRIGHT);
 """
 
 
+def missing(why: str):
+    """Skip without a browser, or fail when TRACER_REQUIRE_BROWSER=1 says the run must see one."""
+    (pytest.fail if os.environ.get("TRACER_REQUIRE_BROWSER") == "1" else pytest.skip)(why)
+
+
 @pytest.fixture(scope="module")
 def browser_result(tmp_path_factory):
     if NODE is None:
-        pytest.skip("node is not installed")
+        missing("node is not installed")
     playwright = playwright_dir()
     if playwright is None:
-        pytest.skip("Playwright is not installed in visuals/exhibit-3d/node_modules")
+        missing("Playwright is not installed in visuals/exhibit-3d/node_modules")
     tmp = tmp_path_factory.mktemp("talk")
     port = free_port()
     server = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "--directory", str(ROOT / "docs")],
@@ -317,7 +324,7 @@ def browser_result(tmp_path_factory):
     assert done.returncode == 0, done.stderr
     result = json.loads(done.stdout)
     if "skip" in result:
-        pytest.skip(result["skip"])
+        missing(result["skip"])
     return result
 
 

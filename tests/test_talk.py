@@ -119,12 +119,15 @@ def test_every_local_link_on_the_slides_exists():
             assert (TALK / path).resolve().is_file(), link
 
 
-def test_the_slides_that_show_the_demo_or_its_numbers_say_it_is_synthetic():
-    for chunk in re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S):
-        visible = chunk.split("<aside")[0]
-        demo = re.search(r'(href|src)="\.\./demo/(?!exhibit)', visible) is not None
-        if demo or "min</span>" in visible:
-            assert "Synthetic data, no clinical review" in visible, plain(visible)[:60]
+def test_slides_4_to_12_say_in_their_footer_that_the_data_is_synthetic():
+    """Every slide from the demo on shows the demo or its numbers, and its footer says so; the ones before do not."""
+    chunks = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)
+    assert len(chunks) == SLIDES
+    for n, chunk in enumerate(chunks):
+        foot = re.search(r'<div class="foot">(.*?)</div>', chunk, flags=re.S)
+        assert foot, f"slide {n} has no footer"
+        caveat = '<span class="caveat">Synthetic data, no clinical review.</span>' in foot.group(1)
+        assert caveat == (n >= 4), f"slide {n}: the synthetic-data caveat should be {'on' if n >= 4 else 'off'}"
 
 
 def test_the_two_speakers_split_the_time_evenly_and_trade_often():
