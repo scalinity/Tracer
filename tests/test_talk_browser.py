@@ -192,7 +192,7 @@ const { chromium } = require(PLAYWRIGHT);
   await m.keyboard.press("ArrowRight");
   md.arrowLeavesTheGame = await until(m, () => location.hash === "#6");
   // The game focuses a card at the start of each round, even with its slide gone; focus has to come back.
-  if (frame) await frame.evaluate(() => { const b = document.querySelector("button:not([disabled])") || document.body; b.focus(); });
+  if (frame) await frame.evaluate(() => { const b = document.createElement("button"); b.textContent = "card"; document.body.appendChild(b); b.focus(); });
   md.focusStaysOnTheDeck = await m.evaluate(() => document.activeElement !== document.querySelector("iframe.game"));
   await m.keyboard.press("9");
   md.digitsWorkAfterTheGame = await until(m, () => location.hash === "#9");
