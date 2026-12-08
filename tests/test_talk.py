@@ -104,8 +104,11 @@ def test_the_run_of_show_runs_its_length_with_no_gap():
     assert f"It runs {LENGTH}" in SCRIPT, "the script must say how long the talk runs"
     for a, b in zip(timed, timed[1:]):
         assert a["data-end"] == b["data-start"], (a["data-beat"], b["data-beat"])
-    for d in timed:
-        assert f"{d['data-start']} to {d['data-end']}" in SCRIPT, d["data-beat"]
+    for n, s in enumerate(parsed().slides):
+        d = s["data"]
+        if d.get("data-start"):
+            heading = re.search(rf"^### Slide {n} · .*$", SCRIPT, flags=re.M)
+            assert heading and f"· {d['data-start']} to {d['data-end']} ·" in heading.group(0), (n, d["data-beat"])
     hands_on = sum(secs(d["data-end"]) - secs(d["data-start"]) for d in timed if d.get("data-hands"))
     assert hands_on == 150  # Beat Tracer, 2:30
 
@@ -202,7 +205,7 @@ def test_every_explaining_slide_says_it_in_plain_terms():
     assert sorted(lines) == list(range(1, 12)), sorted(lines)
     chunks = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)
     for n, chunk in enumerate(chunks):
-        band = re.search(r'<div class="plain">(.*?)</div>', chunk, flags=re.S)
+        band = re.search(r'<div class="plain">(.*?)</div>\s*<div class="foot">', chunk, flags=re.S)
         if n in lines:
             assert band, f"slide {n} has no plain-terms band"
             assert lines[n] in plain(band.group(1)), (n, lines[n], plain(band.group(1)))
@@ -217,7 +220,8 @@ def words(text: str) -> int:
 def on_screen(chunk: str) -> str:
     """A slide's visible text, SVG labels included: no notes, no footer caveat, no alt or aria text."""
     chunk = re.sub(r"<aside.*?</aside>", " ", chunk, flags=re.S)
-    chunk = re.sub(r'<div class="(?:foot|plain)">.*?</div>', " ", chunk, flags=re.S)
+    chunk = re.sub(r'<div class="plain">.*?</div>(?=\s*<div class="foot">)', " ", chunk, flags=re.S)
+    chunk = re.sub(r'<div class="foot">.*?</div>', " ", chunk, flags=re.S)
     return plain(re.sub(r"<[^>]+>", " ", chunk))
 
 
@@ -244,10 +248,17 @@ def test_every_slide_reads_at_a_glance():
 
 
 def test_the_result_slide_shows_exactly_the_three_results():
+    """The three bars are the frozen fresh-set results at 6 alerts a shift (TracerNet and the local refit at 3-2-1
+    weights, the window rule unweighted), rounded as the slide shows them."""
+    import json
+
+    points = json.loads((ROOT / "results" / "neural" / "test_fresh" / "evaluation.json").read_text())["operating_points"]["6/shift"]
+    bars = [f'{points[m][w]["capped_mean_warning_min"]["point"]:.1f}'
+            for m, w in (("tracernet", "3-2-1"), ("analytic_local", "3-2-1"), ("window_rule", "none"))]
     chunk = next(c for c in re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S) if 'class="bars"' in c)
     text = on_screen(chunk)
-    assert re.findall(r"\d+(?:\.\d+)?", text) == ["6", "23.3", "13.6", "7.6", "776"], text
-    assert [plain(v) for v in re.findall(r'<span class="val">(.*?)</span>', chunk)] == ["23.3", "13.6", "7.6"]
+    assert re.findall(r"\d+(?:\.\d+)?", text) == ["6", *bars, "776"], text
+    assert [plain(v) for v in re.findall(r'<span class="val">(.*?)</span>', chunk)] == bars == ["23.3", "13.6", "7.6"]
     assert [plain(v) for v in re.findall(r'<p class="lab">(.*?)</p>', chunk)] == ["TracerNet", "Our survival model", "Simple deadline rule"]
     assert "capped" not in text.lower() and "Synthetic data, no clinical review." in chunk
 
