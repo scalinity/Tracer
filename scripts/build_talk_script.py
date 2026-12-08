@@ -214,7 +214,7 @@ def beat_html(beat: dict, slide: dict) -> str:
         f'<p class="beat-who t-meta">{who_html}<span class="room">The room is: {esc(beat["room"])}</span></p>',
     ]
     out.append(f'<figure class="thumb"><img src="thumbs/slide-{n:02d}.jpg" alt="Slide {n}: {esc(beat["name"])}" '
-               f'width="640" height="360" loading="lazy" decoding="async"></figure>')
+               f'width="640" height="360" decoding="async"></figure>')
     if slide["plain"]:
         out.append(f'<p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> {inline(slide["plain"])}</p>')
     if slide["screen"]:
