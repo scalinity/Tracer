@@ -190,6 +190,17 @@ const { chromium } = require(PLAYWRIGHT);
     const [r, g, b] = getComputedStyle(document.body).backgroundColor.match(/\\d+/g).map(Number);
     return r + g + b < 150;
   });
+  md.noWayOutOfTheGame = !!frame && await frame.evaluate(() => {
+    const play = document.body.classList.contains("play");
+    document.body.classList.add("play");
+    const a = document.createElement("a");
+    a.className = "bt-back";
+    document.body.appendChild(a);
+    const hidden = getComputedStyle(a).display === "none";
+    a.remove();
+    if (!play) document.body.classList.remove("play");
+    return hidden;
+  });
   if (frame) await frame.click("#game-go");
   await m.keyboard.press("ArrowRight");
   md.arrowLeavesTheGame = await until(m, () => location.hash === "#6");
@@ -402,7 +413,7 @@ def test_the_presenter_keys_work(browser_result):
 def test_the_video_and_the_game_behave_on_stage(browser_result):
     assert browser_result["mediaErrors"] == [], browser_result["mediaErrors"]
     failed = [name for name, ok in browser_result["media"].items() if ok is not True]
-    assert len(browser_result["media"]) == 17 and not failed, failed
+    assert len(browser_result["media"]) == 18 and not failed, failed
 
 
 def test_the_script_page_opens_on_one_speakers_lines(browser_result):

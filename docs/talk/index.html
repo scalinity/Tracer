@@ -947,6 +947,10 @@ body.presenter .pnav{display:flex}
         if (rules[r].media && /prefers-color-scheme:\s*light/.test(rules[r].media.mediaText)) sheet.deleteRule(r);
       }
     });
+    /* "Back to Tracer" on the game's end screen would swap the deck's seeded game for the demo's front page. */
+    var hide = doc.createElement("style");
+    hide.textContent = ".bt-back{display:none}";
+    doc.head.appendChild(hide);
     game.classList.add("ready");
     /* The game focuses its first card at the start of each round, and keeps playing after its slide is left. Off its
        slide that would swallow the keys only this page knows (space, the digits, N, S, P), so focus comes back here. */
