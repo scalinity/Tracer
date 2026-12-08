@@ -620,44 +620,48 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <div class="q-row"><p class="q t-question"><span class="q-num t-num">2</span> Why not just alert on everything after 30 minutes?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
 <p class="a t-answer">One time limit can't fit every specimen: the windows in our table run from 60 minutes for unpreserved urine to days for a swab in transport medium. Even our simple deadline rule waits a fixed share of each specimen's own window, and TracerNet gave about three times its warning.</p>
 </li>
-<li class="answer" data-who="Karissa" id="answer-3">
-<div class="q-row"><p class="q t-question"><span class="q-num t-num">3</span> What would someone actually do with an alert?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
-<p class="a t-answer">They'd go to the place Tracer names, like the tube station or the unit that collected it, and look. Who gets which alert is our assumption; a real lab would decide that itself, the way it decides who gets a critical-value call.</p>
+<li class="answer" data-who="Daniel" id="answer-3">
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">3</span> Why does the video's tube have two hours, when urine had one?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
+<p class="a t-answer">The tube in the video is a lung wash, and its window in our table is 120 minutes; unpreserved urine has 60. Tracer judges each specimen against its own window.</p>
 </li>
 <li class="answer" data-who="Karissa" id="answer-4">
-<div class="q-row"><p class="q t-question"><span class="q-num t-num">4</span> Why trust lab weeks written by AI?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">4</span> What would someone actually do with an alert?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
+<p class="a t-answer">They'd go to the place Tracer names, like the tube station or the unit that collected it, and look. Who gets which alert is our assumption; a real lab would decide that itself, the way it decides who gets a critical-value call.</p>
+</li>
+<li class="answer" data-who="Karissa" id="answer-5">
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">5</span> Why trust lab weeks written by AI?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
 <p class="a t-answer">We don't trust any single one. The AI only describes each lab: its units, routes, staffing and bad days. Our code checks every description against limits and the policy table, drops the implausible ones, and plays out every specimen itself. No clinical reviewer has checked them yet, so they're practice data, not evidence about a real lab.</p>
 </li>
-<li class="answer" data-who="Daniel" id="answer-5">
-<div class="q-row"><p class="q t-question"><span class="q-num t-num">5</span> Isn't it circular to test on data you generated?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
+<li class="answer" data-who="Daniel" id="answer-6">
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">6</span> Isn't it circular to test on data you generated?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
 <p class="a t-answer">Partly, yes. The fresh lab weeks came from the same generator, so a good result shows TracerNet learned the simulator's world, not that it works in a real lab. That's why the next step is a real lab's log with receipt scans.</p>
 </li>
-<li class="answer" data-who="Daniel" id="answer-6">
-<div class="q-row"><p class="q t-question"><span class="q-num t-num">6</span> Why a neural network and not something simpler?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
+<li class="answer" data-who="Daniel" id="answer-7">
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">7</span> Why a neural network and not something simpler?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
 <p class="a t-answer">We have both. The simpler survival model looks at one specimen at a time. TracerNet also reads the rest of the lab, and on the fair test that was worth about ten more minutes of warning per late specimen. The survival model stays as a baseline a lab scientist can read.</p>
 </li>
-<li class="answer" data-who="Daniel" id="answer-7">
-<div class="q-row"><p class="q t-question"><span class="q-num t-num">7</span> How often is it right about where the specimen is?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
+<li class="answer" data-who="Daniel" id="answer-8">
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">8</span> How often is it right about where the specimen is?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
 <p class="a t-answer">At 30 minutes of silence, the true place is in its top three about 88% of the time and its first guess about 55%, on synthetic data. So an alert says something is off more reliably than it says where.</p>
 </li>
-<li class="answer" data-who="Daniel" id="answer-8">
-<div class="q-row"><p class="q t-question"><span class="q-num t-num">8</span> How many false alarms?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
+<li class="answer" data-who="Daniel" id="answer-9">
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">9</span> How many false alarms?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
 <p class="a t-answer">Plenty, by design. At 6 alerts a shift, about half of TracerNet's alerts go to specimens that arrive in time, about three a shift. That's still the fewest per alert of any method we tested.</p>
 </li>
-<li class="answer" data-who="Karissa" id="answer-9">
-<div class="q-row"><p class="q t-question"><span class="q-num t-num">9</span> Why does the clock stop at receipt?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
+<li class="answer" data-who="Karissa" id="answer-10">
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">10</span> Why does the clock stop at receipt?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
 <p class="a t-answer">Where a window ends is a clinical call. Receipt in the lab is the standard measure, and it's what the policy table uses. A delay at the bench after receipt is real, but it's outside what Tracer watches.</p>
 </li>
-<li class="answer" data-who="Karissa" id="answer-10">
-<div class="q-row"><p class="q t-question"><span class="q-num t-num">10</span> Is any real patient or hospital data in this?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
+<li class="answer" data-who="Karissa" id="answer-11">
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">11</span> Is any real patient or hospital data in this?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
 <p class="a t-answer">No. We checked a public 100-patient MIMIC-IV extract and set it aside, because it describes intensive care, not a general lab. No data from any workplace is used anywhere.</p>
 </li>
-<li class="answer" data-who="Karissa" id="answer-11">
-<div class="q-row"><p class="q t-question"><span class="q-num t-num">11</span> Could a lab use it tomorrow?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
+<li class="answer" data-who="Karissa" id="answer-12">
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">12</span> Could a lab use it tomorrow?</p><span class="chip" data-chip="Karissa">Karissa</span></div>
 <p class="a t-answer">Not yet. It needs a real lab's scan log to test on, clinical review of the deadlines, and a decision about who answers the alerts. It needs no new hardware, though: only the scans the lab already records.</p>
 </li>
-<li class="answer" data-who="Daniel" id="answer-12">
-<div class="q-row"><p class="q t-question"><span class="q-num t-num">12</span> How did you use AI to build it?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
+<li class="answer" data-who="Daniel" id="answer-13">
+<div class="q-row"><p class="q t-question"><span class="q-num t-num">13</span> How did you use AI to build it?</p><span class="chip" data-chip="Daniel">Daniel</span></div>
 <p class="a t-answer">Claude Code, a coding agent, wrote the code and tests under rules I set, and I made the calls the repo couldn't. A small Claude model wrote the first version's scan trails: 11,967 of 12,000 passed a nine-check validator, for about two dollars. For version two, OpenAI models wrote the lab weeks, about seventy-three dollars in all. It's all in the AI teaming log in the repo.</p>
 </li>
 </ol>
