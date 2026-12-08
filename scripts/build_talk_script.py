@@ -193,8 +193,6 @@ def line(para: str) -> str:
     text = " ".join(para.split())
     if DIRECTION.fullmatch(text):
         return f'<p class="line sd">{esc(text)}</p>'
-    if re.match(r"\d+\. ", text):  # one of Karissa's points: she says it in her own words
-        return f'<p class="line point">{inline(text, directions=True)}</p>'
     return f'<p class="line">{inline(text, directions=True)}</p>'
 
 
@@ -284,7 +282,7 @@ def speakers_html(beats: list[dict], slides: dict[int, dict]) -> str:
 
 
 def answers_html(body: str) -> tuple[str, str, str]:
-    """The note above the answers, the ten answers, and the questions for a quiet room."""
+    """The note above the answers, the prepared answers, and the questions for a quiet room."""
     items = blocks(body)
     note = next(v for kind, v in items if kind == "p")
     answers = next(v for kind, v in items if kind == "ol")

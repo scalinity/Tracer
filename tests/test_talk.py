@@ -145,7 +145,7 @@ def test_the_two_speakers_split_the_time_evenly_and_trade_often():
                 order.append(who)
                 blocks.append([who, 0, None])
             elif who:
-                stated = re.search(r"\[(?:In her own words, about|About) (\d+) words", line)
+                stated = re.search(r"\[About (\d+) words", line)
                 if stated:
                     blocks[-1][2] = int(stated.group(1))
                 if not re.fullmatch(r"\[[^\]]*\]", line):

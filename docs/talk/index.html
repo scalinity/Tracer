@@ -84,7 +84,6 @@ body[data-at="0"] .rail{opacity:0}
 .track li.dk{background:linear-gradient(90deg,var(--daniel) 0 50%,var(--karissa) 50% 100%)}
 .track li.past{opacity:.6}
 .track li.now{opacity:1;height:calc(var(--u)*.7)}
-.where{display:none}
 
 /* ── 0. Title: the wordmark, the scan and the silence running off, and the run of show by speaker ── */
 .slide[data-layout="title"]{justify-content:center;padding-top:calc(var(--u)*4);padding-bottom:calc(var(--u)*7)}
@@ -450,7 +449,7 @@ body.presenter .pnav{display:flex}
   <button type="button" id="b-presenter">Presenter</button>
 </div>
 <p class="count sr" id="count" aria-live="polite"></p>
-<nav class="rail" aria-hidden="true"><ol class="track" id="track"></ol><p class="where" id="where"></p></nav>
+<nav class="rail" aria-hidden="true"><ol class="track" id="track"></ol></nav>
 <svg class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="tube" viewBox="0 0 72 28"><rect x="1" y="2" width="70" height="24" rx="12" fill="#eef2fa"/><rect x="25" y="2" width="22" height="24" fill="#0b0f1a" opacity=".1"/><path d="M30 8.5v11M33.5 8.5v11M37 8.5v11M41.5 8.5v11" fill="none" stroke="#0b0f1a" stroke-width="1.7" opacity=".6"/></symbol>
 <symbol id="tube-ghost" viewBox="0 0 72 28"><rect x="2" y="3" width="68" height="22" rx="11" fill="none" stroke="#9ea8c2" stroke-width="2.2" stroke-dasharray="5 5"/></symbol>
@@ -869,7 +868,6 @@ body.presenter .pnav{display:flex}
       li.classList.toggle("past", k < state.i);
       li.classList.toggle("now", k === state.i);
     });
-    document.getElementById("where").textContent = state.i === 0 ? "" : slides[state.i].dataset.beat;
   }
 
   function show(i, quiet) {

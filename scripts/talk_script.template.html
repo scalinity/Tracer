@@ -7,13 +7,14 @@
 <meta name="description" content="Every line of the Tracer talk, CAI 5724, December 9, with each slide, its plain-terms line, the run of show and a talk clock. Built from docs/talk/README.md by scripts/build_talk_script.py; do not edit by hand.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%2363C4D3' stroke-width='2'/%3E%3C/svg%3E">
 <style>
-/* The deck's tokens (docs/talk/index.html). Cyan is the clock and the current beat; each speaker has a colour.
+/* The page's own palette, beside the deck's (docs/talk/index.html). Cyan is the clock and the current beat; each
+   speaker has a colour, the deck's own in the dark theme and darker ones that read on white in light and print.
    Dark is the default whatever the OS says; L or the button switches. Keys: S starts or resets the clock, L theme. */
 :root{ color-scheme:dark;
   --canvas:#0C1417; --panel:#111C20; --raised:#16242A; --hair:#22343A; --hair-soft:#1A2A2F;
   --ink:#E4EDEF; --ink-dim:#A8BEC4; --ink-mute:#7A939A;
   --observed:#63C4D3; --infer:#9D8DF1; --warn:#E3A33C; --alarm:#D05A4A; --ok:#69B08A;
-  --daniel:#63C4D3; --karissa:#E8A0C8;
+  --daniel:#a8b6dc; --karissa:#f4ecd8;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
@@ -167,8 +168,6 @@ strong{font-weight:650}
 .line{max-width:62ch;color:var(--ink)}
 .line + .line{margin-top:.75em}
 .line.t-note{color:var(--ink-dim)}
-.line.point{font:400 clamp(19px,13px + .8vw,23px)/1.45 var(--sans)}
-.line.point + .line.point{margin-top:.45em}
 .sd{font-family:var(--sans);font-style:italic;font-weight:400;font-size:.7em;letter-spacing:0;color:var(--ink-mute)}
 p.line.sd{font:italic 400 15.5px/1.5 var(--sans)}
 .line + p.line.sd,p.line.sd + .line{margin-top:1em}
@@ -498,9 +497,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     var spoken = Array.prototype.filter.call(block.querySelectorAll(".line"), function (p) { return !p.classList.contains("sd"); });
     if (!spoken.length) return;
     var text = spoken[spoken.length - 1].textContent.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim();
-    var point = spoken[spoken.length - 1].classList.contains("point");
-    var m = point ? null : text.match(/[^.?!]*[.?!]+["'”’)]*$/);
-    if (point) text = "her last point, " + text.replace(/^\d+\.\s*/, "");
+    var m = text.match(/[^.?!]*[.?!]+["'”’)]*$/);
     var cue = document.createElement("p"), who = document.createElement("span");
     cue.className = "cue";
     who.className = "cue-who";
