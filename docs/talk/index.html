@@ -234,7 +234,7 @@ body[data-at="0"] .rail{opacity:0}
 .inputs{display:grid;row-gap:calc(var(--u)*1.2)}
 .inputs li{display:grid;grid-template-columns:calc(var(--u)*5.4) 1fr;column-gap:calc(var(--u)*1.5);align-items:center;height:calc(var(--u)*5.4);font:500 calc(var(--u)*2.2)/1.15 var(--ui);text-wrap:balance}
 .inputs svg{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);border-radius:calc(var(--u)*1.2);background:var(--bench)}
-.wires{width:calc(var(--u)*8);height:calc(var(--u)*25.2)}
+.wires{width:calc(var(--u)*7);height:calc(var(--u)*25.2);justify-self:end}  /* a gap after the longest label */
 .wires path{fill:none;stroke:var(--infer);stroke-width:2.5;stroke-linecap:round;opacity:.7}
 .net{display:grid;justify-items:center;row-gap:calc(var(--u)*.9);font:600 calc(var(--u)*2.5)/1.1 var(--ui);letter-spacing:-.01em}
 .net svg{width:calc(var(--u)*11.5);height:calc(var(--u)*11.5)}
