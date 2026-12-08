@@ -256,7 +256,7 @@ And from me: a missed window costs a patient a second collection, so every minut
 
 ### Slide 12 · Questions · 11:40 to 15:00 · Both
 
-**Screen:** "Questions?" The phone page's QR code, and three addresses: try it (the phone page), read it (the short explainer), code (the repository).
+**Screen:** "Questions?" Under it, the title's sentence again: Tracer warns the lab when a specimen goes quiet. The phone page's QR code, and three addresses: scan to try it (the phone page), read it (the short explainer), code (the repository).
 
 **Notes:** Take questions. Either of us can answer any of them; the prepared answers are below. Stop at 15:00 even mid-question, and offer to talk after.
 
