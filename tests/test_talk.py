@@ -166,6 +166,13 @@ def test_a_speakers_time_never_reads_sixty_seconds():
     assert [duration(n) for n in (0, 129, 130, 519, 569, 580)] == ["0:00", "1:00", "1:00", "4:00", "4:23", "4:28"]
 
 
+def test_a_script_without_one_speakers_lines_is_refused():
+    import pytest
+
+    with pytest.raises(ValueError, match="Karissa has no lines"):
+        generator().render(re.sub(r"\*\*Karissa:\*\*", "**Daniel:**", SCRIPT))
+
+
 def test_both_parts_are_written_out():
     """Both speakers' lines are written word for word (decided December 8), so no section is a list of points."""
     for n, lines in script_notes().items():

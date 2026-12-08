@@ -273,6 +273,8 @@ def speakers_html(beats: list[dict], slides: dict[int, dict]) -> str:
         count = sum(spoken_words(p) for b in beats for block in slides[b["n"]]["speakers"] if block["who"] == name
                     for p in block["paras"])
         listed = sorted(set(on))
+        if not listed:
+            raise ValueError(f"{name} has no lines in the script")
         where = ", ".join(str(n) for n in listed[:-1]) + f" and {listed[-1]}" if len(listed) > 1 else str(listed[0])
         cards.append(
             f'<li class="speaker" data-who="{name}"><span class="speaker-name">{FULL_NAMES[name]}</span>'
