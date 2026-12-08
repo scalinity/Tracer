@@ -156,7 +156,7 @@ strong{font-weight:650}
   .beat{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);column-gap:44px;align-items:start}
   .beat-head{grid-column:1;grid-row:1 / span 12;position:sticky;top:calc(var(--stick,53px) + 16px)}
   .beat > .block{grid-column:2}
-  .beat > .block:first-of-type{margin-top:0}
+  .beat-head + .block{margin-top:0}
 }
 .screen-label{color:var(--ink-dim);font-weight:600;margin-right:.35em}
 [data-filter="karissa"] #before{display:none}  /* the setup holds commands, and Karissa's view carries none */
@@ -272,7 +272,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
   .after{padding:0;border:0;margin-top:14pt}
   .beat{display:grid;grid-template-columns:2.3in minmax(0,1fr);column-gap:14pt;align-items:start;padding:8pt 0 0;margin-top:12pt;border:0;border-top:1.5pt solid var(--ink)}
   .beat > .block{grid-column:2}
-  .beat > .block:first-of-type{margin-top:0}
+  .beat-head + .block{margin-top:0}
   .thumb{margin-top:5pt;max-width:none}
   .thumb img{border:.5pt solid #9A9A9A;border-radius:3pt}
   .plain-box{margin-top:5pt;max-width:none;padding:5pt 6pt;border:0;border-radius:2pt;background:#FFF4D6;font:400 9pt/1.4 var(--sans)}
