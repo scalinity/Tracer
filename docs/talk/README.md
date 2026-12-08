@@ -139,11 +139,11 @@ Thanks, Karissa. Tracer watches that silence. Every five minutes, for every spec
 
 Here's one specimen in our 3D demo. The white capsule is where the tube really is. The glow is where Tracer thinks it is, because Tracer never sees the tube itself. The clock at the bottom counts minutes since it left the ward, and the bar is the risk that it misses its two-hour deadline.
 
-[Point at the bar as it climbs.]
+[Point at the bar as it climbs. The alert fires about 27 seconds in; say the next part once it shows.]
 
 The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes of silence the risk crosses the line, and Tracer raises the alert: check the tube station. That's ninety-five minutes before the deadline. Someone finds it, and it's scanned in at sixty-eight minutes, well inside its window. That alert is TracerNet's own, on synthetic data.
 
-[About 115 words. The video starts by itself when the slide opens: the alert fires about 27 seconds in, and the end card shows at about 51 seconds and holds on its last frame.]
+[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame.]
 
 ### Slide 5 · Beat Tracer · 3:40 to 6:10 · Daniel, then Karissa · hands-on
 
