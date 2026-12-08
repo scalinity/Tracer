@@ -584,7 +584,7 @@ body.presenter .pnav{display:flex}
   <div class="stage s4">
     <div class="screen">
       <img class="still" src="media/stalled-tube.jpg" alt="">
-      <video class="clip" src="media/stalled-tube.mp4" poster="media/stalled-tube.jpg" muted playsinline preload="auto" aria-label="The 3D demo: a tube stalls at a tube station, Tracer raises its alert at 25 minutes of silence, and the tube is found with 95 minutes of warning."></video>
+      <video class="clip" src="media/stalled-tube.mp4" poster="media/stalled-tube.jpg" muted playsinline preload="metadata" aria-label="The 3D demo: a tube stalls at a tube station, Tracer raises its alert at 25 minutes of silence, and the tube is found with 95 minutes of warning."></video>
     </div>
   </div>
   <div class="plain"><span class="tag">In plain terms</span><p class="legend"><span>The white capsule is the real tube.</span> <span>The glow is Tracer's best guess of where it is.</span> <span>The bar is the risk that it arrives too late.</span></p></div>
@@ -891,6 +891,17 @@ body.presenter .pnav{display:flex}
   var clip = document.querySelector("video.clip"), game = document.querySelector("iframe.game");
   var CLIP_AT = clip ? slides.indexOf(clip.closest(".slide")) : -1, GAME_AT = game ? slides.indexOf(game.closest(".slide")) : -1;
   var shown = -1;
+  /* On a laptop the whole video is fetched into memory once, because a browser buffers only about 15 seconds ahead
+     of a paused video and a network that drops mid-talk would freeze it at the alert. It takes the video's place
+     whenever its slide is not showing. Phones, which only visit, stream it when the slide opens. */
+  var wholeClip = null;
+  function swapClip() { if (wholeClip && clip.src !== wholeClip && state.i !== CLIP_AT) clip.src = wholeClip; }
+  if (clip && !PRESENTER && window.fetch && !window.matchMedia("(max-aspect-ratio: 4/5)").matches) {
+    fetch(clip.getAttribute("src"))
+      .then(function (r) { if (!r.ok) throw new Error("video " + r.status); return r.blob(); })
+      .then(function (b) { wholeClip = URL.createObjectURL(b); swapClip(); })
+      .catch(function () {});
+  }
   function media() {
     if (PRESENTER || state.i === shown) return;
     shown = state.i;
@@ -899,7 +910,7 @@ body.presenter .pnav{display:flex}
         clip.currentTime = 0;
         var playing = clip.play();
         if (playing && playing.catch) playing.catch(function () {});
-      } else clip.pause();
+      } else { clip.pause(); swapClip(); }
     }
     if (game) {
       if ((shown === GAME_AT || shown === CLIP_AT) && !game.hasAttribute("src")) game.setAttribute("src", game.getAttribute("data-src"));

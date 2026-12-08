@@ -71,7 +71,7 @@ The slides run on the M5, whose screen is shared. The script is read from a seco
 
 Slide keys: right arrow, space, Page Down or click for next; left arrow or Page Up for back; **Home** and **End** for the first and last slide; **F** full screen; **N** notes on this screen (for rehearsal, not for the shared screen); **S** starts or resets the talk clock; **P** a presenter window with the notes and the clock; the number keys 0 to 9 jump to slides 0 to 9. A slide clicker that sends Page Down and Page Up works too.
 
-Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on.
+Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On a laptop the slides keep the whole video in memory once it has loaded, a few seconds after they open, so a network that drops mid-talk cannot stop it. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on.
 
 The backups: the phone hotspot, and an offline copy of `docs/` on the M5. The slides and the video open straight from disk, but the live game needs a server, so serve the copy first and open <http://localhost:8000/talk/>:
 
