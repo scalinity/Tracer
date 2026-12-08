@@ -312,6 +312,7 @@ const { chromium } = require(PLAYWRIGHT);
       danielCuesShown: of('.block[data-who="Daniel"] .cue').filter(shown).length,
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       followStartsOff: document.getElementById("b-follow").getAttribute("aria-pressed") === "false",
+      setupHidden: !shown(document.getElementById("before")),
     };
   });
   out.script.errors = serrors;
@@ -412,6 +413,7 @@ def test_the_script_page_opens_on_one_speakers_lines(browser_result):
     assert s["danielLinesShown"] == 0 and s["danielCuesShown"] == s["danielBlocks"] > 0, s
     assert s["overflow"] <= 0, "the script page scrolls sideways on a phone"
     assert s["followStartsOff"], "the clock must not scroll a reader away from their line unless asked"
+    assert s["setupHidden"], "Karissa's view of the script must not show the setup commands"
 
 
 
