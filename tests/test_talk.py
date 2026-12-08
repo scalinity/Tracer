@@ -126,6 +126,18 @@ def test_every_local_link_on_the_slides_exists():
             assert (target / "index.html" if target.is_dir() else target).is_file(), link
 
 
+def test_the_title_strip_is_the_run_of_show():
+    """The strip on slide 0 is drawn from fixed lengths; it must match the slides' times and speakers."""
+    slides = parsed().slides
+    timed = [s["data"] for s in slides if s["data"].get("data-start")]
+    tone = lambda who: "dk" if ("Both" in who or ("Daniel" in who and "Karissa" in who)) else ("k" if "Karissa" in who else "d")
+    title = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)[0]
+    segs = [(cls, int(t)) for cls, t in re.findall(r'<i class="(k|d|dk)" style="--t:(\d+)"', title)]
+    assert segs == [(tone(d["data-who"]), secs(d["data-end"]) - secs(d["data-start"])) for d in timed]
+    for group in re.findall(r'<li style="--t:(\d+)">(.*?)</li>', title, flags=re.S):
+        assert int(group[0]) == sum(int(t) for t in re.findall(r'--t:(\d+)', group[1])), group
+
+
 def test_slides_4_to_12_say_in_their_footer_that_the_data_is_synthetic():
     """Every slide from the demo on shows the demo or its numbers, and its footer says so; the ones before do not."""
     chunks = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)
