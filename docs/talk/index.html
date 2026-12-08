@@ -924,6 +924,9 @@ body.presenter .pnav{display:flex}
       }
     });
     game.classList.add("ready");
+    /* The game focuses its first card at the start of each round, and keeps playing after its slide is left. Off its
+       slide that would swallow the keys only this page knows (space, the digits, N, S, P), so focus comes back here. */
+    doc.addEventListener("focusin", function () { if (state.i !== GAME_AT) { game.blur(); window.focus(); } });
     doc.addEventListener("keydown", function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       var k = e.key;
