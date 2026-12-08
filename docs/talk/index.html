@@ -810,7 +810,7 @@ body.presenter .pnav{display:flex}
 
 </main>
 
-<div class="notes" id="notes" aria-live="polite">
+<div class="notes" id="notes">
   <div class="pnav"><button type="button" id="p-prev">← Back</button><button type="button" id="p-next">Next →</button><button type="button" id="p-clock">Start the clock</button><a href="script.html" target="_blank" rel="noopener">Script</a></div>
   <div class="nhead" id="nhead"></div>
   <div class="nbody" id="nbody"></div>
@@ -987,8 +987,9 @@ body.presenter .pnav{display:flex}
     });
   }
 
-  function renderNotes() {
-    var s = slides[state.i], d = s.dataset;
+  /* The notes' heading: the beat, its speakers, its planned time and the clock. It alone changes every second. */
+  function renderHead() {
+    var d = slides[state.i].dataset;
     var head = '<span class="beat">' + state.i + ". " + esc(d.beat) + "</span>";
     if (d.who) head += "<span>" + speakers(d.who) + "</span>";
     if (d.start) head += "<span>planned " + d.start + " to " + d.end + "</span>";
@@ -1002,7 +1003,12 @@ body.presenter .pnav{display:flex}
       head += '<span class="clk idle">Clock not started. Press S to start it.</span>';
     }
     document.getElementById("nhead").innerHTML = head;
-    var src = s.querySelector(".notes-src"), body = document.getElementById("nbody"), block = null;
+    document.getElementById("p-clock").textContent = started() ? "Reset the clock" : "Start the clock";
+  }
+
+  function renderNotes() {
+    renderHead();
+    var s = slides[state.i], src = s.querySelector(".notes-src"), body = document.getElementById("nbody"), block = null;
     body.innerHTML = src ? src.innerHTML : "";
     /* Group each speaker's paragraphs so their tone runs down the left edge. */
     Array.prototype.slice.call(body.children).forEach(function (p) {
@@ -1016,13 +1022,12 @@ body.presenter .pnav{display:flex}
     });
     var nx = slides[state.i + 1];
     document.getElementById("nextup").textContent = nx ? "Next: " + nx.dataset.beat + (nx.dataset.who ? ", " + nx.dataset.who : "") : "Last slide. Stop at " + clock(TOTAL) + ".";
-    document.getElementById("p-clock").textContent = started() ? "Reset the clock" : "Start the clock";
   }
 
   function toggleClock() {
     state.clock = started() ? { acc: 0, since: null } : { acc: 0, since: Date.now() };
     state.clockKnown = true;
-    renderNotes();
+    renderHead();
     share();
   }
 
@@ -1082,11 +1087,11 @@ body.presenter .pnav{display:flex}
     var c = validClock(d.clock);
     if (c) { state.clock = c; state.clockKnown = true; }
     if (typeof d.i === "number" && d.i % 1 === 0 && d.i >= 0 && d.i < slides.length) show(d.i, true);
-    else if (c) renderNotes();
+    else if (c) renderHead();
   };
 
   if (PRESENTER) { document.body.classList.add("presenter"); document.title = "Tracer talk, presenter"; }
-  setInterval(function () { if (state.clock.since) renderNotes(); }, 1000);
+  setInterval(function () { if (state.clock.since) renderHead(); }, 1000);
   show(fromHash(), true);
   /* The type is measured again once the slides' own typeface has loaded. */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(slides[state.i]); });
