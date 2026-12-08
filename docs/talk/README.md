@@ -59,7 +59,7 @@ Minute by minute, for whoever keeps time:
 | 13 | Questions. |
 | 14 | Questions. Stop at 15:00 even mid-question, and offer to talk after. |
 
-If the talk runs long, cut in this order: the second Beat Tracer round (Daniel plays one round, then Karissa asks for hands), then the answer from the room in the debrief, then Daniel's sentence on one alert a shift on slide 9. Never cut the result chart or the limits.
+If the talk runs long, cut in this order: the second Beat Tracer round (Daniel plays one round, then Karissa asks for hands), then the answer from the room in the debrief, then Daniel's sentence on one alert a shift on slide 9, then Daniel's last sentence on slide 11 ("And it runs on the scans a lab already has."), which slide 3 already said. Never cut the result chart or the limits.
 
 ## Before the talk
 
