@@ -23,7 +23,7 @@
   --ink:#0b0f1a; --bench:#121829; --lift:#1c2439; --edge:rgba(255,255,255,.13); --edge-soft:rgba(255,255,255,.07);
   --text:#eef2fa; --lede:#c7cee0; --mute:#9ea8c2;
   --scan:#7fe3ff; --infer:#b99cff; --alert:#ffb454; --deadline:#ff6b86; --ok:#8fe8a8;
-  --karissa:#f4ecd8; --daniel:#8d9fd0;
+  --karissa:#f4ecd8; --daniel:#a8b6dc;
   --qr-paper:#ffffff;
   --ui:"Outfit",Arial,sans-serif; --mono:"DM Mono",ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -80,6 +80,7 @@ body[data-at="0"] .rail{opacity:0}
 .track{display:flex;align-items:center;gap:calc(var(--u)*.3);width:100%;height:100%}
 .track li{flex:1 1 0;height:calc(var(--u)*.24);border-radius:99px;background:var(--c);opacity:.28;transition:opacity .25s ease,height .25s var(--ease)}
 .track li.k{--c:var(--karissa)} .track li.d{--c:var(--daniel)}
+.track li.d:not(.past):not(.now){opacity:.38}  /* Daniel's darker tone needs more to read as unplayed as Karissa's does */
 .track li.dk{background:linear-gradient(90deg,var(--daniel) 0 50%,var(--karissa) 50% 100%)}
 .track li.past{opacity:.6}
 .track li.now{opacity:1;height:calc(var(--u)*.7)}
