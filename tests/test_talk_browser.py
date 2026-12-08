@@ -58,7 +58,7 @@ const { chromium } = require(PLAYWRIGHT);
   try { browser = await chromium.launch({ channel: "chrome", headless: true }); }
   catch (e) { console.log(JSON.stringify({ skip: "Google Chrome did not start: " + String(e.message).split("\\n")[0] })); return; }
   const out = { sizes: [], keys: {}, script: {} };
-  const until = async (p, fn) => { try { await p.waitForFunction(fn, null, { timeout: 5000 }); return true; } catch (e) { return false; } };
+  const until = async (p, fn, ms) => { try { await p.waitForFunction(fn, null, { timeout: ms || 5000 }); return true; } catch (e) { return false; } };
   const watch = (page, list) => {
     page.on("pageerror", (e) => list.push(String(e)));
     page.on("console", (m) => { if (m.type() === "error") list.push(m.text()); });
@@ -165,6 +165,53 @@ const { chromium } = require(PLAYWRIGHT);
   k.mainStillOnDeck = page.url().includes("/talk/index.html");
   k.errors = errors;
   await ctx.close();
+
+  // On stage, on a laptop whose system setting is light: the video, the live game and the presenter window.
+  const mctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, colorScheme: "light" });
+  const m = await mctx.newPage();
+  const md = out.media = {};
+  const merrors = out.mediaErrors = [];
+  watch(m, merrors);
+  const clip = () => document.querySelector("video.clip");
+  await m.goto(BASE + "/talk/index.html#3", { waitUntil: "load" });
+  md.wholeVideoInMemory = await until(m, () => document.querySelector("video.clip").src.startsWith("blob:"), 15000);
+  await m.keyboard.press("ArrowRight");
+  md.plays = await until(m, () => !document.querySelector("video.clip").paused && document.querySelector("video.clip").currentTime > 0.2);
+  await m.keyboard.press("ArrowRight");
+  md.pausesOnLeave = await m.evaluate(() => document.querySelector("video.clip").paused);
+  await m.keyboard.press("ArrowLeft");
+  md.rewindsOnReturn = await m.evaluate(() => document.querySelector("video.clip").currentTime < 1);
+  await m.keyboard.press("ArrowRight");
+  md.gameReady = await until(m, () => !!document.querySelector("iframe.game.ready"), 15000);
+  const frame = m.frames().find((f) => f.url().includes("/demo/"));
+  md.gameDark = !!frame && await frame.evaluate(() => {
+    const [r, g, b] = getComputedStyle(document.body).backgroundColor.match(/\\d+/g).map(Number);
+    return r + g + b < 150;
+  });
+  if (frame) await frame.click("#game-go");
+  await m.keyboard.press("ArrowRight");
+  md.arrowLeavesTheGame = await until(m, () => location.hash === "#6");
+  // The game focuses a card at the start of each round, even with its slide gone; focus has to come back.
+  if (frame) await frame.evaluate(() => { const b = document.querySelector("button:not([disabled])") || document.body; b.focus(); });
+  md.focusStaysOnTheDeck = await m.evaluate(() => document.activeElement !== document.querySelector("iframe.game"));
+  await m.keyboard.press("9");
+  md.digitsWorkAfterTheGame = await until(m, () => location.hash === "#9");
+  await m.emulateMedia({ media: "print" });
+  md.printShowsTheGamesPicture = await m.evaluate(() => getComputedStyle(document.querySelector(".shot")).visibility === "visible");
+  await m.emulateMedia({ media: "screen" });
+  // With the network gone, the video still plays to its end.
+  await mctx.setOffline(true);
+  await m.keyboard.press("4");
+  await m.evaluate(() => { document.querySelector("video.clip").playbackRate = 16; });
+  md.playsThroughOffline = await until(m, () => document.querySelector("video.clip").ended || document.querySelector("video.clip").currentTime > 55, 15000);
+  await mctx.setOffline(false);
+  const pres = await mctx.newPage();
+  watch(pres, merrors);
+  await pres.goto(BASE + "/talk/index.html?presenter#4", { waitUntil: "load" });
+  await pres.waitForTimeout(500);
+  md.presenterPlaysNothing = await pres.evaluate(() => document.querySelector("video.clip").paused
+    && !document.querySelector("iframe.game").hasAttribute("src") && !document.querySelector("video.clip").src.startsWith("blob:"));
+  await mctx.close();
 
   // The channel on its own, in a context of its own: a probe page listens on the old channel and plays a
   // stranger on the new one.
@@ -312,6 +359,12 @@ def test_the_presenter_keys_work(browser_result):
     assert k["clockLink"] == {"scriptOpensRunning": True, "pauseReachesSlides": True, "pauseReachesPresenter": True,
                               "slidesStayOnTheirSlide": True, "resetReachesSlides": True, "slidesStartReachesScript": True}, \
         "the slides, the presenter window and the script page must share one clock"
+
+
+def test_the_video_and_the_game_behave_on_stage(browser_result):
+    assert browser_result["mediaErrors"] == [], browser_result["mediaErrors"]
+    failed = [name for name, ok in browser_result["media"].items() if ok is not True]
+    assert len(browser_result["media"]) == 12 and not failed, failed
 
 
 def test_the_script_page_opens_on_one_speakers_lines(browser_result):
