@@ -18,8 +18,10 @@ TEMPLATE = HERE / "talk_script.template.html"
 SPEAKERS = ("Daniel", "Karissa")
 DIRECTION = re.compile(r"\[[^\]]*\]")
 TOKEN = re.compile(r"<(https?://[^>\s]+)>|`([^`]+)`")
-PLACEHOLDERS = ("HEADING", "LEDE", "RUN_OF_SHOW_NAV", "SLIDES_NOTE", "BEATS", "ANSWERS_NOTE",
+PLACEHOLDERS = ("HEADING", "LEDE", "SPEAKERS", "RUN_OF_SHOW_NAV", "SLIDES_NOTE", "BEATS", "ANSWERS_NOTE",
                 "PREPARED_ANSWERS", "QUIET_ROOM", "TIMEKEEPING", "BEFORE_THE_TALK", "TOTAL")
+FULL_NAMES = {"Daniel": "Daniel Escalante", "Karissa": "Karissa Kocourek"}
+PACE = 130  # words a minute, the pace the script's word counts assume
 
 
 def esc(text: str) -> str:
@@ -142,16 +144,19 @@ def run_of_show(body: str) -> tuple[list[dict], list[tuple[str, object]]]:
 
 
 def slide_bodies(body: str) -> tuple[str, dict[int, dict]]:
-    """The note before the first slide, and each slide's heading parts, screen text and speaker blocks."""
+    """The note before the first slide, and each slide's heading parts, screen text, plain-terms line and speaker
+    blocks."""
     parts = re.split(r"^### Slide (\d+) (.*)$", body, flags=re.M)
     slides = {}
     for k in range(1, len(parts), 3):
         heading = [p.strip() for p in parts[k + 1].split("·") if p.strip()]
-        screen, speakers, current = "", [], None
+        screen, plain, speakers, current = "", "", [], None
         for para in paragraphs(parts[k + 2]):
-            m = re.match(r"^\*\*(Daniel|Karissa|Notes|Screen):\*\*\s*(.*)$", para, re.S)
+            m = re.match(r"^\*\*(Daniel|Karissa|Notes|Screen|In plain terms):\*\*\s*(.*)$", para, re.S)
             if m and m.group(1) == "Screen":
                 screen, current = m.group(2), None
+            elif m and m.group(1) == "In plain terms":
+                plain, current = m.group(2), None
             elif m:
                 current = {"who": m.group(1), "paras": [m.group(2)] if m.group(2) else []}
                 speakers.append(current)
@@ -159,7 +164,7 @@ def slide_bodies(body: str) -> tuple[str, dict[int, dict]]:
                 current["paras"].append(para)
             else:
                 raise ValueError(f"slide {parts[k]}: a paragraph with no speaker: {para[:60]}")
-        slides[int(parts[k])] = {"heading": heading, "screen": screen, "speakers": speakers}
+        slides[int(parts[k])] = {"heading": heading, "screen": screen, "plain": plain, "speakers": speakers}
     return parts[0], slides
 
 
@@ -210,6 +215,10 @@ def beat_html(beat: dict, slide: dict) -> str:
         f'<h2 class="beat-name t-beat" id="beat-{n}-name">{esc(beat["name"])}</h2>',
         f'<p class="beat-who t-meta">{who_html}<span class="room">The room is: {esc(beat["room"])}</span></p>',
     ]
+    out.append(f'<figure class="thumb"><img src="thumbs/slide-{n:02d}.jpg" alt="Slide {n}: {esc(beat["name"])}" '
+               f'width="640" height="360" loading="lazy" decoding="async"></figure>')
+    if slide["plain"]:
+        out.append(f'<p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> {inline(slide["plain"])}</p>')
     if slide["screen"]:
         out.append(f'<p class="screen t-small"><span class="screen-label">On screen</span> {inline(slide["screen"])}</p>')
     out.append("</header>")
@@ -243,6 +252,28 @@ def nav_html(beats: list[dict], slides: dict[int, dict]) -> str:
             + (' <span class="seg-tag">Hands-on</span>' if hands_on else "")
             + "</span></a></li>")
     return "\n".join(out)
+
+
+def spoken_words(text: str) -> int:
+    """Words a speaker says: stage directions and bare punctuation are not counted."""
+    return sum(1 for w in DIRECTION.sub(" ", text).split() if re.search(r"[A-Za-z0-9]", w))
+
+
+def speakers_html(beats: list[dict], slides: dict[int, dict]) -> str:
+    """One card per speaker: the slides they speak on, their words, and the time those words take at PACE."""
+    cards = []
+    for name in SPEAKERS:
+        on = [b["n"] for b in beats for block in slides[b["n"]]["speakers"] if block["who"] == name]
+        count = sum(spoken_words(p) for b in beats for block in slides[b["n"]]["speakers"] if block["who"] == name
+                    for p in block["paras"])
+        minutes = count / PACE
+        listed = sorted(set(on))
+        where = ", ".join(str(n) for n in listed[:-1]) + f" and {listed[-1]}" if len(listed) > 1 else str(listed[0])
+        cards.append(
+            f'<li class="speaker" data-who="{name}"><span class="speaker-name">{FULL_NAMES[name]}</span>'
+            f'<span class="speaker-meta t-meta">Slides {where}</span>'
+            f'<span class="speaker-meta t-meta">{count} words, about {int(minutes)}:{round(minutes % 1 * 60):02d}</span></li>')
+    return '<ul class="speakers" aria-label="Who speaks when">\n' + "\n".join(cards) + "\n</ul>"
 
 
 def answers_html(body: str) -> tuple[str, str, str]:
@@ -279,6 +310,7 @@ def render(markdown: str) -> str:
     fills = {
         "HEADING": esc(title),
         "LEDE": inline(intro),
+        "SPEAKERS": speakers_html(beats, slides),
         "RUN_OF_SHOW_NAV": nav_html(beats, slides),
         "SLIDES_NOTE": "\n".join(f'<p class="prose">{inline(p)}</p>' for p in paragraphs(note)),
         "BEATS": "\n\n".join(beat_html(b, slides[b["n"]]) for b in beats),

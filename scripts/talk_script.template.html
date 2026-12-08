@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tracer talk script</title>
-<meta name="description" content="Every line and outline of the Tracer talk, CAI 5724, December 9, with the run of show and a talk clock. Built from docs/talk/README.md by scripts/build_talk_script.py; do not edit by hand.">
+<meta name="description" content="Every line of the Tracer talk, CAI 5724, December 9, with each slide, its plain-terms line, the run of show and a talk clock. Built from docs/talk/README.md by scripts/build_talk_script.py; do not edit by hand.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%2363C4D3' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 /* The deck's tokens (docs/talk/index.html). Cyan is the clock and the current beat; each speaker has a colour.
@@ -140,6 +140,23 @@ strong{font-weight:650}
 .chip{display:inline-block;padding:1px 10px;border-radius:999px;font:600 13.5px/1.5 var(--sans);color:var(--c);
   border:1px solid color-mix(in srgb,var(--c) 45%,var(--canvas));background:color-mix(in srgb,var(--c) 10%,var(--canvas))}
 .screen{margin-top:16px;max-width:68ch;color:var(--ink-mute)}
+/* Each beat shows its slide and its plain-terms line, the way the slides show it, beside the lines. */
+.thumb{margin-top:18px;max-width:420px}
+.thumb img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--hair);background:#05090B}
+.plain-box{margin-top:14px;max-width:420px;padding:12px 14px;border-radius:8px;font:400 15.5px/1.5 var(--sans);color:var(--ink);
+  background:color-mix(in srgb,var(--warn) 13%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 34%,transparent)}
+.plain-label{display:block;margin-bottom:4px;font:600 11.5px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+.speakers{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;max-width:62ch}
+.speaker{flex:1 1 220px;display:flex;flex-direction:column;gap:3px;padding:12px 16px;border-left:3px solid var(--c);border-radius:6px;background:var(--panel)}
+.speaker-name{font:600 17px/1.3 var(--sans);color:var(--c)}
+.speaker-meta{color:var(--ink-dim)}
+@media (min-width:1240px){
+  .read{max-width:1320px}
+  .beat{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);column-gap:44px;align-items:start}
+  .beat-head{grid-column:1;grid-row:1 / span 12;position:sticky;top:calc(var(--stick,53px) + 16px)}
+  .beat > .block{grid-column:2}
+  .beat > .block:first-of-type{margin-top:0}
+}
 .screen-label{color:var(--ink-dim);font-weight:600;margin-right:.35em}
 
 .block{margin-top:30px;padding-left:22px;border-left:2px solid var(--c)}
@@ -235,10 +252,11 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
   :root,:root[data-theme="light"]{ color-scheme:light;
     --canvas:#FFFFFF; --panel:#FFFFFF; --raised:#FFFFFF; --hair:#9A9A9A; --hair-soft:#C8C8C8;
     --ink:#000000; --ink-dim:#222222; --ink-mute:#5A5A5A;
-    --observed:#000000; --alarm:#000000; --daniel:#000000; --karissa:#000000; }
+    --observed:#0F6E7C; --alarm:#B0402B; --warn:#8F5A06; --daniel:#0F6E7C; --karissa:#A3407A; }
   @page{margin:16mm 18mm}
   body{font:400 11pt/1.45 var(--serif)}
   .bar,.rail,.gutter,.skip,.filter-note{display:none !important}
+  #before{display:none}
   .print-only{display:block}
   .frame{display:block}
   .read{padding:0;max-width:none}
@@ -247,9 +265,21 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
   .lede,.page-head .prose{font-size:10pt;margin-top:4pt}
   .print-who{margin-top:8pt;font:700 13pt/1.3 var(--serif)}
   .print-who:empty{display:none}
-  .beat,.after{padding:0;border:0;margin-top:14pt}
+  .speakers{gap:8pt;margin-top:8pt;max-width:none}
+  .speaker{padding:5pt 8pt;background:#F4F7F6;border-left-width:2.5pt}
+  .speaker-name{font-size:11pt}
+  .speaker-meta{font-size:9pt}
+  .after{padding:0;border:0;margin-top:14pt}
+  .beat{display:grid;grid-template-columns:2.3in minmax(0,1fr);column-gap:14pt;align-items:start;padding:8pt 0 0;margin-top:12pt;border:0;border-top:1.5pt solid var(--ink)}
+  .beat > .block{grid-column:2}
+  .beat > .block:first-of-type{margin-top:0}
+  .thumb{margin-top:5pt;max-width:none}
+  .thumb img{border:.5pt solid #9A9A9A;border-radius:3pt}
+  .plain-box{margin-top:5pt;max-width:none;padding:5pt 6pt;border:0;border-radius:2pt;background:#FFF4D6;font:400 9pt/1.4 var(--sans)}
+  .plain-label{font-size:7.5pt;margin-bottom:2pt}
+  .screen{display:none}
   .beat > :not(.gutter){opacity:1 !important}
-  .beat-head{border-top:1.5pt solid var(--ink);padding-top:6pt;break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  .beat-head{grid-column:1;grid-row:1 / span 12;break-inside:avoid;page-break-inside:avoid}
   .beat-meta{font-size:10pt;color:var(--ink-dim)}
   .window{color:var(--ink) !important;font-weight:700}
   .beat-name{font:700 15pt/1.2 var(--serif);margin-top:2pt}
@@ -322,6 +352,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <header class="page-head">
 <h1 class="t-title">{{HEADING}}</h1>
 <p class="lede">{{LEDE}}</p>
+{{SPEAKERS}}
 {{SLIDES_NOTE}}
 <p class="print-who print-only" id="print-who"></p>
 </header>
