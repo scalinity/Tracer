@@ -64,7 +64,7 @@ class Slides(HTMLParser):
             self._in_notes = True
         if self._in_notes and tag == "p":
             self._p = []
-        for key in ("href", "src"):
+        for key in ("href", "src", "data-src", "poster"):
             if a.get(key):
                 self.links.append(a[key])
 
@@ -111,12 +111,16 @@ def test_the_run_of_show_runs_its_length_with_no_gap():
 
 
 def test_every_local_link_on_the_slides_exists():
-    for link in parsed().links:
+    """Links, images, the video and its poster, the game's frame and every url() in the slides' stylesheet."""
+    css = re.findall(r"url\(\s*['\"]?([^'\")\s]+)", DECK.split("</style>")[0])
+    assert css, "the stylesheet's fonts should be found"
+    for link in parsed().links + css:
         if link.startswith(("http", "data:", "#")):
             continue
         path = link.split("#")[0].split("?")[0]
         if path:
-            assert (TALK / path).resolve().is_file(), link
+            target = (TALK / path).resolve()
+            assert (target / "index.html" if target.is_dir() else target).is_file(), link
 
 
 def test_slides_4_to_12_say_in_their_footer_that_the_data_is_synthetic():
