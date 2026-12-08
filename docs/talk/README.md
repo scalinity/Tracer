@@ -147,7 +147,7 @@ The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes
 
 ### Slide 5 · Beat Tracer · 3:40 to 6:10 · Daniel, then Karissa · hands-on
 
-**Screen:** "Beat Tracer." The QR code for the seeded game, so everyone plays the same rounds, and the rule in one line: One will be late. Tap it before Tracer does. Beside it, the game itself, live inside the slide, which Daniel plays on the shared screen.
+**Screen:** "Beat Tracer." The QR code for the seeded game, so everyone plays the same rounds, and the rule in one line: One will be late. Tap it before Tracer does. Beside it, the game itself, live inside the slide, which Daniel plays on the shared screen. Daniel's copy plays other rounds than the room's, so the shared screen never gives away which tube is late.
 
 **In plain terms:** Six tubes leave. One will be late. Spot it before the computer does. Too early and you may pick wrong; too late and there's no warning.
 

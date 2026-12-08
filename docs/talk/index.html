@@ -608,7 +608,7 @@ body.presenter .pnav{display:flex}
   <div class="phone">
     <span class="glass">
       <img class="shot" src="media/beat-tracer.png" alt="">
-      <iframe class="game" data-src="../demo/?seed=18#beat" title="Beat Tracer, the game, live"></iframe>
+      <iframe class="game" data-src="../demo/?seed=1#beat" title="Beat Tracer, the game, live"></iframe>
     </span>
   </div>
   <div class="plain"><span class="tag">In plain terms</span><p>Six tubes leave. One will be late. Spot it before the computer does. Too early and you may pick wrong; too late and there's no warning.</p></div>
@@ -887,6 +887,8 @@ body.presenter .pnav{display:flex}
     if (!quiet) share();
   }
 
+  /* The game on the slide plays seed 1, while the room's code is seed 18: the two share no specimen, so when a round
+     ends on the shared screen it never shows the room which tube was late. */
   /* The recorded 3D demo and the live game. The video rewinds and plays each time its slide opens, pauses on any
      other slide and holds its last frame when it ends. The game loads once, when the video's slide or its own
      opens, so it is ready the moment it is shown, and then stays loaded. The presenter window runs neither. */
