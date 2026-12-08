@@ -472,7 +472,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <div class="block" data-who="Daniel">
 <p class="who t-label">Daniel</p>
 <p class="line">Now you get to compete with it. Scan this code; everyone gets the same rounds. Each round, six specimens leave, and one will be late. Tap it before Tracer does. You get one tap a round. Tap too early and you may pick the wrong one. Wait too long, and you've given no warning. I'll play along up here. Go.</p>
-<p class="line sd">[About 60 words. Play two rounds on the slide, about a minute and a half. Click the slide outside the game, or press the right arrow, to move on.]</p>
+<p class="line sd">[About 60 words. Play two rounds on the slide, about a minute and a half.]</p>
 </div>
 <div class="block" data-who="Karissa">
 <p class="who t-label">Karissa</p>
@@ -481,7 +481,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="line">What made you call it?</p>
 <p class="line sd">[Take one answer.]</p>
 <p class="line">That's the idea: the silence itself is telling you something. To teach a model to read that silence, we needed data that doesn't exist yet.</p>
-<p class="line sd">[About 55 words plus one answer from the room.]</p>
+<p class="line sd">[About 55 words plus one answer from the room. Then Daniel moves on with the right arrow.]</p>
 </div>
 </section>
 
@@ -721,7 +721,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <li>Step through all thirteen slides once before class, so the video and the game have loaded, then press <strong>Home</strong> to go back to the title.</li>
 <li>On the M1, open the script: <a class="url" href="https://scalinity.github.io/Tracer/talk/script.html">https://scalinity.github.io/Tracer/talk/script.html</a>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker advances by the slide numbers in the script.</li>
 </ol>
-<p class="prose">Slide keys: right arrow, space, Page Down or click for next; left arrow or Page Up for back; <strong>Home</strong> and <strong>End</strong> for the first and last slide; <strong>F</strong> full screen; <strong>N</strong> notes on this screen and <strong>P</strong> a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; <strong>S</strong> starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9. A slide clicker that sends Page Down and Page Up works too.</p>
+<p class="prose">Slide keys: right arrow, space, Page Down or a click for next (on slide 5 a click belongs to the game, so use the right arrow there); left arrow or Page Up for back; <strong>Home</strong> and <strong>End</strong> for the first and last slide; <strong>F</strong> full screen; <strong>N</strong> notes on this screen and <strong>P</strong> a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; <strong>S</strong> starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9. A slide clicker that sends Page Down and Page Up works too.</p>
 <p class="prose">Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On a laptop the slides keep the whole video in memory once it has loaded, a few seconds after they open, so a network that drops mid-talk cannot stop it. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on.</p>
 <p class="prose">The backups: the phone hotspot, and an offline copy of <code>docs/</code> on the M5. The slides and the video open straight from disk, but the live game needs a server, so serve the copy first and open <a class="url" href="http://localhost:8000/talk/">http://localhost:8000/talk/</a>:</p>
 <pre class="code"><code data-lang="sh">cd docs &amp;&amp; python3 -m http.server 8000</code></pre>

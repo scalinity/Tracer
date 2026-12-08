@@ -613,7 +613,7 @@ body.presenter .pnav{display:flex}
   </div>
   <div class="plain"><span class="tag">In plain terms</span><p>Six tubes leave. One will be late. Spot it before the computer does. Too early and you may pick wrong; too late and there's no warning.</p></div>
   <div class="foot"><span class="who d">Daniel</span><span>then</span><span class="who k">Karissa</span><span class="beat">Beat Tracer</span><span class="caveat">Synthetic data, no clinical review.</span></div>
-  <aside class="notes-src"><p class="who">Daniel</p><p>Now you get to compete with it. Scan this code; everyone gets the same rounds. Each round, six specimens leave, and one will be late. Tap it before Tracer does. You get one tap a round. Tap too early and you may pick the wrong one. Wait too long, and you've given no warning. I'll play along up here. Go.</p><p><em>[About 60 words. Play two rounds on the slide, about a minute and a half. Click the slide outside the game, or press the right arrow, to move on.]</em></p><p class="who">Karissa</p><p>The end screen puts your warning next to Tracer's, on the same rounds. Hands up if you beat Tracer.</p><p><em>[Pause.]</em></p><p>What made you call it?</p><p><em>[Take one answer.]</em></p><p>That's the idea: the silence itself is telling you something. To teach a model to read that silence, we needed data that doesn't exist yet.</p><p><em>[About 55 words plus one answer from the room.]</em></p></aside>
+  <aside class="notes-src"><p class="who">Daniel</p><p>Now you get to compete with it. Scan this code; everyone gets the same rounds. Each round, six specimens leave, and one will be late. Tap it before Tracer does. You get one tap a round. Tap too early and you may pick the wrong one. Wait too long, and you've given no warning. I'll play along up here. Go.</p><p><em>[About 60 words. Play two rounds on the slide, about a minute and a half.]</em></p><p class="who">Karissa</p><p>The end screen puts your warning next to Tracer's, on the same rounds. Hands up if you beat Tracer.</p><p><em>[Pause.]</em></p><p>What made you call it?</p><p><em>[Take one answer.]</em></p><p>That's the idea: the silence itself is telling you something. To teach a model to read that silence, we needed data that doesn't exist yet.</p><p><em>[About 55 words plus one answer from the room. Then Daniel moves on with the right arrow.]</em></p></aside>
 </section>
 
 <!-- 6 -->
@@ -1043,9 +1043,10 @@ body.presenter .pnav{display:flex}
     else if (k === "f" || k === "F") fullscreen();
     else if ((k === "p" || k === "P") && !document.fullscreenElement) presenter();
   });
-  /* A click moves on, except on a link or a button, and anywhere on the phone that holds the game. */
+  /* A click moves on, except on a link or a button, and anywhere on the game's slide, where a click that misses the
+     phone's narrow frame would end a round early. The right arrow moves on from there. */
   document.getElementById("deck").addEventListener("click", function (e) {
-    if (e.target.closest("a,button,.phone")) return;
+    if (e.target.closest("a,button,.phone") || state.i === GAME_AT) return;
     if (window.getSelection && String(window.getSelection())) return;
     next();
   });

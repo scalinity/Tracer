@@ -193,6 +193,12 @@ const { chromium } = require(PLAYWRIGHT);
   if (frame) await frame.click("#game-go");
   await m.keyboard.press("ArrowRight");
   md.arrowLeavesTheGame = await until(m, () => location.hash === "#6");
+  await m.keyboard.press("ArrowLeft");
+  await m.mouse.click(60, 540);
+  await m.waitForTimeout(300);
+  md.aClickStaysOnTheGame = await m.evaluate(() => location.hash === "#5");
+  await m.keyboard.press("ArrowRight");
+  await until(m, () => location.hash === "#6");
   // The game focuses a card at the start of each round, even with its slide gone; focus has to come back.
   if (frame) await frame.evaluate(() => { const b = document.createElement("button"); b.textContent = "card"; document.body.appendChild(b); b.focus(); });
   md.focusStaysOnTheDeck = await m.evaluate(() => document.activeElement !== document.querySelector("iframe.game"));
@@ -386,7 +392,7 @@ def test_the_presenter_keys_work(browser_result):
 def test_the_video_and_the_game_behave_on_stage(browser_result):
     assert browser_result["mediaErrors"] == [], browser_result["mediaErrors"]
     failed = [name for name, ok in browser_result["media"].items() if ok is not True]
-    assert len(browser_result["media"]) == 15 and not failed, failed
+    assert len(browser_result["media"]) == 16 and not failed, failed
 
 
 def test_the_script_page_opens_on_one_speakers_lines(browser_result):

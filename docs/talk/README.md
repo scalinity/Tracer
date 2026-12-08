@@ -69,7 +69,7 @@ The slides run on the M5, whose screen is shared. The script is read from a seco
 2. Step through all thirteen slides once before class, so the video and the game have loaded, then press **Home** to go back to the title.
 3. On the M1, open the script: <https://scalinity.github.io/Tracer/talk/script.html>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker advances by the slide numbers in the script.
 
-Slide keys: right arrow, space, Page Down or click for next; left arrow or Page Up for back; **Home** and **End** for the first and last slide; **F** full screen; **N** notes on this screen and **P** a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; **S** starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9. A slide clicker that sends Page Down and Page Up works too.
+Slide keys: right arrow, space, Page Down or a click for next (on slide 5 a click belongs to the game, so use the right arrow there); left arrow or Page Up for back; **Home** and **End** for the first and last slide; **F** full screen; **N** notes on this screen and **P** a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; **S** starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9. A slide clicker that sends Page Down and Page Up works too.
 
 Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On a laptop the slides keep the whole video in memory once it has loaded, a few seconds after they open, so a network that drops mid-talk cannot stop it. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on.
 
@@ -155,7 +155,7 @@ The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes
 
 Now you get to compete with it. Scan this code; everyone gets the same rounds. Each round, six specimens leave, and one will be late. Tap it before Tracer does. You get one tap a round. Tap too early and you may pick the wrong one. Wait too long, and you've given no warning. I'll play along up here. Go.
 
-[About 60 words. Play two rounds on the slide, about a minute and a half. Click the slide outside the game, or press the right arrow, to move on.]
+[About 60 words. Play two rounds on the slide, about a minute and a half.]
 
 **Karissa:**
 
@@ -169,7 +169,7 @@ What made you call it?
 
 That's the idea: the silence itself is telling you something. To teach a model to read that silence, we needed data that doesn't exist yet.
 
-[About 55 words plus one answer from the room.]
+[About 55 words plus one answer from the room. Then Daniel moves on with the right arrow.]
 
 ### Slide 6 · The v2 lab weeks · 6:10 to 7:10 · Karissa
 
