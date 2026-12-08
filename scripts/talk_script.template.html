@@ -320,7 +320,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     <button type="button" class="btn btn-primary t-ui" id="b-start" title="Start the clock (S)">Start</button>
     <button type="button" class="btn t-ui" id="b-reset" title="Reset the clock (S while it runs)">Reset</button>
     <p class="clock-read" id="clock-read"><span class="t-clock"><span id="elapsed">0:00</span> <span class="of">of {{TOTAL}}</span></span> <span class="beat-left t-meta" id="beat-left">Press S or Start</span></p>
-    <button type="button" class="btn t-ui" id="b-follow" aria-pressed="true" title="Scroll to each beat as the clock reaches it">Follow</button>
+    <button type="button" class="btn t-ui" id="b-follow" aria-pressed="false" title="Scroll to each beat as the clock reaches it">Follow</button>
   </div>
   <div class="filter t-ui" role="group" aria-label="Show lines for">
     <button type="button" data-filter-btn="both" aria-pressed="true">Both</button>
@@ -409,7 +409,8 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     if (c.since !== null && (typeof c.since !== "number" || !isFinite(c.since))) return null;
     return { acc: c.acc, since: c.since };
   }
-  var follow = true, current = -1;
+  /* Follow starts off: a reader mid-sentence is never moved by the clock, which runs ahead of or behind the talk. */
+  var follow = false, current = -1;
   var $ = function (id) { return document.getElementById(id); };
 
   function secs(t) { if (!t) return null; var p = t.split(":"); return +p[0] * 60 + +p[1]; }

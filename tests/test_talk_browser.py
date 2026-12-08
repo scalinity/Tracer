@@ -311,6 +311,7 @@ const { chromium } = require(PLAYWRIGHT);
       danielBlocks: of('.block[data-who="Daniel"]').length,
       danielCuesShown: of('.block[data-who="Daniel"] .cue').filter(shown).length,
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      followStartsOff: document.getElementById("b-follow").getAttribute("aria-pressed") === "false",
     };
   });
   out.script.errors = serrors;
@@ -410,6 +411,7 @@ def test_the_script_page_opens_on_one_speakers_lines(browser_result):
     assert s["karissaLines"] > 0 and s["karissaLinesShown"] == s["karissaLines"], s
     assert s["danielLinesShown"] == 0 and s["danielCuesShown"] == s["danielBlocks"] > 0, s
     assert s["overflow"] <= 0, "the script page scrolls sideways on a phone"
+    assert s["followStartsOff"], "the clock must not scroll a reader away from their line unless asked"
 
 
 

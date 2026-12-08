@@ -70,7 +70,7 @@ The slides run on the M5, whose screen is shared. The script is read from a seco
 3. Share the M5's whole screen at its own resolution, not mirrored to 1080p, so the small labels inside the slide 4 video stay readable. After the share starts, come back to the slides with **Cmd-Tab**, not a click, since a click moves to the next slide. Until then the arrows and the clicker go to the sharing app, so check that the right and left arrows move the slides.
 4. Step through all thirteen slides once, so the video and the game have loaded, then press **Home** to go back to the title. Home also puts the game back to its first round if anyone played it. A reload (**Cmd-R**) after this drops what was loaded, so step through again after one.
 5. Try the clicker both ways. On many clickers the start or stop button sends F5 or Esc, which leaves full screen; if that happens, press **F**.
-6. On the M1, open the script: <https://scalinity.github.io/Tracer/talk/script.html>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker keeps their place by the slide numbers in the script.
+6. On the M1, open the script: <https://scalinity.github.io/Tracer/talk/script.html>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker keeps their place by the slide numbers in the script. The script's **Follow** button, off at first, scrolls to each beat as the talk clock reaches it.
 
 Daniel advances every slide from the M5, with the clicker or the right arrow: at the last sentence of each beat, and on Karissa's slides at Karissa's last sentence. Daniel moves to slide 1 as Karissa says "Good afternoon."
 

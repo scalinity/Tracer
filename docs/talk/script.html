@@ -320,7 +320,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     <button type="button" class="btn btn-primary t-ui" id="b-start" title="Start the clock (S)">Start</button>
     <button type="button" class="btn t-ui" id="b-reset" title="Reset the clock (S while it runs)">Reset</button>
     <p class="clock-read" id="clock-read"><span class="t-clock"><span id="elapsed">0:00</span> <span class="of">of 15:00</span></span> <span class="beat-left t-meta" id="beat-left">Press S or Start</span></p>
-    <button type="button" class="btn t-ui" id="b-follow" aria-pressed="true" title="Scroll to each beat as the clock reaches it">Follow</button>
+    <button type="button" class="btn t-ui" id="b-follow" aria-pressed="false" title="Scroll to each beat as the clock reaches it">Follow</button>
   </div>
   <div class="filter t-ui" role="group" aria-label="Show lines for">
     <button type="button" data-filter-btn="both" aria-pressed="true">Both</button>
@@ -722,7 +722,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <li>Share the M5's whole screen at its own resolution, not mirrored to 1080p, so the small labels inside the slide 4 video stay readable. After the share starts, come back to the slides with <strong>Cmd-Tab</strong>, not a click, since a click moves to the next slide. Until then the arrows and the clicker go to the sharing app, so check that the right and left arrows move the slides.</li>
 <li>Step through all thirteen slides once, so the video and the game have loaded, then press <strong>Home</strong> to go back to the title. Home also puts the game back to its first round if anyone played it. A reload (<strong>Cmd-R</strong>) after this drops what was loaded, so step through again after one.</li>
 <li>Try the clicker both ways. On many clickers the start or stop button sends F5 or Esc, which leaves full screen; if that happens, press <strong>F</strong>.</li>
-<li>On the M1, open the script: <a class="url" href="https://scalinity.github.io/Tracer/talk/script.html">https://scalinity.github.io/Tracer/talk/script.html</a>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker keeps their place by the slide numbers in the script.</li>
+<li>On the M1, open the script: <a class="url" href="https://scalinity.github.io/Tracer/talk/script.html">https://scalinity.github.io/Tracer/talk/script.html</a>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker keeps their place by the slide numbers in the script. The script's <strong>Follow</strong> button, off at first, scrolls to each beat as the talk clock reaches it.</li>
 </ol>
 <p class="prose">Daniel advances every slide from the M5, with the clicker or the right arrow: at the last sentence of each beat, and on Karissa's slides at Karissa's last sentence. Daniel moves to slide 1 as Karissa says &quot;Good afternoon.&quot;</p>
 <p class="prose">Slide keys: right arrow, space, Page Down or a click for next (on slide 5 a click belongs to the game, so use the right arrow there); left arrow or Page Up for back; <strong>Home</strong> and <strong>End</strong> for the first and last slide; <strong>F</strong> full screen; <strong>N</strong> notes on this screen and <strong>P</strong> a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; <strong>S</strong> starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9; for 10 and 11, press <strong>End</strong> for slide 12, then the left arrow. A slide clicker that sends Page Down and Page Up works too.</p>
@@ -761,7 +761,8 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
     if (c.since !== null && (typeof c.since !== "number" || !isFinite(c.since))) return null;
     return { acc: c.acc, since: c.since };
   }
-  var follow = true, current = -1;
+  /* Follow starts off: a reader mid-sentence is never moved by the clock, which runs ahead of or behind the talk. */
+  var follow = false, current = -1;
   var $ = function (id) { return document.getElementById(id); };
 
   function secs(t) { if (!t) return null; var p = t.split(":"); return +p[0] * 60 + +p[1]; }
