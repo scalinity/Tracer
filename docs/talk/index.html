@@ -317,6 +317,8 @@ body.pointer .chrome,.chrome:focus-within{opacity:.92}
 body:not(.pointer):not(.presenter){cursor:none}
 .chrome button{border:1px solid var(--edge);background:var(--bench);padding:6px 11px;border-radius:8px;font:500 13px var(--ui);transition:border-color .15s ease}
 .chrome button:hover{border-color:var(--scan)}
+/* In full screen, the screen the room sees, neither the controls nor the notes ever show. */
+:root:fullscreen .chrome,:root:fullscreen .notes{display:none}
 
 /* ── notes (N) and the presenter window (P) ── */
 .notes{position:fixed;left:0;right:0;bottom:0;max-height:46vh;overflow:auto;background:var(--bench);border-top:1px solid var(--edge);
@@ -1036,10 +1038,10 @@ body.presenter .pnav{display:flex}
     else if (k === "Home") show(0);
     else if (k === "End") show(slides.length - 1);
     else if (/^[0-9]$/.test(k)) show(+k);
-    else if (k === "n" || k === "N") document.body.classList.toggle("shownotes");
+    else if ((k === "n" || k === "N") && !document.fullscreenElement) document.body.classList.toggle("shownotes");
     else if (k === "s" || k === "S") toggleClock();
     else if (k === "f" || k === "F") fullscreen();
-    else if (k === "p" || k === "P") presenter();
+    else if ((k === "p" || k === "P") && !document.fullscreenElement) presenter();
   });
   /* A click moves on, except on a link or a button, and anywhere on the phone that holds the game. */
   document.getElementById("deck").addEventListener("click", function (e) {

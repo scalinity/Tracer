@@ -207,6 +207,21 @@ const { chromium } = require(PLAYWRIGHT);
   await m.evaluate(() => { document.querySelector("video.clip").playbackRate = 16; });
   md.playsThroughOffline = await until(m, () => document.querySelector("video.clip").ended || document.querySelector("video.clip").currentTime > 55, 15000);
   await mctx.setOffline(false);
+  // In full screen nothing but the slide can appear: no notes (N), no presenter window (P), no controls.
+  await m.keyboard.press("f");
+  md.fullScreen = await until(m, () => !!document.fullscreenElement);
+  await m.mouse.move(400, 300);
+  await m.mouse.move(420, 320);
+  await m.keyboard.press("n");
+  let opened = false;
+  m.once("popup", () => { opened = true; });
+  await m.keyboard.press("p");
+  await m.waitForTimeout(600);
+  md.fullScreenShowsOnlyTheSlide = !opened && await m.evaluate(() =>
+    getComputedStyle(document.getElementById("notes")).display === "none"
+    && getComputedStyle(document.querySelector(".chrome")).display === "none");
+  await m.keyboard.press("f");
+  md.fullScreenEnds = await until(m, () => !document.fullscreenElement);
   const pres = await mctx.newPage();
   watch(pres, merrors);
   await pres.goto(BASE + "/talk/index.html?presenter#4", { waitUntil: "load" });
@@ -371,7 +386,7 @@ def test_the_presenter_keys_work(browser_result):
 def test_the_video_and_the_game_behave_on_stage(browser_result):
     assert browser_result["mediaErrors"] == [], browser_result["mediaErrors"]
     failed = [name for name, ok in browser_result["media"].items() if ok is not True]
-    assert len(browser_result["media"]) == 12 and not failed, failed
+    assert len(browser_result["media"]) == 15 and not failed, failed
 
 
 def test_the_script_page_opens_on_one_speakers_lines(browser_result):
