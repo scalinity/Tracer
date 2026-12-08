@@ -65,11 +65,16 @@ If the talk runs long, cut in this order: the second Beat Tracer round (Daniel p
 
 The slides run on the M5, whose screen is shared. The script is read from a second laptop, the M1. Nothing on the M5 changes window during the talk.
 
-1. On the M5, open the slides in a Chrome window with no toolbar: `open -na "Google Chrome" --args --app=https://scalinity.github.io/Tracer/talk/`. Press **F** for full screen, then share that screen.
-2. Step through all thirteen slides once before class, so the video and the game have loaded, then press **Home** to go back to the title.
-3. On the M1, open the script: <https://scalinity.github.io/Tracer/talk/script.html>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker advances by the slide numbers in the script.
+1. Turn on Do Not Disturb on both laptops.
+2. On the M5, open the slides in a Chrome window with no toolbar: `open -na "Google Chrome" --args --app=https://scalinity.github.io/Tracer/talk/`. Press **Cmd-0**, since Chrome remembers a zoom level for each site, then **F** for full screen.
+3. Share the M5's whole screen at its own resolution, not mirrored to 1080p, so the small labels inside the slide 4 video stay readable. After the share starts, come back to the slides with **Cmd-Tab**, not a click, since a click moves to the next slide. Until then the arrows and the clicker go to the sharing app, so check that the right and left arrows move the slides.
+4. Step through all thirteen slides once, so the video and the game have loaded, then press **Home** to go back to the title. Home also puts the game back to its first round if anyone played it. A reload (**Cmd-R**) after this drops what was loaded, so step through again after one.
+5. Try the clicker both ways. On many clickers the start or stop button sends F5 or Esc, which leaves full screen; if that happens, press **F**.
+6. On the M1, open the script: <https://scalinity.github.io/Tracer/talk/script.html>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker keeps their place by the slide numbers in the script.
 
-Slide keys: right arrow, space, Page Down or a click for next (on slide 5 a click belongs to the game, so use the right arrow there); left arrow or Page Up for back; **Home** and **End** for the first and last slide; **F** full screen; **N** notes on this screen and **P** a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; **S** starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9. A slide clicker that sends Page Down and Page Up works too.
+Daniel advances every slide from the M5, with the clicker or the right arrow: at the last sentence of each beat, and on Karissa's slides at Karissa's last sentence. Daniel moves to slide 1 as Karissa says "Good afternoon."
+
+Slide keys: right arrow, space, Page Down or a click for next (on slide 5 a click belongs to the game, so use the right arrow there); left arrow or Page Up for back; **Home** and **End** for the first and last slide; **F** full screen; **N** notes on this screen and **P** a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; **S** starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9; for 10 and 11, press **End** for slide 12, then the left arrow. A slide clicker that sends Page Down and Page Up works too.
 
 Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On a laptop the slides keep the whole video in memory once it has loaded, a few seconds after they open, so a network that drops mid-talk cannot stop it. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on.
 
