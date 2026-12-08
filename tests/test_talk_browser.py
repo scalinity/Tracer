@@ -228,6 +228,14 @@ const { chromium } = require(PLAYWRIGHT);
     && getComputedStyle(document.querySelector(".chrome")).display === "none");
   await m.keyboard.press("f");
   md.fullScreenEnds = await until(m, () => !document.fullscreenElement);
+  // Home puts a game played during the warm-up back to its first round.
+  await m.keyboard.press("Home");
+  md.homeResetsTheGame = false;
+  for (let t = 0; t < 40 && !md.homeResetsTheGame; t++) {
+    await m.waitForTimeout(250);
+    md.homeResetsTheGame = await frame.evaluate(() => !!window.TracerDemo && window.TracerDemo.game().phase === "ready"
+      && window.TracerDemo.game().seed === 1).catch(() => false);
+  }
   const pres = await mctx.newPage();
   watch(pres, merrors);
   await pres.goto(BASE + "/talk/index.html?presenter#4", { waitUntil: "load" });
@@ -392,7 +400,7 @@ def test_the_presenter_keys_work(browser_result):
 def test_the_video_and_the_game_behave_on_stage(browser_result):
     assert browser_result["mediaErrors"] == [], browser_result["mediaErrors"]
     failed = [name for name, ok in browser_result["media"].items() if ok is not True]
-    assert len(browser_result["media"]) == 16 and not failed, failed
+    assert len(browser_result["media"]) == 17 and not failed, failed
 
 
 def test_the_script_page_opens_on_one_speakers_lines(browser_result):

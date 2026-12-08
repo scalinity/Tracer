@@ -918,6 +918,11 @@ body.presenter .pnav{display:flex}
     }
     if (game) {
       if ((shown === GAME_AT || shown === CLIP_AT) && !game.hasAttribute("src")) game.setAttribute("src", game.getAttribute("data-src"));
+      /* The game keeps its state, and its "Play again" picks random rounds, so the title (Home) puts a played game
+         back to its first round. */
+      if (shown === 0 && game.hasAttribute("src")) {
+        try { if (game.contentWindow.TracerDemo.game().phase !== "ready") game.contentWindow.location.reload(); } catch (e) {}
+      }
       if (shown !== GAME_AT && document.activeElement === game) { game.blur(); window.focus(); }
     }
   }
