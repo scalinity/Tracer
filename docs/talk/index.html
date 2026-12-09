@@ -475,6 +475,25 @@ body[data-at="0"] .rail{opacity:0}
 .slide.on .trial .lock{animation:lockin .55s cubic-bezier(.3,1.4,.5,1) 1s both}
 .slide.on .trial li.yes>svg:first-child{animation:pop .5s cubic-bezier(.3,1.5,.5,1) var(--at) both,burst 1s ease-out calc(var(--at) + .35s) both}
 
+/* Slide 11: the versions in order. The formula's curve draws and its one tube lands on it; the network wires up and
+   its circles light layer by layer; the proposed version's dashes march, since it is a plan, not a build. */
+@keyframes march{to{stroke-dashoffset:-12}}
+@keyframes march8{to{stroke-dashoffset:-8}}
+.ver svg circle,.ver svg rect{transform-box:fill-box;transform-origin:50% 50%}
+.slide.on .ver>li:nth-child(1) svg:not(.arr)>path:nth-of-type(2){animation:draw 1s cubic-bezier(.3,.5,.3,1) .2s both}
+.slide.on .ver>li:nth-child(1) svg:not(.arr)>circle,.slide.on .ver>li:nth-child(1) svg:not(.arr)>rect{animation:pop .45s cubic-bezier(.3,1.4,.5,1) .75s both}
+.slide.on .ver>li:nth-child(1) .stat{animation:arrive .45s var(--ease) 1s both}
+.slide.on .ver>li:nth-child(2) svg:not(.arr)>g:nth-of-type(2) rect{animation:pop .35s var(--ease) 1.1s both}
+.slide.on .ver>li:nth-child(2) svg:not(.arr)>g:nth-of-type(1){animation:draw .9s cubic-bezier(.4,0,.2,1) 1.25s both}
+.slide.on .ver>li:nth-child(2) svg:not(.arr)>g:nth-of-type(3) circle{animation:pop .4s var(--ease) 1.45s both}
+.slide.on .ver>li:nth-child(2) svg:not(.arr)>g:nth-of-type(3) circle:nth-child(n+4){animation-delay:1.75s}
+.slide.on .ver>li:nth-child(2) svg:not(.arr)>circle{animation:pop .45s cubic-bezier(.3,1.4,.5,1) 2.05s both}
+.slide.on .ver>li:nth-child(2) .stat{animation:arrive .45s var(--ease) 2.2s both}
+.slide.on .ver .plan svg:not(.arr){animation:fade .6s ease 2.4s both}
+.slide.on .ver .plan .stat{animation:arrive .45s var(--ease) 2.6s both}
+.slide.on .ver .plan [stroke-dasharray="6 6"]{animation:march 1.2s linear infinite}
+.slide.on .ver .plan [stroke-dasharray="3 5"]{animation:march8 1.2s linear infinite}
+
 
 /* ── controls, shown while the mouse moves ── */
 .chrome{position:fixed;right:calc(var(--u)*1.6);top:calc(var(--u)*1.4);display:flex;gap:6px;opacity:0;transition:opacity .15s ease;z-index:5}
