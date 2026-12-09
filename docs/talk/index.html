@@ -1188,10 +1188,28 @@ body.presenter .pnav{display:flex}
       }, n < 0 ? 1500 : 3500);
     })();
   }
+  /* Slide 10's values count up with their bars, on the bars' delays (.1, .25 and .4 s) and length (.8 s). */
+  var vals = Array.prototype.slice.call(document.querySelectorAll(".bars .val")), VALS_AT = vals.length ? slides.indexOf(vals[0].closest(".slide")) : -1, countFrame = 0;
+  function countUp(on) {
+    cancelAnimationFrame(countFrame);
+    vals.forEach(function (v) { v.dataset.v = v.dataset.v || v.textContent; v.textContent = v.dataset.v; });
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var t0 = performance.now();
+    (function frame(now) {
+      var going = false;
+      vals.forEach(function (v, k) {
+        var x = Math.min(1, Math.max(0, (now - t0 - 100 - 150 * k) / 800));
+        v.textContent = (v.dataset.v * (1 - Math.pow(1 - x, 3))).toFixed(1);
+        if (x < 1) going = true;
+      });
+      if (going) countFrame = requestAnimationFrame(frame);
+    })(t0);
+  }
   function media() {
     if (PRESENTER || state.i === shown) return;
     shown = state.i;
     replay(shown === THINK_AT);
+    countUp(shown === VALS_AT);
     if (clip) {
       if (shown === CLIP_AT) {
         clip.currentTime = 0;
