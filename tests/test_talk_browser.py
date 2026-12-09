@@ -27,9 +27,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 DECK = (ROOT / "docs" / "talk" / "index.html").read_text(encoding="utf-8")
 NODE = shutil.which("node")
-SYNTHETIC = set(range(4, 13))  # the slides that show the demo or its numbers
+SYNTHETIC = set(range(4, 14))  # the slides that show the demo or its numbers
 LENGTH = "15:00"  # the talk's length, where its last beat ends
-SLIDES = 13
+SLIDES = 14
 PROJECTED = {1920, 1280}  # the widths where the type must not shrink
 SMALLEST_PX = 24  # the shortest line of text allowed on the 1280 by 800 screen
 
