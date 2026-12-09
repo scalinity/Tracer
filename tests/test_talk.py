@@ -284,7 +284,7 @@ def test_the_replay_slide_shows_tracernets_stored_outputs():
 
     tube = next(s for s in json.loads((ROOT / "docs" / "demo" / "neural.json").read_text())["specimens"]
                 if s["id"] == "SP-r24-000247")
-    chunk = next(c for c in re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S) if "s8 think" in c)
+    chunk = next(c for c in re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S) if "s-think think" in c)
     assert [float(v) for v in re.search(r'data-p="([^"]+)"', chunk).group(1).split(",")] == tube["p_miss"]
     assert f'data-alert="{tube["headline"]["alert_min"]}"' in chunk and 'data-every="5"' in chunk
     raises = [f["text"] for f in tube["headline"]["factors"] if f["direction"] == "raises"]

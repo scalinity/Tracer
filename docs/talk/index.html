@@ -256,7 +256,7 @@ body[data-at="0"] .rail{opacity:0}
 .forecast svg{width:100%;height:auto}
 
 /* ── 8. Watch TracerNet think: its stored outputs for the stalled tube, replayed one 5-minute step at a time ── */
-.s8{display:grid;grid-template-columns:calc(var(--u)*23) calc(var(--u)*21) minmax(0,1fr);column-gap:calc(var(--u)*2);align-items:center}
+.s-think{display:grid;grid-template-columns:calc(var(--u)*23) calc(var(--u)*21) minmax(0,1fr);column-gap:calc(var(--u)*2);align-items:center}
 .sees .min{font-variant-numeric:tabular-nums}
 .brain{position:relative;display:grid;justify-items:center}
 .brain svg{width:calc(var(--u)*21);height:calc(var(--u)*25.2)}
@@ -463,7 +463,7 @@ body.presenter .pnav{display:flex}
   .net svg{width:calc(var(--u)*8);height:calc(var(--u)*8)}
   .forecast{width:100%}
   .forecast svg{width:82%;justify-self:center}
-  .s8{grid-template-columns:1fr;row-gap:calc(var(--u)*1.2);justify-items:center}
+  .s-think{grid-template-columns:1fr;row-gap:calc(var(--u)*1.2);justify-items:center}
   .brain svg{width:calc(var(--u)*15);height:calc(var(--u)*18)}
   .brain figcaption{position:static;margin-top:calc(var(--u)*.6)}
   .says{width:100%}
@@ -766,7 +766,7 @@ body.presenter .pnav{display:flex}
 <!-- 8 -->
 <section class="slide" data-beat="Watch TracerNet think" data-who="Daniel" data-start="8:10" data-end="9:55">
   <h2>Watch TracerNet think, every 5 minutes.</h2>
-  <div class="stage s8 think" data-p="0.00741,0.00665,0.00853,0.01239,0.022,0.03614,0.06199,0.08431,0.11432,0.14308,0.17451,0.2487,0.28457" data-every="5" data-alert="25">
+  <div class="stage s-think think" data-p="0.00741,0.00665,0.00853,0.01239,0.022,0.03614,0.06199,0.08431,0.11432,0.14308,0.17451,0.2487,0.28457" data-every="5" data-alert="25">
     <ul class="inputs sees">
       <li><svg viewBox="0 0 54 54" aria-hidden="true"><use href="#tube" x="7" y="19" width="40" height="15.6"/></svg><span>Silent <b class="min">65</b> min</span></li>
       <li><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="8" y="35" width="2.8" height="8" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="12.4" y="31" width="2.8" height="12" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="16.8" y="33" width="2.8" height="10" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="21.200000000000003" y="28" width="2.8" height="15" rx="1.2" fill="#7fe3ff"/><rect x="25.6" y="22" width="2.8" height="21" rx="1.2" fill="#7fe3ff"/><rect x="30" y="26" width="2.8" height="17" rx="1.2" fill="#7fe3ff"/><rect x="34.400000000000006" y="18" width="2.8" height="25" rx="1.2" fill="#7fe3ff"/><rect x="38.800000000000004" y="13" width="2.8" height="30" rx="1.2" fill="#7fe3ff"/><rect x="43.2" y="20" width="2.8" height="23" rx="1.2" fill="#7fe3ff"/></svg>The lab</li>
@@ -775,7 +775,7 @@ body.presenter .pnav{display:flex}
     </ul>
     <figure class="brain"><svg viewBox="0 0 230 252" aria-hidden="true"><path class="stub" d="M0 27H12M0 93H12M0 159H12M0 225H12"/><path class="e l1" d="M18 27L84 36M18 27L84 72M18 27L84 108M18 27L84 144M18 27L84 180M18 27L84 216M18 93L84 36M18 93L84 72M18 93L84 108M18 93L84 144M18 93L84 180M18 93L84 216M18 159L84 36M18 159L84 72M18 159L84 108M18 159L84 144M18 159L84 180M18 159L84 216M18 225L84 36M18 225L84 72M18 225L84 108M18 225L84 144M18 225L84 180M18 225L84 216"/><path class="e l2" d="M84 36L150 36M84 36L150 72M84 36L150 108M84 36L150 144M84 36L150 180M84 36L150 216M84 72L150 36M84 72L150 72M84 72L150 108M84 72L150 144M84 72L150 180M84 72L150 216M84 108L150 36M84 108L150 72M84 108L150 108M84 108L150 144M84 108L150 180M84 108L150 216M84 144L150 36M84 144L150 72M84 144L150 108M84 144L150 144M84 144L150 180M84 144L150 216M84 180L150 36M84 180L150 72M84 180L150 108M84 180L150 144M84 180L150 180M84 180L150 216M84 216L150 36M84 216L150 72M84 216L150 108M84 216L150 144M84 216L150 180M84 216L150 216"/><path class="e l3" d="M150 36L214 126M150 72L214 126M150 108L214 126M150 144L214 126M150 180L214 126M150 216L214 126"/><g class="n n0"><circle cx="18" cy="27" r="6"/><circle cx="18" cy="93" r="6"/><circle cx="18" cy="159" r="6"/><circle cx="18" cy="225" r="6"/></g><g class="n n1"><circle cx="84" cy="36" r="6.5"/><circle cx="84" cy="72" r="6.5"/><circle cx="84" cy="108" r="6.5"/><circle cx="84" cy="144" r="6.5"/><circle cx="84" cy="180" r="6.5"/><circle cx="84" cy="216" r="6.5"/></g><g class="n n2"><circle cx="150" cy="36" r="6.5"/><circle cx="150" cy="72" r="6.5"/><circle cx="150" cy="108" r="6.5"/><circle cx="150" cy="144" r="6.5"/><circle cx="150" cy="180" r="6.5"/><circle cx="150" cy="216" r="6.5"/></g><g class="n n3"><circle cx="214" cy="126" r="15" opacity=".25"/><circle cx="214" cy="126" r="9"/></g></svg><figcaption><b>417,369</b> learned weights</figcaption></figure>
     <div class="says">
-      <p class="t">Risk of missing<span class="big"><b class="pct">28</b>%</span></p>
+      <p class="t">Risk of missing<span class="big"><b class="now-pct">28</b>%</span></p>
       <svg class="chart" viewBox="0 0 320 120" role="img" aria-label="TracerNet's risk that the stalled tube misses its deadline, every 5 minutes from 5 to 65 minutes of silence, rising from under 1% to 28%, and crossing the alert line at 25 minutes.">
         <path class="base" d="M34 108H306"/>
         <path class="line" d="M34 102.04H306"/>
@@ -1056,7 +1056,7 @@ body.presenter .pnav{display:flex}
     Array.prototype.forEach.call(think.querySelectorAll(".dot"), function (c, k) { c.style.visibility = k <= n ? "" : "hidden"; });
     think.querySelector(".min").textContent = m;
     var p = n < 0 ? 0 : P[n] * 100;
-    think.querySelector(".pct").textContent = p < 10 ? p.toFixed(1) : Math.round(p);
+    think.querySelector(".now-pct").textContent = p < 10 ? p.toFixed(1) : Math.round(p);
     think.classList.toggle("alerted", n >= 0 && m >= +think.dataset.alert);
   }
   function replay(on) {
