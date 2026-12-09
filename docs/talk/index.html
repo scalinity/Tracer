@@ -529,6 +529,15 @@ body[data-at="0"] .rail{opacity:0}
 .slide.on .home .k .body{animation:pop .45s cubic-bezier(.3,1.4,.5,1) 3.7s both}
 .slide.on .but{animation:arrive .5s var(--ease) 4s both}
 
+/* Slide 14: one scan line passes over the code, and the three addresses arrive in order. */
+@keyframes sweep{0%{top:4%;opacity:0}12%,88%{opacity:1}100%{top:95%;opacity:0}}
+.qr{position:relative}
+.qr .sweep{position:absolute;left:4%;right:4%;top:4%;height:calc(var(--u)*.4);border-radius:99px;background:var(--scan);box-shadow:0 0 calc(var(--u)*1.6) calc(var(--u)*.3) rgba(127,227,255,.6);opacity:0;pointer-events:none}
+.slide.on .qr .sweep{animation:sweep 1.6s cubic-bezier(.45,0,.55,1) .4s both}
+.slide.on .addrs dt,.slide.on .addrs dd{animation:arrive .45s var(--ease) .5s both}
+.slide.on .addrs dt:nth-of-type(2),.slide.on .addrs dd:nth-of-type(2){animation-delay:.8s}
+.slide.on .addrs dt:nth-of-type(3),.slide.on .addrs dd:nth-of-type(3){animation-delay:1.1s}
+
 
 /* ── controls, shown while the mouse moves ── */
 .chrome{position:fixed;right:calc(var(--u)*1.6);top:calc(var(--u)*1.4);display:flex;gap:6px;opacity:0;transition:opacity .15s ease;z-index:5}
@@ -1093,7 +1102,7 @@ body.presenter .pnav{display:flex}
   <h2>Questions?</h2>
   <p class="lead">Tracer warns the lab when a specimen goes quiet.</p>
   <div class="stage s12">
-    <p class="qr"><img src="../demo/qr.png" alt="QR code for the Tracer phone page"></p>
+    <p class="qr"><img src="../demo/qr.png" alt="QR code for the Tracer phone page"><i class="sweep" aria-hidden="true"></i></p>
     <dl class="addrs">
       <dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Scan to try it</dt>
       <dd><a href="https://scalinity.github.io/Tracer/demo/" target="_blank" rel="noopener" tabindex="-1">scalinity.github.io/Tracer/demo/</a></dd>
