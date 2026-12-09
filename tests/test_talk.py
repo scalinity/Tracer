@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LENGTH = "15:00"  # the run of show, the length of the slot
-SLIDES = 14
+SLIDES = 15
 HEADLINE_WORDS = 8  # a headline a first-time viewer reads at a glance
 SLIDE_WORDS = 38  # the headline and at most 30 more words on screen, besides the plain-terms line
 RESULT = {"caption": "Minutes of warning per late specimen, at 6 alerts a shift.",
@@ -138,7 +138,7 @@ def test_the_title_strip_is_the_run_of_show():
         assert int(group[0]) == sum(int(t) for t in re.findall(r'--t:(\d+)', group[1])), group
 
 
-def test_slides_4_to_12_say_in_their_footer_that_the_data_is_synthetic():
+def test_slides_from_the_demo_on_say_in_their_footer_that_the_data_is_synthetic():
     """Every slide from the demo on shows the demo or its numbers, and its footer says so; the ones before do not."""
     chunks = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)
     assert len(chunks) == SLIDES
@@ -149,8 +149,9 @@ def test_slides_4_to_12_say_in_their_footer_that_the_data_is_synthetic():
         assert caveat == (n >= 4), f"slide {n}: the synthetic-data caveat should be {'on' if n >= 4 else 'off'}"
 
 
-def test_the_two_speakers_split_the_time_evenly_and_trade_often():
-    """The script says the speaking time is split evenly and the talk changes speaker eight times.
+def test_the_two_speakers_share_the_time_and_trade_often():
+    """Daniel carries the technical part and Karissa keeps at least a third of the words; the talk changes speaker
+    eight times.
 
     Both parts are written out, so the words written are counted. Each section's stage direction gives its length
     too ("About 50 words"), and it has to be close to the words written.
@@ -172,7 +173,7 @@ def test_the_two_speakers_split_the_time_evenly_and_trade_often():
             assert stated, f"slide {n}: {who}'s section gives no word count"
             assert abs(written - stated) <= max(10, stated * 0.15), (n, who, written, stated)
             words[who] += written
-    assert 0.45 <= words["Daniel"] / sum(words.values()) <= 0.55, words
+    assert 1 / 3 <= words["Karissa"] / sum(words.values()) <= 0.5, words
     assert sum(a != b for a, b in zip(order, order[1:])) == 8, order
     assert "changes speaker eight times" in SCRIPT
     for who in words:
@@ -212,7 +213,8 @@ def plain_terms() -> dict[int, str]:
 
 
 def test_every_explaining_slide_says_it_in_plain_terms():
-    """Slides 1 to 12 each carry their plain-terms line, word for word, on screen and in the script."""
+    """Every slide but the title and the questions carries its plain-terms line, word for word, on screen and in the
+    script."""
     lines = plain_terms()
     assert sorted(lines) == list(range(1, SLIDES - 1)), sorted(lines)
     chunks = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)
@@ -273,6 +275,21 @@ def test_the_result_slide_shows_exactly_the_three_results():
     assert [plain(v) for v in re.findall(r'<span class="val">(.*?)</span>', chunk)] == bars == ["23.3", "13.6", "7.6"]
     assert [plain(v) for v in re.findall(r'<p class="lab">(.*?)</p>', chunk)] == ["TracerNet", "Our survival model", "Simple deadline rule"]
     assert "capped" not in text.lower() and "Synthetic data, no clinical review." in chunk
+
+
+def test_the_replay_slide_shows_tracernets_stored_outputs():
+    """Slide 8 replays the stalled tube from the demo's stored TracerNet outputs: its risk every 5 minutes, its alert
+    minute and the two reasons it gives for the alert."""
+    import json
+
+    tube = next(s for s in json.loads((ROOT / "docs" / "demo" / "neural.json").read_text())["specimens"]
+                if s["id"] == "SP-r24-000247")
+    chunk = next(c for c in re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S) if "s-think think" in c)
+    assert [float(v) for v in re.search(r'data-p="([^"]+)"', chunk).group(1).split(",")] == tube["p_miss"]
+    assert f'data-alert="{tube["headline"]["alert_min"]}"' in chunk and 'data-every="5"' in chunk
+    raises = [f["text"] for f in tube["headline"]["factors"] if f["direction"] == "raises"]
+    assert raises[0].startswith("4 specimens from this emergency department") and "4 ER specimens still out" in chunk
+    assert raises[1].startswith("1 of 1 specimen sent from this unit") and "The one sent with it arrived" in chunk
 
 
 def test_the_talk_never_says_the_clock_stops_at_plating():
@@ -393,7 +410,7 @@ def test_the_script_page_carries_every_line():
 def test_the_script_page_keeps_the_answers_and_run_of_show():
     page = script_page()
     tags = re.findall(r"^\d+\. \*\*.+?\*\* \[(Daniel|Karissa)\]", SCRIPT, flags=re.M)
-    assert len(tags) == 15 and page.answers == tags
+    assert len(tags) == 17 and page.answers == tags
     assert page.nav == [(str(n), f"#beat-{n}") for n in range(SLIDES)]
 
 
@@ -455,7 +472,7 @@ def test_the_script_page_keeps_every_prepared_question_and_answer():
               for n, q, who, a in re.findall(r"^(\d+)\. \*\*(.+?)\*\* \[(Daniel|Karissa)\] (.+)$", section, flags=re.M)]
     quiet = [md_plain(q) for q in re.findall(r"^- (.+)$", section, flags=re.M)]
     page = script_page()
-    assert len(readme) == 15 and page.qa == readme, "a prepared question or answer differs from docs/talk/README.md"
+    assert len(readme) == 17 and page.qa == readme, "a prepared question or answer differs from docs/talk/README.md"
     assert len(quiet) == 2 and page.quiet == quiet, "the questions for a quiet room differ from docs/talk/README.md"
 
 

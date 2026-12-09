@@ -113,9 +113,9 @@ body[data-at="0"] .rail{opacity:0}
 .quiet .span{position:absolute;left:calc(var(--u)*5);right:calc(var(--u)*5);top:0;bottom:0}
 .quiet .line{position:absolute;left:0;right:0;top:calc(var(--u)*8.5);height:calc(var(--u)*1);
   background:radial-gradient(circle at calc(var(--u)*.5) 50%,var(--infer) 0 calc(var(--u)*.4),transparent calc(var(--u)*.46)) 0 0/calc(var(--u)*2.2) 100% repeat-x}
-.quiet .mark{position:absolute;left:var(--x);top:calc(var(--u)*2.6);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.1);
+.quiet .mark{position:absolute;left:calc(var(--x)*(100% + var(--u)*6.6) - var(--u)*3.3);top:calc(var(--u)*2.6);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.1);
   font:600 calc(var(--u)*2.9)/1 var(--ui);white-space:nowrap}
-.quiet .mark::after{content:"";width:calc(var(--u)*.38);height:calc(var(--u)*4.8);border-radius:99px;background:var(--alert)}
+.quiet .mark::after{content:"";width:calc(var(--u)*.38);height:calc(var(--u)*4.8);border-radius:99px;background:var(--alert);box-shadow:0 0 0 calc(var(--u)*.45) var(--ink)}
 .quiet .end,.quiet .none{position:absolute;top:calc(var(--u)*12.4);font:500 calc(var(--u)*2.2)/1.2 var(--ui)}
 .quiet .end.a{left:0;color:var(--scan)} .quiet .end.b{right:0;color:var(--mute)}
 .quiet .none{left:50%;transform:translateX(-50%);font-weight:400;font-size:calc(var(--u)*2);color:var(--infer)}
@@ -215,7 +215,7 @@ body[data-at="0"] .rail{opacity:0}
 .pipe .out{display:grid;row-gap:calc(var(--u)*1.1);align-self:center}
 .pipe .out svg{display:block;width:100%;height:auto}
 .pipe .t .sc{color:var(--scan);font-weight:inherit} .pipe .t .tr{color:var(--infer);font-weight:inherit}
-/* ── 10. From a formula to a network: the same pipeline, its counter read as a version, and the unbuilt third drawn as a dashed plan ── */
+/* ── 11. From a formula to a network: the same pipeline, its counter read as a version, and the unbuilt third drawn as a dashed plan ── */
 .ver .t::before{content:"v" counter(s);width:auto;padding:0 .5em;border-radius:99px}
 .ver>li{grid-template-rows:auto 1fr auto}
 .ver>li.plan{background:transparent;outline:2px dashed rgba(158,168,194,.55);outline-offset:-2px}
@@ -255,7 +255,49 @@ body[data-at="0"] .rail{opacity:0}
 .forecast .t{font:600 calc(var(--u)*2.3)/1.15 var(--ui)}
 .forecast svg{width:100%;height:auto}
 
-/* ── 8. A fair test: the order of events, with the rule fixed before the data ── */
+/* ── 8. Watch TracerNet think: its stored outputs for the stalled tube, replayed one 5-minute step at a time ── */
+.s-think{display:grid;grid-template-columns:calc(var(--u)*23) calc(var(--u)*23) minmax(0,1fr);column-gap:calc(var(--u)*2);align-items:center}
+.sees .min{font-variant-numeric:tabular-nums}
+.brain{position:relative;display:grid;justify-items:center}
+.brain svg{width:calc(var(--u)*23);height:calc(var(--u)*25.2)}  /* 230 by 252 at one scale, so the stubs meet the rows */
+.brain figcaption{position:absolute;top:calc(100% + var(--u)*1);left:0;right:0;text-align:center;font:500 calc(var(--u)*1.9)/1.2 var(--ui);color:var(--lede)}
+.brain figcaption b{color:var(--infer);font-weight:600}
+.brain .stub{fill:none;stroke:var(--infer);stroke-width:2.5;stroke-linecap:round;opacity:.7}
+.brain .e{fill:none;stroke:var(--infer);stroke-width:1.3;opacity:.22}
+.brain .n{fill:var(--infer)}
+.says{display:grid;row-gap:calc(var(--u)*.6);padding:calc(var(--u)*1.4) calc(var(--u)*1.8) calc(var(--u)*1.3);border-radius:calc(var(--u)*1.6);background:var(--bench)}
+.says .t{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--u)*1);font:600 calc(var(--u)*2.3)/1.15 var(--ui)}
+.says .big{font:600 calc(var(--u)*3.8)/1 var(--ui);letter-spacing:-.02em;color:var(--infer);font-variant-numeric:tabular-nums}
+.says svg{width:100%;height:auto}
+.chart text{font-family:var(--ui);font-size:14px;font-weight:600}
+.chart .t-alert{fill:var(--alert)}
+.chart .base{stroke:rgba(255,255,255,.22);stroke-width:2;stroke-linecap:round}
+.chart .line{stroke:var(--alert);stroke-width:2;stroke-dasharray:5 6;opacity:.85}
+.chart .drop{stroke:var(--alert);stroke-width:2;stroke-linecap:round}
+.chart .ring{fill:none;stroke:var(--alert);stroke-width:2.5}
+.chart .risk{fill:none;stroke:var(--infer);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.chart .dot{fill:var(--infer)}
+.why{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*1.6);font:500 calc(var(--u)*1.9)/1.25 var(--ui);color:var(--lede)}
+.why li{display:flex;gap:.45em}
+.why li::before{content:"\2191";color:var(--alert);font-weight:700}
+.think.playing .why,.think.playing .alert-mark{opacity:0;transition:opacity .4s ease}
+.think.playing.alerted .why,.think.playing.alerted .alert-mark{opacity:1}
+/* each step lights the network's layers in turn, left to right */
+@keyframes lit{0%,100%{opacity:.22}30%{opacity:1}}
+@keyframes glow{30%{filter:brightness(1.6) drop-shadow(0 0 4px #b99cff)}}
+.think.fire .sees svg{animation:glow .7s ease-out}
+.think.fire .l1{animation:lit .7s ease-out .15s}
+.think.fire .n1{animation:glow .7s ease-out .3s}
+.think.fire .l2{animation:lit .7s ease-out .45s}
+.think.fire .n2{animation:glow .7s ease-out .6s}
+.think.fire .l3{animation:lit .7s ease-out .75s}
+.think.fire .n3{animation:glow .8s ease-out .9s}
+/* the output circle glows with the risk it gives, and turns amber once it has alerted */
+.brain .n3{filter:brightness(1) drop-shadow(0 0 calc(2px + var(--risk,0)*70px) rgba(185,156,255,.9));transition:filter .6s ease}
+.think.alerted .n3{filter:brightness(1) drop-shadow(0 0 calc(2px + var(--risk,0)*70px) rgba(255,180,84,.9))}
+.think.alerted .n3 circle{fill:var(--alert);transition:fill .4s ease}
+
+/* ── 9. A fair test: the order of events, with the rule fixed before the data ── */
 .trial{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
 .trial::before{content:"";position:absolute;left:10%;right:10%;top:calc(var(--u)*4.4);height:calc(var(--u)*.3);border-radius:99px;
   background:linear-gradient(90deg,transparent 0 25%,var(--mute) 25% 100%),repeating-linear-gradient(90deg,var(--mute) 0 calc(var(--u)*.9),transparent calc(var(--u)*.9) calc(var(--u)*1.8))}
@@ -268,7 +310,7 @@ body[data-at="0"] .rail{opacity:0}
 .trial .yes svg{background:var(--ok);color:var(--ink);stroke-width:2.6}
 .trial .lock{position:absolute;left:100%;top:calc(var(--u)*4.5);transform:translate(-50%,-50%);width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);padding:calc(var(--u)*1);background:var(--ink);box-shadow:none;color:var(--alert)}
 
-/* ── 9. Does it work: three bars, the value at the end of each ── */
+/* ── 10. Does it work: three bars, the value at the end of each ── */
 .s9{gap:calc(var(--u)*2.2)}
 .bars{display:grid;row-gap:calc(var(--u)*1.7);width:100%}
 .bar-row{display:grid;grid-template-columns:calc(var(--u)*25) minmax(0,1fr);align-items:center;column-gap:calc(var(--u)*2)}
@@ -283,14 +325,14 @@ body[data-at="0"] .rail{opacity:0}
 .val{font:600 calc(var(--u)*4.6)/1 var(--ui);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .bar-row.top .val{color:var(--infer)}
 
-/* ── 11. Limits: four things Tracer cannot say yet, and what comes next ── */
+/* ── 12. Limits: four things Tracer cannot say yet, and what comes next ── */
 .s10{gap:calc(var(--u)*2)}
 .limits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:calc(var(--u)*3);width:100%}
 .limits li{display:grid;align-content:start;row-gap:calc(var(--u)*1.4);font:500 calc(var(--u)*2.4)/1.18 var(--ui);text-wrap:balance}
 .limits svg{width:100%;height:auto;border-radius:calc(var(--u)*1.4);background:var(--bench)}
 .next{display:flex;align-items:center;gap:calc(var(--u)*1);font:600 calc(var(--u)*2.7)/1.2 var(--ui);color:var(--ok)}
 
-/* ── 12. What we would tell a lab: one line from each speaker ── */
+/* ── 13. What we would tell a lab: one line from each speaker ── */
 .s11{gap:calc(var(--u)*1.8)}
 .home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--u)*3);width:100%}
 .home li{display:grid;align-content:start;row-gap:calc(var(--u)*1.1);padding:calc(var(--u)*1.8) calc(var(--u)*2.2) calc(var(--u)*2);border-radius:calc(var(--u)*1.6);background:var(--bench);box-shadow:inset 0 calc(var(--u)*.4) 0 var(--c)}
@@ -300,7 +342,7 @@ body[data-at="0"] .rail{opacity:0}
 .home .say{font:600 calc(var(--u)*3.2)/1.15 var(--ui);letter-spacing:-.018em;text-wrap:balance}
 .but{display:flex;align-items:center;gap:calc(var(--u)*1);font:400 calc(var(--u)*2.2)/1.3 var(--ui);color:var(--lede)}
 
-/* ── 13. Questions: the phone page's code and where everything lives ── */
+/* ── 14. Questions: the phone page's code and where everything lives ── */
 .s12{display:grid;grid-template-columns:calc(var(--u)*29) minmax(0,1fr);column-gap:calc(var(--u)*6);align-items:center;align-content:center}
 .addrs{display:grid;row-gap:calc(var(--u)*2.6)}
 .addrs dt{display:flex;align-items:center;gap:.5em;font:600 calc(var(--u)*2.6)/1.2 var(--ui)}
@@ -308,8 +350,11 @@ body[data-at="0"] .rail{opacity:0}
 .addrs dd{margin-top:calc(var(--u)*.3)}
 .addrs a{font:500 calc(var(--u)*1.95)/1.3 var(--mono);color:var(--lede);text-decoration:none;white-space:nowrap;pointer-events:none}
 
-/* ── motion: only where time is the subject. A line of silence draws, a window runs out, bars grow. The title's
-   silence draws again every 8 seconds, so it is moving whenever the screen share starts. ── */
+/* ── motion: each slide acts out its picture once as it opens, in about three seconds, then holds: a line of silence
+   draws, a window runs out, a bell rings, bars grow. A few loops keep a scene alive while it is talked over: the
+   title's silence draws again every 8 seconds, so it is moving whenever the screen share starts; specimens flow past
+   the one that stalled; signals run into TracerNet; the unbuilt plan's dashes march. Every base style is the last
+   frame, so reduced motion and print show the finished picture. ── */
 @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes redraw{0%{clip-path:inset(0 100% 0 0)}27%,88%{clip-path:inset(0 0 0 0);opacity:1}96%,100%{clip-path:inset(0 0 0 0);opacity:0}}
 @keyframes grow{from{transform:scaleX(0)}}
@@ -326,6 +371,208 @@ body[data-at="0"] .rail{opacity:0}
 .slide.on .bars .bar{animation:grow .8s var(--ease) .1s both}
 .slide.on .bars .mid .bar{animation-delay:.25s}
 .slide.on .bars .low .bar{animation-delay:.4s}
+
+/* Slide 0: the run of show plays out in the order of the talk. */
+.slide.on .show{animation:draw 2.4s cubic-bezier(.45,0,.25,1) .6s both}
+
+/* Slide 2: once the window has run out, the share of errors before testing fills its ring. */
+@keyframes fade{from{opacity:0}}
+@keyframes arc{from{stroke-dashoffset:62}}
+.slide.on .pct .v{animation:arc 1.4s cubic-bezier(.3,.6,.3,1) 2.4s both}
+.slide.on .pct b{animation:fade .5s ease 2.8s both}
+
+/* Slide 3: the three questions answer in turn. The usual trip rises and the silence runs past it to now; the places
+   fill, the likeliest last; the bell rings and calls someone. The two halos breathe. Only elements without a
+   transform attribute are moved, since a CSS transform replaces the attribute's. */
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes ring{0%,100%{transform:rotate(0)}12%{transform:rotate(18deg)}26%{transform:rotate(-15deg)}40%{transform:rotate(10deg)}54%{transform:rotate(-6deg)}68%{transform:rotate(3deg)}}
+@keyframes breathe{50%{transform:scale(1.35);opacity:.06}}
+.asks .usual,.asks circle,.asks .body,.asks g.bell>path{transform-box:fill-box;transform-origin:50% 50%}
+.asks .usual{transform-origin:50% 100%}
+.asks g.bell>path:first-child{transform-origin:50% 0}
+.slide.on .asks .usual{animation:rise .7s var(--ease) .2s both}
+.slide.on .asks .silent{animation:draw 1.2s cubic-bezier(.3,.5,.3,1) .5s both}
+.slide.on .asks li:nth-child(1) .now{animation:pop .45s var(--ease) 1.6s both}
+.slide.on .asks li:nth-child(1) .halo{animation:pop .45s var(--ease) 1.6s both,breathe 2.8s ease-in-out 2.1s infinite}
+.slide.on .asks .route{animation:draw .8s var(--ease) 1.6s both}
+.slide.on .asks li:nth-child(2) circle:nth-of-type(1){animation:pop .4s var(--ease) 1.9s both}
+.slide.on .asks li:nth-child(2) circle:nth-of-type(2){animation:pop .4s var(--ease) 2.1s both}
+.slide.on .asks li:nth-child(2) circle:nth-of-type(4){animation:pop .5s var(--ease) 2.35s both}
+.slide.on .asks li:nth-child(2) .halo{animation:pop .5s var(--ease) 2.35s both,breathe 2.8s ease-in-out 2.9s infinite}
+.slide.on .asks g.bell>path:first-child{animation:ring 1.2s ease-in-out 2.9s both}
+.slide.on .asks g.bell>path:last-child{animation:fade .25s ease 2.9s both}
+.slide.on .asks path.bell{animation:draw .5s var(--ease) 3.3s both}
+.slide.on .asks .body{animation:pop .5s var(--ease) 3.6s both}
+
+/* Slide 6: the pipeline runs in order. The AI's spark deals out the weeks; specimens drift through the simulator, all
+   but the one that stalled; the scans and the hidden truth draw out of it; the hospitals rise and the weeks follow. */
+@keyframes spark{from{opacity:0;transform:scale(.2) rotate(-90deg)}}
+@keyframes deal{from{opacity:0;transform:translateX(-14px)}}
+@keyframes drift{0%{opacity:0;transform:translateX(-9px)}25%,75%{opacity:1}100%{opacity:0;transform:translateX(9px)}}
+.writes>path:first-child,.plays rect,.plays circle,.out circle,.hosp g{transform-box:fill-box;transform-origin:50% 50%}
+.hosp g{transform-origin:50% 100%}
+.slide.on .writes>path:first-child{animation:spark .7s var(--ease) .2s both}
+.slide.on .writes>path:nth-child(2){animation:draw .4s var(--ease) .7s both}
+.slide.on .writes>rect:nth-of-type(1){animation:deal .45s var(--ease) .9s both}
+.slide.on .writes>rect:nth-of-type(2){animation:deal .45s var(--ease) 1s both}
+.slide.on .writes>rect:nth-of-type(3),.slide.on .writes>g,.slide.on .writes>path:last-child{animation:deal .45s var(--ease) 1.1s both}
+.slide.on .plays>g:nth-of-type(2) rect{animation:drift 2.4s linear infinite}
+.slide.on .plays>g:nth-of-type(2) rect:nth-child(2){animation-delay:-1.4s}
+.slide.on .plays>g:nth-of-type(2) rect:nth-child(3){animation-delay:-.6s}
+.slide.on .plays>g:nth-of-type(2) rect:nth-child(4){animation-delay:-1.9s}
+.slide.on .plays>g:nth-of-type(2) rect:nth-child(5){animation-delay:-1s}
+.slide.on .plays>circle:last-of-type{animation:breathe 2.4s ease-in-out infinite}
+.slide.on .out svg:first-child circle:nth-of-type(1){animation:pop .4s var(--ease) 1.5s both}
+.slide.on .out svg:first-child path{animation:draw .7s var(--ease) 1.6s both}
+.slide.on .out svg:first-child circle:nth-of-type(2){animation:pop .4s var(--ease) 2.2s both}
+.slide.on .out svg:last-child path{animation:draw 1.1s cubic-bezier(.3,.5,.3,1) 1.8s both}
+.slide.on .out svg:last-child circle{animation:pop .35s var(--ease) 1.8s both}
+.slide.on .out svg:last-child circle:nth-child(2){animation-delay:2.15s}
+.slide.on .out svg:last-child circle:nth-child(3){animation-delay:2.6s}
+.slide.on .out svg:last-child circle:nth-child(4){animation-delay:2.9s}
+.slide.on .hosp g{animation:rise .5s var(--ease) calc(2.4s + var(--i)*.08s) both}
+.slide.on .weeks li{animation:pop .4s var(--ease) 2.9s both}
+.slide.on .weeks li:nth-child(2){animation-delay:3.05s}
+.slide.on .weeks li:nth-child(3){animation-delay:3.2s}
+.slide.on .weeks li:nth-child(4){animation-delay:3.35s}
+
+/* Slide 7: the four inputs arrive, their wires draw into the network, its circles light layer by layer, and the
+   forecast draws, deadline, risk and all. Signals keep running down the wires; without motion they are hidden. */
+@keyframes signal{from{stroke-dashoffset:.16;opacity:1}to{stroke-dashoffset:-.84;opacity:1}}
+.wires .sig path{stroke:#e9dfff;stroke-width:3.5;stroke-dasharray:.16 .84;opacity:0}
+.net g circle{transform-box:fill-box;transform-origin:50% 50%}
+.forecast rect,.forecast .post{transform-box:fill-box;transform-origin:50% 100%}
+.slide.on .inputs li{animation:arrive .45s var(--ease) both}
+.slide.on .inputs li:nth-child(2){animation-delay:.15s}
+.slide.on .inputs li:nth-child(3){animation-delay:.3s}
+.slide.on .inputs li:nth-child(4){animation-delay:.45s}
+.slide.on .wires>path{animation:draw .9s cubic-bezier(.4,0,.2,1) .6s both}
+.slide.on .wires .sig path{animation:signal 2.6s cubic-bezier(.5,0,.5,1) 1.6s infinite}
+.slide.on .wires .sig path:nth-child(2){animation-delay:2.2s}
+.slide.on .wires .sig path:nth-child(3){animation-delay:1.9s}
+.slide.on .wires .sig path:nth-child(4){animation-delay:2.5s}
+.slide.on .net svg>path{animation:draw .6s var(--ease) 1.3s both}
+.slide.on .net g circle{animation:pop .4s var(--ease) 1.3s both}
+.slide.on .net g circle:nth-child(4),.slide.on .net g circle:nth-child(5){animation-delay:1.5s}
+.slide.on .net g circle:nth-child(6){animation-delay:1.7s}
+.slide.on .flow{animation:draw .5s var(--ease) 1.9s both}
+.slide.on .forecast .pic>path:nth-of-type(1),.slide.on .forecast .pic>path:nth-of-type(3){animation:draw 1.2s cubic-bezier(.3,.5,.3,1) 2.2s both}
+.slide.on .forecast .post{animation:rise .5s var(--ease) 2.9s both}
+.slide.on .forecast .t-dead{animation:fade .4s ease 3s both}
+.slide.on .forecast .pic>path:nth-of-type(2){animation:fade .5s ease 3.3s both}
+.slide.on .forecast rect{animation:rise .5s var(--ease) 3.5s both}
+.slide.on .forecast text:nth-of-type(3){animation:fade .4s ease 3.6s both}
+.slide.on .forecast .pic>path:nth-of-type(5),.slide.on .forecast text:nth-of-type(1){animation:fade .5s ease 3.7s both}
+
+/* Slide 9: the trial runs left to right. The line draws and each step lands on it: the first rule shakes its head,
+   the written rule locks, and it passes. */
+@keyframes shake{20%,60%{transform:translateX(-7%)}40%,80%{transform:translateX(7%)}}
+@keyframes lockin{0%{opacity:0;transform:translate(-50%,-150%)}60%{opacity:1;transform:translate(-50%,-38%)}100%{transform:translate(-50%,-50%)}}
+@keyframes burst{from{box-shadow:inset 0 0 0 calc(var(--u)*.28) var(--ok),0 0 0 0 rgba(143,232,168,.6)}to{box-shadow:inset 0 0 0 calc(var(--u)*.28) var(--ok),0 0 0 calc(var(--u)*2.6) rgba(143,232,168,0)}}
+.trial::before{transform-origin:0 50%}
+.trial li{--at:.1s} .trial li:nth-child(2){--at:.6s} .trial li:nth-child(3){--at:1.1s} .trial li:nth-child(4){--at:1.6s} .trial li:nth-child(5){--at:2.1s}
+.slide.on .trial::before{animation:grow 2s linear .1s both}
+.slide.on .trial li>svg:first-child{animation:pop .45s cubic-bezier(.3,1.4,.5,1) var(--at) both}
+.slide.on .trial p{animation:arrive .4s var(--ease) calc(var(--at) + .1s) both}
+.slide.on .trial li.no>svg:first-child{animation:pop .45s cubic-bezier(.3,1.4,.5,1) var(--at) both,shake .45s ease-in-out .65s}
+.slide.on .trial .lock{animation:lockin .55s cubic-bezier(.3,1.4,.5,1) 1s both}
+.slide.on .trial li.yes>svg:first-child{animation:pop .5s cubic-bezier(.3,1.5,.5,1) var(--at) both,burst 1s ease-out calc(var(--at) + .35s) both}
+
+/* Slide 11: the versions in order. The formula's curve draws and its one tube lands on it; the network wires up and
+   its circles light layer by layer; the proposed version's dashes march, since it is a plan, not a build. */
+@keyframes march{to{stroke-dashoffset:-12}}
+@keyframes march8{to{stroke-dashoffset:-8}}
+.ver svg circle,.ver svg rect{transform-box:fill-box;transform-origin:50% 50%}
+.slide.on .ver>li:nth-child(1) svg:not(.arr)>path:nth-of-type(2){animation:draw 1s cubic-bezier(.3,.5,.3,1) .2s both}
+.slide.on .ver>li:nth-child(1) svg:not(.arr)>circle,.slide.on .ver>li:nth-child(1) svg:not(.arr)>rect{animation:pop .45s cubic-bezier(.3,1.4,.5,1) .75s both}
+.slide.on .ver>li:nth-child(1) .stat{animation:arrive .45s var(--ease) 1s both}
+.slide.on .ver>li:nth-child(2) svg:not(.arr)>g:nth-of-type(2) rect{animation:pop .35s var(--ease) 1.1s both}
+.slide.on .ver>li:nth-child(2) svg:not(.arr)>g:nth-of-type(1){animation:draw .9s cubic-bezier(.4,0,.2,1) 1.25s both}
+.slide.on .ver>li:nth-child(2) svg:not(.arr)>g:nth-of-type(3) circle{animation:pop .4s var(--ease) 1.45s both}
+.slide.on .ver>li:nth-child(2) svg:not(.arr)>g:nth-of-type(3) circle:nth-child(n+4){animation-delay:1.75s}
+.slide.on .ver>li:nth-child(2) svg:not(.arr)>circle{animation:pop .45s cubic-bezier(.3,1.4,.5,1) 2.05s both}
+.slide.on .ver>li:nth-child(2) .stat{animation:arrive .45s var(--ease) 2.2s both}
+.slide.on .ver .plan svg:not(.arr){animation:fade .6s ease 2.4s both}
+.slide.on .ver .plan .stat{animation:arrive .45s var(--ease) 2.6s both}
+.slide.on .ver .plan [stroke-dasharray="6 6"]{animation:march 1.2s linear infinite}
+.slide.on .ver .plan [stroke-dasharray="3 5"]{animation:march8 1.2s linear infinite}
+
+/* Slide 12: each limit shows itself in turn. The flask bubbles; the eye is struck through; six bells ring until the
+   last three are struck quiet; the assumed policy rows light one by one. Then what comes next. */
+@keyframes bubble{0%{opacity:0;transform:translateY(4px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes nudge{50%{transform:translateX(30%)}}
+.limits svg circle,.limits svg path,.limits svg rect{transform-box:fill-box;transform-origin:50% 50%}
+.limits li:nth-child(3) g>path:first-child{transform-origin:50% 0}
+.limits li:nth-child(3) g{--at:1.1s} .limits li:nth-child(3) g:nth-of-type(2){--at:1.22s} .limits li:nth-child(3) g:nth-of-type(3){--at:1.34s}
+.limits li:nth-child(3) g:nth-of-type(4){--at:1.46s} .limits li:nth-child(3) g:nth-of-type(5){--at:1.58s} .limits li:nth-child(3) g:nth-of-type(6){--at:1.7s}
+.slide.on .limits li:nth-child(1) svg>g:last-child circle{animation:bubble 2.4s ease-in infinite}
+.slide.on .limits li:nth-child(1) svg>g:last-child circle:nth-child(2){animation-delay:-.8s}
+.slide.on .limits li:nth-child(1) svg>g:last-child circle:nth-child(3){animation-delay:-1.6s}
+.slide.on .limits li:nth-child(2) g>path:last-child{animation:draw .5s var(--ease) .7s both}
+.slide.on .limits li:nth-child(2) svg>path{animation:fade .5s ease .9s both}
+.slide.on .limits li:nth-child(3) g{animation:fade .3s ease var(--at) both}
+.slide.on .limits li:nth-child(3) g:nth-of-type(-n+3)>path{animation:ring 1s ease-in-out calc(var(--at) + .2s) both}
+.slide.on .limits li:nth-child(3) g:nth-of-type(n+4)>path:last-child{animation:draw .35s var(--ease) calc(var(--at) + .3s) both}
+.slide.on .limits rect[fill="#c7cee0"]{animation:fade .6s ease 2.2s both}
+.slide.on .limits rect[stroke]{animation:pop .35s cubic-bezier(.3,1.5,.5,1) calc(2.6s + var(--i)*.09s) both}
+.slide.on .next{animation:arrive .5s var(--ease) 3.6s both}
+.slide.on .next .ico{animation:nudge .6s ease-in-out 4.1s 2}
+
+/* Slide 13: Daniel's line runs silent from the scan until the bell rings, well before the deadline; Karissa's bell
+   buys minute after minute of warning before someone goes to look. */
+.home circle,.home g.bell>path,.home .body,.home .post,.home svg>g:nth-of-type(2) path{transform-box:fill-box;transform-origin:50% 50%}
+.home g.bell>path{transform-origin:50% 0}
+.home .post,.home svg>g:nth-of-type(2) path{transform-origin:50% 100%}
+.slide.on .home .d .scan{animation:pop .4s var(--ease) .2s both}
+.slide.on .home .d .silent{animation:draw 1.8s linear .35s both}
+.slide.on .home .d g.bell>path{animation:ring 1.1s ease-in-out 1s both}
+.slide.on .home .d .post{animation:rise .4s var(--ease) 2.1s both}
+.slide.on .home .k g.bell>path{animation:ring 1.1s ease-in-out 2.4s both}
+.slide.on .home .k svg>g:nth-of-type(2) path{animation:rise .35s var(--ease) calc(2.7s + var(--i)*.04s) both}
+.slide.on .home .k .body{animation:pop .45s cubic-bezier(.3,1.4,.5,1) 3.7s both}
+.slide.on .but{animation:arrive .5s var(--ease) 4s both}
+
+/* Slide 14: one scan line passes over the code, and the three addresses arrive in order. */
+@keyframes sweep{0%{top:4%;opacity:0}12%,88%{opacity:1}100%{top:95%;opacity:0}}
+.qr{position:relative}
+.qr .sweep{position:absolute;left:4%;right:4%;top:4%;height:calc(var(--u)*.4);border-radius:99px;background:var(--scan);box-shadow:0 0 calc(var(--u)*1.6) calc(var(--u)*.3) rgba(127,227,255,.6);opacity:0;pointer-events:none}
+.slide.on .qr .sweep{animation:sweep 1.6s cubic-bezier(.45,0,.55,1) .4s both}
+.slide.on .addrs dt,.slide.on .addrs dd{animation:arrive .45s var(--ease) .5s both}
+.slide.on .addrs dt:nth-of-type(2),.slide.on .addrs dd:nth-of-type(2){animation-delay:.8s}
+.slide.on .addrs dt:nth-of-type(3),.slide.on .addrs dd:nth-of-type(3){animation-delay:1.1s}
+
+/* Labels arrive with the pictures they name. */
+.slide.on .quiet .none{animation:fade .5s ease 1s both}
+.slide.on .share .cap{animation:fade .5s ease 2.5s both}
+.slide.on .asks .t-mute{animation:fade .5s ease .5s both}
+.slide.on .asks li:nth-child(1) .t-infer{animation:fade .4s ease 1.6s both}
+.slide.on .asks li:nth-child(2) text:nth-of-type(1){animation:fade .4s ease 1.9s both}
+.slide.on .asks li:nth-child(2) text:nth-of-type(2){animation:fade .4s ease 2.1s both}
+.slide.on .asks li:nth-child(2) text:nth-of-type(3){animation:fade .4s ease 2.35s both}
+.slide.on .vary>div:first-child .k{animation:fade .5s ease 2.5s both}
+.slide.on .vary>div:last-child .k{animation:fade .5s ease 3s both}
+
+/* Slide 1: once the timeline has drawn, the tube leaves the scan and fades into the silence, again and again. */
+@keyframes depart{0%,8%{transform:none;opacity:1}50%{transform:translateX(calc(var(--u)*10));opacity:0}51%,88%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+.slide.on .quiet .tube.sent{animation:depart 6s ease-in-out 2.2s infinite}
+
+/* Slide 7: in the "left with it" icon the ones that arrived turn green one by one; the tube in question keeps its
+   breathing halo. */
+@keyframes landed{from{fill:#9ea8c2;opacity:.6}}
+.inputs:not(.sees) circle[opacity=".28"]{transform-box:fill-box;transform-origin:50% 50%}
+.slide.on .inputs:not(.sees) circle[fill="#8fe8a8"]{animation:landed .25s ease calc(.9s + var(--i)*.09s) both}
+.slide.on .inputs:not(.sees) circle[opacity=".28"]{animation:breathe 2.4s ease-in-out 2s infinite}
+
+/* Slide 0: the lanes under the run of show (drawn by lanesRun). */
+.lanes{position:absolute;left:0;width:100%;height:0;pointer-events:none;opacity:.85}  /* sized by lanesRun to the band above the rail */
+@media (max-aspect-ratio: 4/5){.lanes{display:none}}
+@media print{.lanes{display:none}}
+
+/* Slide 9: the 776 weeks under their step (drawn by popRun). */
+.trial .pop{width:calc(var(--u)*13);height:calc(var(--u)*3);margin-top:calc(var(--u)*-.6)}
+@media (max-aspect-ratio: 4/5){.trial .pop{grid-column:2;width:calc(var(--u)*40);height:calc(var(--u)*10);margin-top:0}}
+
 
 /* ── controls, shown while the mouse moves ── */
 .chrome{position:fixed;right:calc(var(--u)*1.6);top:calc(var(--u)*1.4);display:flex;gap:6px;opacity:0;transition:opacity .15s ease;z-index:5}
@@ -371,7 +618,7 @@ body.presenter .pnav{display:flex}
 
 @media (prefers-reduced-motion: reduce){
   .slide,.slide.on{transition:opacity .15s linear,visibility 0s}
-  .slide *{animation:none !important}
+  .slide *,.slide *::before,.slide *::after{animation:none !important}
 }
 /* A phone held upright: every visual stacks into one column. */
 @media (max-aspect-ratio: 4/5){
@@ -389,7 +636,8 @@ body.presenter .pnav{display:flex}
   .show .segs{width:calc(var(--t)/200*62%);height:calc(var(--u)*1.7);flex:none}
   .show .part{font-size:calc(var(--u)*2.2)}
   .quiet{height:calc(var(--u)*19.4)}
-  .quiet .mark{font-size:calc(var(--u)*2.3)}
+  .quiet .mark{font-size:calc(var(--u)*2.1)}
+  .byline .sep{display:none} .byline .when{flex-basis:100%}
   .quiet .none{top:calc(var(--u)*16.4)}
   .s2{grid-template-columns:1fr;row-gap:calc(var(--u)*3.5)}
   .share{grid-template-columns:calc(var(--u)*16) 1fr;column-gap:calc(var(--u)*2.5);text-align:left;justify-items:start;align-items:center}
@@ -425,6 +673,11 @@ body.presenter .pnav{display:flex}
   .net svg{width:calc(var(--u)*8);height:calc(var(--u)*8)}
   .forecast{width:100%}
   .forecast svg{width:82%;justify-self:center}
+  .s-think{grid-template-columns:1fr;row-gap:calc(var(--u)*1.2);justify-items:center}
+  .brain svg{width:calc(var(--u)*16.4);height:calc(var(--u)*18)}
+  .brain figcaption{position:static;margin-top:calc(var(--u)*.6)}
+  .says{width:100%}
+  .why{grid-template-columns:1fr;row-gap:calc(var(--u)*.4)}
   .trial{grid-template-columns:1fr;row-gap:calc(var(--u)*2)}
   .trial::before{left:calc(var(--u)*3.4);right:auto;top:calc(var(--u)*3.5);bottom:calc(var(--u)*3.5);width:calc(var(--u)*.3);height:auto;background:var(--mute)}
   .trial li{grid-template-columns:calc(var(--u)*7) 1fr;column-gap:calc(var(--u)*2.2);justify-items:start;align-items:center;text-align:left}
@@ -449,7 +702,7 @@ body.presenter .pnav{display:flex}
   .slide{position:relative;inset:auto;width:1920px;height:1080px;--u:19.2px !important;opacity:1 !important;visibility:visible !important;transition:none;
     overflow:hidden;break-after:page;break-inside:avoid}
   .slide:last-of-type{break-after:auto}
-  .slide *{animation:none !important;transition:none !important}
+  .slide *,.slide *::before,.slide *::after{animation:none !important;transition:none !important}
   .slide:has(.phone){--ph:calc(var(--u)*46.85)}
   .chrome,.rail,.notes,.count{display:none !important}
   .clip,.game{display:none}
@@ -491,16 +744,16 @@ body.presenter .pnav{display:flex}
   <h1 class="wordmark">Tracer</h1>
   <p class="trail" aria-hidden="true"><i></i><b></b></p>
   <p class="pitch">Tracer warns the lab when a specimen goes quiet.</p>
-  <p class="byline"><span class="who d">Daniel Escalante</span> and <span class="who k">Karissa Kocourek</span> · CAI 5724 · December 9</p>
+  <p class="byline"><span class="who d">Daniel Escalante</span> and <span class="who k">Karissa Kocourek</span><span class="sep">·</span><span class="when">CAI 5724 · December 9</span></p>
   <ol class="show" aria-label="The talk in order, in each speaker's tone">
     <li style="--t:110"><span class="segs"><i class="k" style="--t:60"></i><i class="k" style="--t:50"></i></span><span class="part">Problem</span></li>
     <li style="--t:110"><span class="segs"><i class="d" style="--t:50"></i><i class="d" style="--t:60"></i></span><span class="part">Tracer</span></li>
     <li style="--t:150"><span class="segs"><i class="dk" style="--t:150"></i></span><span class="part">You play</span></li>
-    <li style="--t:120"><span class="segs"><i class="k" style="--t:60"></i><i class="d" style="--t:60"></i></span><span class="part">Build</span></li>
+    <li style="--t:225"><span class="segs"><i class="k" style="--t:60"></i><i class="d" style="--t:60"></i><i class="d" style="--t:105"></i></span><span class="part">Build</span></li>
     <li style="--t:155"><span class="segs"><i class="k" style="--t:45"></i><i class="d" style="--t:60"></i><i class="d" style="--t:50"></i></span><span class="part">Test</span></li>
-    <li style="--t:105"><span class="segs"><i class="k" style="--t:60"></i><i class="dk" style="--t:45"></i></span><span class="part">Limits</span></li>
-    <li style="--t:150"><span class="segs"><i class="dk" style="--t:150"></i></span><span class="part">Questions</span></li>
+    <li style="--t:150"><span class="segs"><i class="k" style="--t:60"></i><i class="dk" style="--t:45"></i><i class="dk" style="--t:45"></i></span><span class="part">Limits, Q&amp;A</span></li>
   </ol>
+    <canvas class="lanes" aria-hidden="true"></canvas>
   <div class="foot"></div>
   <aside class="notes-src"><p>Nothing is said. Karissa starts when the instructor hands over.</p></aside>
 </section>
@@ -517,9 +770,9 @@ body.presenter .pnav{display:flex}
       <span class="ring"></span>
       <div class="span">
         <span class="line"></span>
-        <p class="mark" style="--x:21.4%"><b>15 min</b></p>
-        <p class="mark" style="--x:42.9%"><b>30 min</b></p>
-        <p class="mark" style="--x:85.7%"><b>1 hour</b></p>
+        <p class="mark" style="--x:.2143"><b>15 min</b></p>
+        <p class="mark" style="--x:.4286"><b>30 min</b></p>
+        <p class="mark" style="--x:.8571"><b>1 hour</b></p>
       </div>
       <p class="end a">Collected</p>
       <p class="none">nothing recorded</p>
@@ -642,7 +895,7 @@ body.presenter .pnav{display:flex}
     <ol class="pipe">
       <li>
         <p class="t">AI writes a lab week</p>
-        <svg viewBox="0 0 224 78" role="img" aria-label="An AI model writes a stack of lab weeks, each a sheet of settings.">
+        <svg class="writes" viewBox="0 0 224 78" role="img" aria-label="An AI model writes a stack of lab weeks, each a sheet of settings.">
           <path d="M32 14c2.2 15 8 21 23 25-15 4-20.8 10-23 25-2.2-15-8-21-23-25 15-4 20.8-10 23-25z" fill="#c7cee0"/>
           <path d="M72 39h30M94 31l9 8-9 8" fill="none" stroke="#9ea8c2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
           <rect x="132" y="4" width="84" height="60" rx="7" fill="#1c2439" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
@@ -655,7 +908,7 @@ body.presenter .pnav{display:flex}
       <li>
         <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
         <p class="t">Our simulator plays it out</p>
-        <svg viewBox="0 0 224 78" role="img" aria-label="Specimens travel from three wards along shared routes to the lab. One has stalled.">
+        <svg class="plays" viewBox="0 0 224 78" role="img" aria-label="Specimens travel from three wards along shared routes to the lab. One has stalled.">
           <path d="M18 12H52C78 12 70 39 96 39M18 39H96M18 66H52C78 66 70 39 96 39M96 39H196" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3.5" stroke-linecap="round"/>
           <g fill="#7fe3ff"><circle cx="14" cy="12" r="5.5"/><circle cx="14" cy="39" r="5.5"/><circle cx="14" cy="66" r="5.5"/></g>
           <circle cx="202" cy="39" r="8.5" fill="none" stroke="#7fe3ff" stroke-width="3"/>
@@ -673,7 +926,7 @@ body.presenter .pnav{display:flex}
       </li>
     </ol>
     <div class="vary">
-      <div><svg class="hosp" viewBox="0 0 271 46" role="img" aria-label="Eight hospitals, from a small clinic to a large medical center."><path d="M1.2 45V30.5a2.5 2.5 0 0 1 2.5-2.5h14a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M7.3 36.2h6.8M10.7 32.8v6.8"/><path class="door" d="M8.3 45v-5.6h4.8V45z"/><path d="M26.6 45V26.5a2.5 2.5 0 0 1 2.5-2.5h16.6a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M34 32.2h6.8M37.4 28.8v6.8"/><path class="door" d="M35 45v-5.6h4.8V45z"/><path d="M54.6 45V22.5a2.5 2.5 0 0 1 2.5-2.5h19.2a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M63.3 28.2h6.8M66.7 24.8v6.8"/><path class="door" d="M64.3 45v-5.6h4.8V45z"/><path d="M85.2 45V18.5a2.5 2.5 0 0 1 2.5-2.5h21.8a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M95.2 24.2h6.8M98.6 20.8v6.8"/><path class="w" d="M89.2 32.2h3v3h-3z"/><path class="w" d="M105 32.2h3v3h-3z"/><path class="door" d="M96.2 45v-5.6h4.8V45z"/><path d="M118.4 45V14.5a2.5 2.5 0 0 1 2.5-2.5h24.4a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M129.7 20.2h6.8M133.1 16.8v6.8"/><path class="w" d="M122.4 28.2h3v3h-3z"/><path class="w" d="M140.8 28.2h3v3h-3z"/><path class="door" d="M130.7 45v-5.6h4.8V45z"/><path d="M154.2 45V10.5a2.5 2.5 0 0 1 2.5-2.5h27a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M166.8 16.2h6.8M170.2 12.8v6.8"/><path class="w" d="M158.2 24.2h3v3h-3z"/><path class="w" d="M168.7 24.2h3v3h-3z"/><path class="w" d="M179.2 24.2h3v3h-3z"/><path class="w" d="M158.2 30.7h3v3h-3z"/><path class="w" d="M168.7 30.7h3v3h-3z"/><path class="w" d="M179.2 30.7h3v3h-3z"/><path class="door" d="M167.8 45v-5.6h4.8V45z"/><path d="M192.6 45V6.5a2.5 2.5 0 0 1 2.5-2.5h29.6a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M206.5 12.2h6.8M209.9 8.8v6.8"/><path class="w" d="M196.6 20.2h3v3h-3z"/><path class="w" d="M208.4 20.2h3v3h-3z"/><path class="w" d="M220.2 20.2h3v3h-3z"/><path class="w" d="M196.6 26.7h3v3h-3z"/><path class="w" d="M208.4 26.7h3v3h-3z"/><path class="w" d="M220.2 26.7h3v3h-3z"/><path class="door" d="M207.5 45v-5.6h4.8V45z"/><path d="M233.6 45V2.5a2.5 2.5 0 0 1 2.5-2.5h32.2a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M248.8 8.2h6.8M252.2 4.8v6.8"/><path class="w" d="M237.6 16.2h3v3h-3z"/><path class="w" d="M250.7 16.2h3v3h-3z"/><path class="w" d="M263.8 16.2h3v3h-3z"/><path class="w" d="M237.6 22.7h3v3h-3z"/><path class="w" d="M250.7 22.7h3v3h-3z"/><path class="w" d="M263.8 22.7h3v3h-3z"/><path class="w" d="M237.6 29.2h3v3h-3z"/><path class="w" d="M250.7 29.2h3v3h-3z"/><path class="w" d="M263.8 29.2h3v3h-3z"/><path class="door" d="M249.8 45v-5.6h4.8V45z"/></svg><p class="k">8 kinds of hospital</p></div>
+      <div><svg class="hosp" viewBox="0 0 271 46" role="img" aria-label="Eight hospitals, from a small clinic to a large medical center."><g style="--i:0"><path d="M1.2 45V30.5a2.5 2.5 0 0 1 2.5-2.5h14a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M7.3 36.2h6.8M10.7 32.8v6.8"/><path class="door" d="M8.3 45v-5.6h4.8V45z"/></g><g style="--i:1"><path d="M26.6 45V26.5a2.5 2.5 0 0 1 2.5-2.5h16.6a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M34 32.2h6.8M37.4 28.8v6.8"/><path class="door" d="M35 45v-5.6h4.8V45z"/></g><g style="--i:2"><path d="M54.6 45V22.5a2.5 2.5 0 0 1 2.5-2.5h19.2a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M63.3 28.2h6.8M66.7 24.8v6.8"/><path class="door" d="M64.3 45v-5.6h4.8V45z"/></g><g style="--i:3"><path d="M85.2 45V18.5a2.5 2.5 0 0 1 2.5-2.5h21.8a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M95.2 24.2h6.8M98.6 20.8v6.8"/><path class="w" d="M89.2 32.2h3v3h-3z"/><path class="w" d="M105 32.2h3v3h-3z"/><path class="door" d="M96.2 45v-5.6h4.8V45z"/></g><g style="--i:4"><path d="M118.4 45V14.5a2.5 2.5 0 0 1 2.5-2.5h24.4a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M129.7 20.2h6.8M133.1 16.8v6.8"/><path class="w" d="M122.4 28.2h3v3h-3z"/><path class="w" d="M140.8 28.2h3v3h-3z"/><path class="door" d="M130.7 45v-5.6h4.8V45z"/></g><g style="--i:5"><path d="M154.2 45V10.5a2.5 2.5 0 0 1 2.5-2.5h27a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M166.8 16.2h6.8M170.2 12.8v6.8"/><path class="w" d="M158.2 24.2h3v3h-3z"/><path class="w" d="M168.7 24.2h3v3h-3z"/><path class="w" d="M179.2 24.2h3v3h-3z"/><path class="w" d="M158.2 30.7h3v3h-3z"/><path class="w" d="M168.7 30.7h3v3h-3z"/><path class="w" d="M179.2 30.7h3v3h-3z"/><path class="door" d="M167.8 45v-5.6h4.8V45z"/></g><g style="--i:6"><path d="M192.6 45V6.5a2.5 2.5 0 0 1 2.5-2.5h29.6a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M206.5 12.2h6.8M209.9 8.8v6.8"/><path class="w" d="M196.6 20.2h3v3h-3z"/><path class="w" d="M208.4 20.2h3v3h-3z"/><path class="w" d="M220.2 20.2h3v3h-3z"/><path class="w" d="M196.6 26.7h3v3h-3z"/><path class="w" d="M208.4 26.7h3v3h-3z"/><path class="w" d="M220.2 26.7h3v3h-3z"/><path class="door" d="M207.5 45v-5.6h4.8V45z"/></g><g style="--i:7"><path d="M233.6 45V2.5a2.5 2.5 0 0 1 2.5-2.5h32.2a2.5 2.5 0 0 1 2.5 2.5V45z"/><path class="x" d="M248.8 8.2h6.8M252.2 4.8v6.8"/><path class="w" d="M237.6 16.2h3v3h-3z"/><path class="w" d="M250.7 16.2h3v3h-3z"/><path class="w" d="M263.8 16.2h3v3h-3z"/><path class="w" d="M237.6 22.7h3v3h-3z"/><path class="w" d="M250.7 22.7h3v3h-3z"/><path class="w" d="M263.8 22.7h3v3h-3z"/><path class="w" d="M237.6 29.2h3v3h-3z"/><path class="w" d="M250.7 29.2h3v3h-3z"/><path class="w" d="M263.8 29.2h3v3h-3z"/><path class="door" d="M249.8 45v-5.6h4.8V45z"/></g></svg><p class="k">8 kinds of hospital</p></div>
       <div><ul class="weeks"><li>normal</li><li>stressed</li><li>disrupted</li><li>rare edge cases</li></ul><p class="k">4 kinds of week</p></div>
     </div>
   </div>
@@ -689,10 +942,10 @@ body.presenter .pnav{display:flex}
     <ul class="inputs">
       <li><svg viewBox="0 0 54 54" aria-hidden="true"><use href="#tube" x="7" y="19" width="40" height="15.6"/></svg>This specimen</li>
       <li><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="8" y="35" width="2.8" height="8" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="12.4" y="31" width="2.8" height="12" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="16.8" y="33" width="2.8" height="10" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="21.200000000000003" y="28" width="2.8" height="15" rx="1.2" fill="#7fe3ff"/><rect x="25.6" y="22" width="2.8" height="21" rx="1.2" fill="#7fe3ff"/><rect x="30" y="26" width="2.8" height="17" rx="1.2" fill="#7fe3ff"/><rect x="34.400000000000006" y="18" width="2.8" height="25" rx="1.2" fill="#7fe3ff"/><rect x="38.800000000000004" y="13" width="2.8" height="30" rx="1.2" fill="#7fe3ff"/><rect x="43.2" y="20" width="2.8" height="23" rx="1.2" fill="#7fe3ff"/></svg>The lab's last 3 hours</li>
-      <li><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="32" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="42" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="32" cy="22" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="42" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="32" r="6.5" fill="#b99cff" opacity=".28"/><circle cx="22" cy="32" r="3.4" fill="#b99cff"/><circle cx="32" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="42" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="42" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="42" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="32" cy="42" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="42" cy="42" r="3.2" fill="#8fe8a8"/></svg>Up to 16 that left with it</li>
+      <li><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="#8fe8a8" style="--i:0"/><circle cx="22" cy="12" r="3.2" fill="#8fe8a8" style="--i:1"/><circle cx="32" cy="12" r="3.2" fill="#8fe8a8" style="--i:2"/><circle cx="42" cy="12" r="3.2" fill="#8fe8a8" style="--i:3"/><circle cx="12" cy="22" r="3.2" fill="#8fe8a8" style="--i:4"/><circle cx="22" cy="22" r="3.2" fill="#8fe8a8" style="--i:5"/><circle cx="32" cy="22" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="42" cy="22" r="3.2" fill="#8fe8a8" style="--i:6"/><circle cx="12" cy="32" r="3.2" fill="#8fe8a8" style="--i:7"/><circle cx="22" cy="32" r="6.5" fill="#b99cff" opacity=".28"/><circle cx="22" cy="32" r="3.4" fill="#b99cff"/><circle cx="32" cy="32" r="3.2" fill="#8fe8a8" style="--i:8"/><circle cx="42" cy="32" r="3.2" fill="#8fe8a8" style="--i:9"/><circle cx="12" cy="42" r="3.2" fill="#8fe8a8" style="--i:10"/><circle cx="22" cy="42" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="32" cy="42" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="42" cy="42" r="3.2" fill="#8fe8a8" style="--i:11"/></svg>Up to 16 that left with it</li>
       <li><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M7 42C17 42 18 15 27 15s11 27 20 27z" fill="#9ea8c2" opacity=".35"/><path d="M7 42C17 42 18 15 27 15s11 27 20 27" fill="none" stroke="#c7cee0" stroke-width="2.2" stroke-linecap="round"/></svg>This lab's usual trips</li>
     </ul>
-    <svg class="wires" viewBox="0 0 80 252" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27C46 27 36 118 80 122"/><path d="M0 93C40 93 42 122 80 124.5"/><path d="M0 159C40 159 42 130 80 127.5"/><path d="M0 225C46 225 36 134 80 130"/></svg>
+    <svg class="wires" viewBox="0 0 80 252" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27C46 27 36 118 80 122"/><path d="M0 93C40 93 42 122 80 124.5"/><path d="M0 159C40 159 42 130 80 127.5"/><path d="M0 225C46 225 36 134 80 130"/><g class="sig"><path pathLength="1" d="M0 27C46 27 36 118 80 122"/><path pathLength="1" d="M0 93C40 93 42 122 80 124.5"/><path pathLength="1" d="M0 159C40 159 42 130 80 127.5"/><path pathLength="1" d="M0 225C46 225 36 134 80 130"/></g></svg>
     <p class="net"><svg viewBox="0 0 115 115" aria-hidden="true">
       <circle cx="57.5" cy="57.5" r="55" fill="#121829" stroke="#b99cff" stroke-width="2.5"/>
       <path d="M32 34 57.5 45 83 57.5M32 57.5 57.5 45M32 57.5 57.5 70 83 57.5M32 81 57.5 70M32 34 57.5 70M32 81 57.5 45" fill="none" stroke="#b99cff" stroke-width="1.8" opacity=".55"/>
@@ -722,13 +975,42 @@ body.presenter .pnav{display:flex}
 </section>
 
 <!-- 8 -->
-<section class="slide" data-beat="A fair test" data-who="Karissa" data-start="8:10" data-end="8:55">
+<section class="slide" data-beat="Watch TracerNet think" data-who="Daniel" data-start="8:10" data-end="9:55">
+  <h2>Watch TracerNet think, every 5 minutes.</h2>
+  <div class="stage s-think think" data-p="0.00741,0.00665,0.00853,0.01239,0.022,0.03614,0.06199,0.08431,0.11432,0.14308,0.17451,0.2487,0.28457" data-every="5" data-alert="25">
+    <ul class="inputs sees">
+      <li><svg viewBox="0 0 54 54" aria-hidden="true"><use href="#tube" x="7" y="19" width="40" height="15.6"/></svg><span>Silent <b class="min">65</b> min</span></li>
+      <li><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="8" y="35" width="2.8" height="8" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="12.4" y="31" width="2.8" height="12" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="16.8" y="33" width="2.8" height="10" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="21.200000000000003" y="28" width="2.8" height="15" rx="1.2" fill="#7fe3ff"/><rect x="25.6" y="22" width="2.8" height="21" rx="1.2" fill="#7fe3ff"/><rect x="30" y="26" width="2.8" height="17" rx="1.2" fill="#7fe3ff"/><rect x="34.400000000000006" y="18" width="2.8" height="25" rx="1.2" fill="#7fe3ff"/><rect x="38.800000000000004" y="13" width="2.8" height="30" rx="1.2" fill="#7fe3ff"/><rect x="43.2" y="20" width="2.8" height="23" rx="1.2" fill="#7fe3ff"/></svg>The lab</li>
+      <li><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="32" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="42" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="32" cy="22" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="42" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="32" r="6.5" fill="#b99cff" opacity=".28"/><circle cx="22" cy="32" r="3.4" fill="#b99cff"/><circle cx="32" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="42" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="42" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="42" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="32" cy="42" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="42" cy="42" r="3.2" fill="#8fe8a8"/></svg>Sent with it</li>
+      <li><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M7 42C17 42 18 15 27 15s11 27 20 27z" fill="#9ea8c2" opacity=".35"/><path d="M7 42C17 42 18 15 27 15s11 27 20 27" fill="none" stroke="#c7cee0" stroke-width="2.2" stroke-linecap="round"/></svg>Usual trips</li>
+    </ul>
+    <figure class="brain"><svg viewBox="0 0 230 252" aria-hidden="true"><path class="stub" d="M0 27H12M0 93H12M0 159H12M0 225H12"/><path class="e l1" d="M18 27L84 36M18 27L84 72M18 27L84 108M18 27L84 144M18 27L84 180M18 27L84 216M18 93L84 36M18 93L84 72M18 93L84 108M18 93L84 144M18 93L84 180M18 93L84 216M18 159L84 36M18 159L84 72M18 159L84 108M18 159L84 144M18 159L84 180M18 159L84 216M18 225L84 36M18 225L84 72M18 225L84 108M18 225L84 144M18 225L84 180M18 225L84 216"/><path class="e l2" d="M84 36L150 36M84 36L150 72M84 36L150 108M84 36L150 144M84 36L150 180M84 36L150 216M84 72L150 36M84 72L150 72M84 72L150 108M84 72L150 144M84 72L150 180M84 72L150 216M84 108L150 36M84 108L150 72M84 108L150 108M84 108L150 144M84 108L150 180M84 108L150 216M84 144L150 36M84 144L150 72M84 144L150 108M84 144L150 144M84 144L150 180M84 144L150 216M84 180L150 36M84 180L150 72M84 180L150 108M84 180L150 144M84 180L150 180M84 180L150 216M84 216L150 36M84 216L150 72M84 216L150 108M84 216L150 144M84 216L150 180M84 216L150 216"/><path class="e l3" d="M150 36L214 126M150 72L214 126M150 108L214 126M150 144L214 126M150 180L214 126M150 216L214 126"/><g class="n n0"><circle cx="18" cy="27" r="6"/><circle cx="18" cy="93" r="6"/><circle cx="18" cy="159" r="6"/><circle cx="18" cy="225" r="6"/></g><g class="n n1"><circle cx="84" cy="36" r="6.5"/><circle cx="84" cy="72" r="6.5"/><circle cx="84" cy="108" r="6.5"/><circle cx="84" cy="144" r="6.5"/><circle cx="84" cy="180" r="6.5"/><circle cx="84" cy="216" r="6.5"/></g><g class="n n2"><circle cx="150" cy="36" r="6.5"/><circle cx="150" cy="72" r="6.5"/><circle cx="150" cy="108" r="6.5"/><circle cx="150" cy="144" r="6.5"/><circle cx="150" cy="180" r="6.5"/><circle cx="150" cy="216" r="6.5"/></g><g class="n n3"><circle cx="214" cy="126" r="15" opacity=".25"/><circle cx="214" cy="126" r="9"/></g></svg><figcaption><b>417,369</b> learned weights</figcaption></figure>
+    <div class="says">
+      <p class="t">Risk of missing<span class="big"><b class="now-pct">28</b>%</span></p>
+      <svg class="chart" viewBox="0 0 320 120" role="img" aria-label="TracerNet's risk that the stalled tube misses its deadline, every 5 minutes from 5 to 65 minutes of silence, rising from under 1% to 28%, and crossing the alert line at 25 minutes.">
+        <path class="base" d="M34 108H306"/>
+        <path class="line" d="M34 102.04H306"/>
+        <text class="t-alert" x="306" y="95.04" text-anchor="end">alert line</text>
+        <g class="alert-mark"><path class="drop" d="M131.14 92.96V74"/><circle class="ring" cx="131.14" cy="100.96" r="7"/><text class="t-alert" x="131.14" y="67" text-anchor="middle">Alert</text></g>
+        <path class="risk" d="M53.43 105.63L72.86 105.87L92.29 105.27L111.71 104.04L131.14 100.96L150.57 96.44L170.00 88.16L189.43 81.02L208.86 71.42L228.29 62.21L247.71 52.16L267.14 28.42L286.57 16.94"/>
+        <circle class="dot" cx="53.43" cy="105.63" r="3.2"/><circle class="dot" cx="72.86" cy="105.87" r="3.2"/><circle class="dot" cx="92.29" cy="105.27" r="3.2"/><circle class="dot" cx="111.71" cy="104.04" r="3.2"/><circle class="dot" cx="131.14" cy="100.96" r="3.2"/><circle class="dot" cx="150.57" cy="96.44" r="3.2"/><circle class="dot" cx="170.00" cy="88.16" r="3.2"/><circle class="dot" cx="189.43" cy="81.02" r="3.2"/><circle class="dot" cx="208.86" cy="71.42" r="3.2"/><circle class="dot" cx="228.29" cy="62.21" r="3.2"/><circle class="dot" cx="247.71" cy="52.16" r="3.2"/><circle class="dot" cx="267.14" cy="28.42" r="3.2"/><circle class="dot" cx="286.57" cy="16.94" r="3.2"/>
+      </svg>
+      <ul class="why"><li>4 ER specimens still out</li><li>The one sent with it arrived</li></ul>
+    </div>
+  </div>
+  <div class="plain"><span class="tag">In plain terms</span><p>A neural network is layers of small sums, with weights tuned on millions of examples. Here it watches one tube go quiet.</p></div>
+  <div class="foot"><span class="who d">Daniel</span><span class="beat">Watch TracerNet think</span><span class="caveat">Synthetic data, no clinical review.</span></div>
+  <aside class="notes-src"><p class="who">Daniel</p><p>Here's TracerNet replaying the stalled tube from the video, five minutes at a time. On the left is what it reads. That becomes numbers, the numbers flow through the network in the middle, and out comes the chance this tube misses its deadline.</p><p>At twenty-five minutes it crosses the alert line. The risk is still small, but the line sits where a lab gets about six alerts a shift. And it says why: four specimens from the same emergency department are still out, and the tube sent with it has arrived.</p><p>So what is a neural network? Each circle adds up the numbers coming in, each multiplied by a weight, and passes the result on. Each copy of TracerNet has about four hundred seventeen thousand weights, and we wrote none of them. Training set them: it guessed, checked what really happened, and nudged every weight a little. Twenty million guesses a round, for twenty rounds.</p><p>Two things are new. The usual survival networks assume every tube shows up eventually; TracerNet also gives the chance it never does. And it reads the whole lab, using attention, the idea inside ChatGPT, to compare this tube with the ones that traveled with it. Take the rest of the lab away, and it gives about a minute and a half less warning. Last, we built it simple first, and kept each part only if it earned its place.</p><p><em>[About 230 words. The replay starts by itself when the slide opens: one step every 3.5 seconds, the alert at about 15 seconds, the last step, 65 minutes, at about 44 seconds, and then it holds.]</em></p></aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-beat="A fair test" data-who="Karissa" data-start="9:55" data-end="10:40">
   <h2>We wrote the test before we ran it.</h2>
   <div class="stage s8">
     <ol class="trial">
       <li class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><p>First rule could not tell methods apart</p></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg><p>Second rule, written down</p><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stack"/></svg><p>776 new lab weeks made</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stack"/></svg><p>776 new lab weeks made</p><canvas class="pop" aria-hidden="true"></canvas></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-once"/></svg><p>Scored once</p></li>
       <li class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><p>Passed</p></li>
     </ol>
@@ -738,8 +1020,8 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Karissa</p><p>How do you know a model really works, and that we didn't just keep testing until it looked good? You do what a clinical trial does: write down the goal before you see the data. Our first rule couldn't tell any method apart, so we wrote a second one, in advance. TracerNet had to give more warning than every simpler method, without more false alarms per alert and without ranking risk any worse. Then we made seven hundred seventy-six new lab weeks no one had seen, and scored them exactly once.</p><p><em>[About 95 words.]</em></p></aside>
 </section>
 
-<!-- 9 -->
-<section class="slide" data-beat="Does it work" data-who="Daniel" data-start="8:55" data-end="9:55">
+<!-- 10 -->
+<section class="slide" data-beat="Does it work" data-who="Daniel" data-start="10:40" data-end="11:40">
   <h2>TracerNet gives the most warning.</h2>
   <div class="stage s9">
     <p class="lead">Minutes of warning per late specimen, at 6 alerts a shift.</p>
@@ -755,8 +1037,8 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Daniel</p><p>So, does it work? We measured what a lab would actually feel: minutes of warning per late specimen, at six alerts a shift. TracerNet gave twenty-three minutes. Our earlier survival model gave about fourteen, and a simple deadline rule under eight. It passed every condition Karissa described, on the first and only look: it ranked risk better, and fewer of its alerts were false alarms. It isn't magic. At six alerts a shift, about half its alerts still go to specimens that arrive in time, and it still misses most late ones. Allow one alert a shift instead, and the warning drops to about three minutes. That trade is the lab's choice.</p><p><em>[About 110 words.]</em></p></aside>
 </section>
 
-<!-- 10 -->
-<section class="slide" data-beat="From formula to network" data-who="Daniel" data-start="9:55" data-end="10:45">
+<!-- 11 -->
+<section class="slide" data-beat="From formula to network" data-who="Daniel" data-start="11:40" data-end="12:30">
   <h2>From a formula to a network.</h2>
   <div class="stage s6">
     <ol class="pipe ver">
@@ -800,15 +1082,15 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Daniel</p><p>How did a formula become a neural network? Version one was a statistical model: a survival formula we wrote by hand, with a few numbers fitted from data. It judges one tube at a time, by how long it's been quiet. Version two, TracerNet, learns its own patterns from those simulated lab weeks, and it reads the whole lab. That's where the extra ten minutes of warning came from. Version three is designed but not built: training it takes more GPU time than we had. It would read the lab's recent scans, judge every waiting tube together, and give each lab an alert budget sized to its staff.</p><p><em>[About 110 words.]</em></p></aside>
 </section>
 
-<!-- 11 -->
-<section class="slide" data-beat="Limits" data-who="Karissa" data-start="10:45" data-end="11:45">
+<!-- 12 -->
+<section class="slide" data-beat="Limits" data-who="Karissa" data-start="12:30" data-end="13:30">
   <h2>What Tracer cannot tell you yet.</h2>
   <div class="stage s10">
     <ul class="limits">
       <li><svg viewBox="0 0 198 100" aria-hidden="true"><g transform="translate(63 14) scale(3)" fill="none" stroke="#eef2fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5M10.5 3.5v5.2L5.4 18a1.6 1.6 0 0 0 1.4 2.5h10.4a1.6 1.6 0 0 0 1.4-2.5l-5.1-9.3V3.5M8 14h8"/></g><g fill="#c7cee0"><circle cx="93" cy="64" r="2.6"/><circle cx="104" cy="68" r="2.6"/><circle cx="98" cy="58" r="2"/></g></svg>Synthetic data, no clinical review</li>
       <li><svg viewBox="0 0 198 100" aria-hidden="true"><g transform="translate(34 14) scale(3)" fill="none" stroke="#eef2fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20 20 4"/></g><path d="M146 26c9 12 13 19 13 25a13 13 0 0 1-26 0c0-6 4-13 13-25z" fill="none" stroke="#9ea8c2" stroke-width="3.5" stroke-linejoin="round"/></svg>Blind to leaks and wrong labels</li>
       <li><svg viewBox="0 0 198 100" aria-hidden="true"><g transform="translate(9 34) scale(1.2)" fill="none" stroke="#ffb454" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 20.5a2 2 0 0 0 4 0"/></g><g transform="translate(40 34) scale(1.2)" fill="none" stroke="#ffb454" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 20.5a2 2 0 0 0 4 0"/></g><g transform="translate(71 34) scale(1.2)" fill="none" stroke="#ffb454" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 20.5a2 2 0 0 0 4 0"/></g><g transform="translate(102 34) scale(1.2)" fill="none" stroke="#9ea8c2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 20.5a2 2 0 0 0 4 0"/><path d="M3.5 21.5 20.5 3.5"/></g><g transform="translate(133 34) scale(1.2)" fill="none" stroke="#9ea8c2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 20.5a2 2 0 0 0 4 0"/><path d="M3.5 21.5 20.5 3.5"/></g><g transform="translate(164 34) scale(1.2)" fill="none" stroke="#9ea8c2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 20.5a2 2 0 0 0 4 0"/><path d="M3.5 21.5 20.5 3.5"/></g></svg>About half the alerts are false</li>
-      <li><svg viewBox="0 0 198 100" aria-hidden="true"><rect x="13" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="29" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="45" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="61" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="77" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="93" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="109" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="125" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="141" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="157" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="173" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="13" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="29" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="45" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="61" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="77" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="93" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="109" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="125" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="141" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="157" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="173" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="13" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="29" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="45" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="61" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="77" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="93" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="109" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="125" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="141" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="157" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="173" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="13" y="66" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="30" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/><rect x="46" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/><rect x="62" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/><rect x="78" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/><rect x="94" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/><rect x="110" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/><rect x="126" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/><rect x="142" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/><rect x="158" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/><rect x="174" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/></svg>10 of 44 policy rows assumed</li>
+      <li><svg viewBox="0 0 198 100" aria-hidden="true"><rect x="13" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="29" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="45" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="61" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="77" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="93" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="109" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="125" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="141" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="157" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="173" y="18" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="13" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="29" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="45" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="61" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="77" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="93" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="109" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="125" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="141" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="157" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="173" y="34" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="13" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="29" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="45" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="61" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="77" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="93" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="109" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="125" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="141" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="157" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="173" y="50" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="13" y="66" width="12" height="12" rx="2.5" fill="#c7cee0" opacity=".55"/><rect x="30" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2" style="--i:0"/><rect x="46" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2" style="--i:1"/><rect x="62" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2" style="--i:2"/><rect x="78" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2" style="--i:3"/><rect x="94" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2" style="--i:4"/><rect x="110" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2" style="--i:5"/><rect x="126" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2" style="--i:6"/><rect x="142" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2" style="--i:7"/><rect x="158" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2" style="--i:8"/><rect x="174" y="67" width="10" height="10" rx="2" fill="none" stroke="#ffb454" stroke-width="2" style="--i:9"/></svg>10 of 44 policy rows assumed</li>
     </ul>
     <p class="next"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>Next: a real lab's scan log</p>
   </div>
@@ -817,8 +1099,8 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Karissa</p><p>Here's what Tracer can't tell you yet. First, every specimen here is synthetic. Neither the data nor the model has had clinical review. Second, Tracer watches only time and place, so it can't see a tube that's leaking or mislabeled. Third, the false alarms: at six a shift, about half of TracerNet's alerts go to specimens that would have arrived in time, about three a shift. Fourth, the policy table behind every deadline has forty-four rows, and ten of them still have no published source, so they're marked as assumptions. The next step is the real test: a real lab's scan log, with real receipt scans.</p><p><em>[About 105 words.]</em></p></aside>
 </section>
 
-<!-- 12 -->
-<section class="slide" data-beat="What we would tell a lab" data-who="Daniel, then Karissa" data-start="11:45" data-end="12:30">
+<!-- 13 -->
+<section class="slide" data-beat="What we would tell a lab" data-who="Daniel, then Karissa" data-start="13:30" data-end="14:15">
   <h2>What we would tell a lab.</h2>
   <div class="stage s11">
     <ul class="home">
@@ -836,7 +1118,7 @@ body.presenter .pnav{display:flex}
         <p class="who k">Karissa</p>
         <svg class="pic" viewBox="0 0 381 56" aria-hidden="true">
           <g class="bell" transform="translate(2 5) scale(1.9)" stroke-width="2"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 20.5a2 2 0 0 0 4 0"/></g>
-          <g fill="none" stroke="#8fe8a8" stroke-width="3.5" stroke-linecap="round"><path d="M58 16V44"/><path d="M69 22V44"/><path d="M80 22V44"/><path d="M91 22V44"/><path d="M102 22V44"/><path d="M113 16V44"/><path d="M124 22V44"/><path d="M135 22V44"/><path d="M146 22V44"/><path d="M157 22V44"/><path d="M168 16V44"/><path d="M179 22V44"/><path d="M190 22V44"/><path d="M201 22V44"/><path d="M212 22V44"/><path d="M223 16V44"/><path d="M234 22V44"/><path d="M245 22V44"/><path d="M256 22V44"/><path d="M267 22V44"/><path d="M278 16V44"/><path d="M289 22V44"/><path d="M300 22V44"/></g>
+          <g fill="none" stroke="#8fe8a8" stroke-width="3.5" stroke-linecap="round"><path d="M58 16V44" style="--i:0"/><path d="M69 22V44" style="--i:1"/><path d="M80 22V44" style="--i:2"/><path d="M91 22V44" style="--i:3"/><path d="M102 22V44" style="--i:4"/><path d="M113 16V44" style="--i:5"/><path d="M124 22V44" style="--i:6"/><path d="M135 22V44" style="--i:7"/><path d="M146 22V44" style="--i:8"/><path d="M157 22V44" style="--i:9"/><path d="M168 16V44" style="--i:10"/><path d="M179 22V44" style="--i:11"/><path d="M190 22V44" style="--i:12"/><path d="M201 22V44" style="--i:13"/><path d="M212 22V44" style="--i:14"/><path d="M223 16V44" style="--i:15"/><path d="M234 22V44" style="--i:16"/><path d="M245 22V44" style="--i:17"/><path d="M256 22V44" style="--i:18"/><path d="M267 22V44" style="--i:19"/><path d="M278 16V44" style="--i:20"/><path d="M289 22V44" style="--i:21"/><path d="M300 22V44" style="--i:22"/></g>
           <g class="body" stroke-width="4"><circle cx="350" cy="18" r="9.5"/><path d="M330 52a20 20 0 0 1 40 0"/></g>
         </svg>
         <p class="say">Every minute of warning matters.</p>
@@ -849,12 +1131,12 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Daniel</p><p>Our take-home messages. From me: the silence between two scans isn't empty. A model that reads the whole lab, not just one tube, turned it into twenty-three minutes of warning per late specimen, more than any simpler method, on a test we wrote down first. And it runs on the scans a lab already has.</p><p><em>[About 55 words.]</em></p><p class="who">Karissa</p><p>And from me: a missed window costs a patient a second collection, so every minute of warning matters. But a tool like this has to be tested on a lab's own specimens before anyone trusts it. Thank you. We're happy to take your questions.</p><p><em>[About 45 words.]</em></p></aside>
 </section>
 
-<!-- 13 -->
-<section class="slide" data-beat="Questions" data-who="Both" data-start="12:30" data-end="15:00">
+<!-- 14 -->
+<section class="slide" data-beat="Questions" data-who="Both" data-start="14:15" data-end="15:00">
   <h2>Questions?</h2>
   <p class="lead">Tracer warns the lab when a specimen goes quiet.</p>
   <div class="stage s12">
-    <p class="qr"><img src="../demo/qr.png" alt="QR code for the Tracer phone page"></p>
+    <p class="qr"><img src="../demo/qr.png" alt="QR code for the Tracer phone page"><i class="sweep" aria-hidden="true"></i></p>
     <dl class="addrs">
       <dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Scan to try it</dt>
       <dd><a href="https://scalinity.github.io/Tracer/demo/" target="_blank" rel="noopener" tabindex="-1">scalinity.github.io/Tracer/demo/</a></dd>
@@ -970,9 +1252,175 @@ body.presenter .pnav{display:flex}
       .then(function (b) { wholeClip = URL.createObjectURL(b); swapClip(); })
       .catch(function () {});
   }
+  /* Slide 8 replays TracerNet's stored outputs for the stalled tube: one 5-minute step every 3.5 seconds, each step
+     lighting the network's layers in turn and adding a point to the risk line, then the alert and its reasons at the
+     alert minute, and it holds on the last step. The page as written is that last step, so print, the presenter
+     window and reduced motion show it still. */
+  var think = document.querySelector(".think"), THINK_AT = think ? slides.indexOf(think.closest(".slide")) : -1, thinkTimer = null, zoomFrame = 0;
+  /* Until the alert the chart is drawn about seven times taller (2,250 units of height per unit of risk against
+     320), so the line can be seen crossing the alert line; on the next step it eases back to the full scale, where
+     it ends. The markup holds the full-scale last step. */
+  var FULL = 320, ZOOM = 2250, ALERT_P = think ? (108 - parseFloat(think.querySelector(".line").getAttribute("d").slice(4))) / FULL : 0;
+  function thinkStep(n, k) {
+    k = k || FULL;
+    var P = think.dataset.p.split(",").map(Number), every = +think.dataset.every, m = n < 0 ? 0 : every * (n + 1), d = "";
+    var y = function (p) { return (108 - k * p).toFixed(2); };
+    for (var j = 0; j <= n; j++) d += (j ? "L" : "M") + (34 + every * (j + 1) * 272 / 70).toFixed(2) + " " + y(P[j]);
+    think.querySelector(".risk").setAttribute("d", d);
+    Array.prototype.forEach.call(think.querySelectorAll(".dot"), function (c, j) { c.style.visibility = j <= n ? "" : "hidden"; c.setAttribute("cy", y(P[j])); });
+    var line = 108 - k * ALERT_P, ring = 108 - k * P[+think.dataset.alert / every - 1];
+    think.querySelector(".line").setAttribute("d", "M34 " + line.toFixed(2) + "H306");
+    think.querySelector(".chart > .t-alert").setAttribute("y", (line - 7).toFixed(2));
+    think.querySelector(".ring").setAttribute("cy", ring.toFixed(2));
+    think.querySelector(".drop").setAttribute("d", "M131.14 " + (ring - 8).toFixed(2) + "V" + (ring - 26.96).toFixed(2));
+    think.querySelector(".alert-mark .t-alert").setAttribute("y", (ring - 33.96).toFixed(2));
+    think.querySelector(".min").textContent = m;
+    var p = n < 0 ? 0 : P[n] * 100;
+    think.querySelector(".now-pct").textContent = p < 10 ? p.toFixed(1) : Math.round(p);
+    think.classList.toggle("alerted", n >= 0 && m >= +think.dataset.alert);
+    think.style.setProperty("--risk", n < 0 ? 0 : P[n]);
+  }
+  function zoomOut(n) {
+    var t0 = performance.now();
+    (function frame(now) {
+      var x = Math.min(1, (now - t0) / 1400);
+      thinkStep(n, ZOOM + (FULL - ZOOM) * (1 - Math.pow(1 - x, 3)));
+      if (x < 1) zoomFrame = requestAnimationFrame(frame);
+    })(t0);
+  }
+  function replay(on) {
+    if (!think) return;
+    clearTimeout(thinkTimer);
+    cancelAnimationFrame(zoomFrame);
+    var last = think.dataset.p.split(",").length - 1, alertAt = +think.dataset.alert / +think.dataset.every - 1, n = -1;
+    think.classList.remove("fire");
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { think.classList.remove("playing"); thinkStep(last); return; }
+    think.classList.add("playing");
+    thinkStep(n, ZOOM);
+    (function step() {
+      thinkTimer = setTimeout(function () {
+        n++;
+        if (n <= alertAt) thinkStep(n, ZOOM); else if (n === alertAt + 1) zoomOut(n); else thinkStep(n);
+        think.classList.remove("fire");
+        void think.offsetWidth;
+        think.classList.add("fire");
+        if (n < last) step();
+      }, n < 0 ? 1500 : 3500);
+    })();
+  }
+  /* Slide 10's values ride the ends of their bars as the bars grow, and count up with them. Each frame reads the
+     bar's own scale, so a value and its bar cannot drift apart. */
+  var vals = Array.prototype.slice.call(document.querySelectorAll(".bars .val")), VALS_AT = vals.length ? slides.indexOf(vals[0].closest(".slide")) : -1, countFrame = 0;
+  function countUp(on) {
+    cancelAnimationFrame(countFrame);
+    vals.forEach(function (v) { v.dataset.v = v.dataset.v || v.textContent; v.textContent = v.dataset.v; v.style.transform = ""; });
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var t0 = performance.now();
+    (function frame(now) {
+      var done = now - t0 > 1500;
+      vals.forEach(function (v) {
+        var bar = v.previousElementSibling, t = getComputedStyle(bar).transform, k = done || t === "none" ? 1 : parseFloat(t.slice(7));
+        v.textContent = (v.dataset.v * k).toFixed(1);
+        v.style.transform = k < 1 ? "translateX(" + (-(1 - k) * bar.offsetWidth).toFixed(1) + "px)" : "";
+      });
+      if (!done) countFrame = requestAnimationFrame(frame);
+    })(t0);
+  }
+  /* The title's lower band: specimens run right on faint lanes and turn green as they arrive. Every 7 seconds one
+     stops: its silence runs on in violet, an amber ring calls for it, and it turns green when found. It runs only
+     while the title shows; without motion, and before the title first shows, it holds one still frame. */
+  var lanes = document.querySelector(".lanes"), LANES_AT = lanes ? slides.indexOf(lanes.closest(".slide")) : -1, lanesFrame = 0;
+  function lanesRun(on) {
+    cancelAnimationFrame(lanesFrame);
+    if (!lanes) return;
+    var slide = lanes.closest(".slide"), sr = slide.getBoundingClientRect(), u = Math.min(window.innerWidth / 100, window.innerHeight * .0178);
+    var rail = document.querySelector(".rail"), floor = rail && rail.offsetHeight ? rail.getBoundingClientRect().top - sr.top : sr.height;
+    var show = slide.querySelector(".show"), top = show.offsetTop + show.offsetHeight + 1.5 * u, w = sr.width, h = floor - top - 1.5 * u, dpr = window.devicePixelRatio || 1;
+    if (h < 6 * u) { lanes.style.visibility = "hidden"; return; }
+    lanes.style.visibility = ""; lanes.style.top = top + "px"; lanes.style.height = h + "px";
+    lanes.width = Math.round(w * dpr); lanes.height = Math.round(h * dpr);
+    var g = lanes.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var seed = 7, rnd = function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+    var L = 5, r = Math.max(1.5, u * .3), dots = [], next = [], stallAt = 2.5, t = 0;
+    for (var i = 0; i < L; i++) next[i] = rnd() * 2;
+    function tick(dt) {
+      t += dt;
+      for (var i = 0; i < L; i++) if (t >= next[i]) { dots.push({ lane: i, x: -2 * r, v: w / (6 + rnd() * 4), at: -1 }); next[i] = t + 1.1 + rnd() * 2.4; }
+      if (t >= stallAt) {
+        var free = dots.filter(function (d) { return d.at < 0 && d.x > w * .22 && d.x < w * .55; });
+        if (free.length) { free[Math.floor(rnd() * free.length)].at = t; stallAt = t + 7; } else stallAt = t + .2;
+      }
+      dots.forEach(function (d) { if (d.at < 0) d.x += d.v * dt; });
+      dots = dots.filter(function (d) { return d.at < 0 ? d.x < w + 2 * r : t - d.at < 5.2; });
+    }
+    function draw() {
+      g.clearRect(0, 0, w, h);
+      for (var i = 0; i < L; i++) { g.globalAlpha = .05; g.fillStyle = "#eef2fa"; g.fillRect(0, h * (i + .5) / L - .5, w, 1); }
+      dots.forEach(function (d) {
+        var y = h * (d.lane + .5) / L;
+        if (d.at >= 0) {
+          var age = t - d.at, found = age > 4, gone = age > 4.4 ? Math.max(0, 1 - (age - 4.4) / .8) : 1, run = Math.min(age * d.v * .9, w * .3);
+          g.globalAlpha = .75 * (found ? Math.max(0, 1 - (age - 4) / .6) : 1); g.fillStyle = "#b99cff";
+          for (var x = d.x + 3.2 * r; x < d.x + run; x += 3.2 * r) { g.beginPath(); g.arc(x, y, r * .7, 0, 7); g.fill(); }
+          if (age > 1.6 && !found) {
+            var ph = (age - 1.6) % 1.2 / 1.2;
+            g.globalAlpha = .9 * (1 - ph); g.strokeStyle = "#ffb454"; g.lineWidth = Math.max(1.5, u * .2);
+            g.beginPath(); g.arc(d.x, y, r * (2 + 2.6 * ph), 0, 7); g.stroke();
+          }
+          g.globalAlpha = .9 * gone; g.fillStyle = found ? "#8fe8a8" : "#7fe3ff";
+        } else {
+          var e = (d.x - w * .86) / (w * .14);
+          g.globalAlpha = e > 0 ? .8 * (1 - e) : .55; g.fillStyle = e > 0 ? "#8fe8a8" : "#7fe3ff";
+        }
+        g.beginPath(); g.arc(d.x, y, r, 0, 7); g.fill();
+      });
+      g.globalAlpha = 1;
+    }
+    for (var k = 0; k < 90; k++) tick(1 / 15);
+    draw();
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var last = performance.now();
+    (function frame(now) { tick(Math.min(.05, (now - last) / 1000)); last = now; draw(); lanesFrame = requestAnimationFrame(frame); })(last);
+  }
+  /* Slide 9: the 776 fresh lab weeks, one dot each in its kind's color, pour in as their step lands, and one beam
+     scores them once. Counts by kind are those of docs/neural/results-v2.md (the fresh set). */
+  var pop = document.querySelector(".trial .pop"), POP_AT = pop ? slides.indexOf(pop.closest(".slide")) : -1, popFrame = 0;
+  function popRun(on) {
+    cancelAnimationFrame(popFrame);
+    if (!pop) return;
+    var w = pop.clientWidth, h = pop.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (!w || !h) return;
+    pop.width = Math.round(w * dpr); pop.height = Math.round(h * dpr);
+    var g = pop.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var list = [], seed = 9, rnd = function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+    [[232, "#8fe8a8"], [285, "#ffb454"], [172, "#ff6b86"], [87, "#c7cee0"]].forEach(function (k) { for (var i = 0; i < k[0]; i++) list.push(k[1]); });
+    for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), c = list[i]; list[i] = list[j]; list[j] = c; }
+    var cols = 49, sx = w / cols, sy = h / 16, r = Math.min(sx, sy) * .36, born = list.map(rnd);
+    function draw(t) {
+      g.clearRect(0, 0, w, h);
+      var beam = (t - 1.65) / .65;
+      list.forEach(function (c, i) {
+        var a = Math.min(1, Math.max(0, (t - 1.15 - born[i] * .5) / .2));
+        if (!a) return;
+        var x = (i % cols + .5) * sx, y = (Math.floor(i / cols) + .5) * sy, lit = beam > 0 && beam < 1.2 ? Math.max(0, 1 - Math.abs(x / w - beam) * 6) : 0;
+        g.globalAlpha = a * (.75 + .25 * lit); g.fillStyle = c;
+        g.beginPath(); g.arc(x, y, r * (1 + .5 * lit), 0, 7); g.fill();
+      });
+      if (beam > 0 && beam < 1) { g.globalAlpha = .9; g.fillStyle = "#7fe3ff"; g.fillRect(beam * w - 1, 0, 2, h); }
+      g.globalAlpha = 1;
+    }
+    draw(9);
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var t0 = performance.now();
+    (function frame(now) { var t = (now - t0) / 1000; draw(t); if (t < 3) popFrame = requestAnimationFrame(frame); })(t0);
+  }
   function media() {
     if (PRESENTER || state.i === shown) return;
     shown = state.i;
+    replay(shown === THINK_AT);
+    countUp(shown === VALS_AT);
+    lanesRun(shown === LANES_AT);
+    popRun(shown === POP_AT);
     if (clip) {
       if (shown === CLIP_AT) {
         clip.currentTime = 0;
@@ -1046,7 +1494,7 @@ body.presenter .pnav{display:flex}
   function overflows(s) {
     var limit = s.clientHeight - parseFloat(getComputedStyle(s).paddingBottom) + 1;
     return Array.prototype.some.call(s.children, function (c) {
-      return !c.classList.contains("foot") && !c.classList.contains("notes-src") && c.offsetTop + c.offsetHeight > limit
+      return !c.classList.contains("foot") && !c.classList.contains("notes-src") && !c.classList.contains("lanes") && c.offsetTop + c.offsetHeight > limit
         || c.scrollWidth > c.clientWidth + 1;
     });
   }
@@ -1142,7 +1590,7 @@ body.presenter .pnav{display:flex}
     idle = setTimeout(function () { document.body.classList.remove("pointer"); }, 2000);
   });
   window.addEventListener("hashchange", function () { show(fromHash()); });
-  window.addEventListener("resize", function () { fit(slides[state.i]); });
+  window.addEventListener("resize", function () { fit(slides[state.i]); if (shown === LANES_AT) lanesRun(true); if (shown === POP_AT) popRun(false); });  /* the canvases are sized in pixels */
   /* The slides and the presenter window send the slide and the clock; the script page sends only the clock. */
   if (chan) chan.onmessage = function (m) {
     var d = m.data;
