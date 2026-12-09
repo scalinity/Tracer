@@ -198,7 +198,7 @@ body[data-at="0"] .rail{opacity:0}
 .s5{display:grid;grid-template-columns:calc(var(--u)*22) minmax(0,1fr);column-gap:calc(var(--u)*3.2);row-gap:calc(var(--u)*1.3);align-content:center;align-items:center}
 .qr{background:var(--qr-paper);padding:calc(var(--u)*.9);border-radius:calc(var(--u)*.9);line-height:0}
 .qr img{width:100%;height:auto;image-rendering:pixelated}
-.s5 .qr{padding:calc(var(--u)*.3)}  /* the image carries its own quiet zone; slide 12's code keeps its padding */
+.s5 .qr{padding:calc(var(--u)*.3)}  /* the image carries its own quiet zone; slide 13's code keeps its padding */
 .how{display:grid;row-gap:calc(var(--u)*1.4)}
 .scanit{display:flex;align-items:center;gap:.5em;font:500 calc(var(--u)*2.3)/1.2 var(--ui);color:var(--scan)}
 .rule{font:600 calc(var(--u)*3.5)/1.12 var(--ui);letter-spacing:-.018em;text-wrap:balance}
@@ -215,6 +215,16 @@ body[data-at="0"] .rail{opacity:0}
 .pipe .out{display:grid;row-gap:calc(var(--u)*1.1);align-self:center}
 .pipe .out svg{display:block;width:100%;height:auto}
 .pipe .t .sc{color:var(--scan);font-weight:inherit} .pipe .t .tr{color:var(--infer);font-weight:inherit}
+/* Slide 10: the same pipeline, its counter read as a version, and the unbuilt third drawn as a dashed plan. */
+.ver .t::before{content:"v" counter(s);width:auto;padding:0 .5em;border-radius:99px}
+.ver>li{grid-template-rows:auto 1fr auto}
+.ver>li.plan{background:transparent;outline:2px dashed var(--edge);outline-offset:-2px}
+.ver .more{display:grid;row-gap:calc(var(--u)*.5)}
+.ver .sub{margin:0;font:400 calc(var(--u)*2)/1.3 var(--ui);color:var(--lede)}
+.ver .stat{margin:0;font:600 calc(var(--u)*3.6)/1.05 var(--ui);letter-spacing:-.01em;color:var(--text)}
+.ver .stat small{font-size:.5em;font-weight:500;color:var(--lede)}
+.ver .stat.hi{color:var(--infer)}
+.ver .stat.todo{font:500 calc(var(--u)*2)/1.3 var(--ui);color:var(--mute)}
 .vary{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(var(--u)*4);width:100%}
 .vary>div{display:grid;row-gap:calc(var(--u)*.8)}
 .vary .k{font:500 calc(var(--u)*2.1)/1.2 var(--ui);color:var(--lede)}
@@ -399,6 +409,8 @@ body.presenter .pnav{display:flex}
   .pipe>li{grid-template-columns:calc(var(--u)*21) 1fr;grid-template-rows:auto;column-gap:calc(var(--u)*2);align-items:center}
   .pipe .arr{left:50%;top:calc(var(--u)*-3);margin:0 0 0 calc(var(--u)*-1.35);transform:rotate(90deg)}
   .pipe .t{order:2;min-height:0} .pipe li>svg:not(.arr),.pipe .out{order:1}
+  .ver>li{grid-template-areas:"pic t" "pic more";grid-template-rows:auto auto;row-gap:calc(var(--u)*.6)}
+  .ver li>svg:not(.arr){grid-area:pic} .ver .t{grid-area:t} .ver .more{grid-area:more}
   .vary{flex-direction:column;align-items:flex-start;gap:calc(var(--u)*2.4)}
   .weeks{flex-wrap:wrap}
   .s7{grid-template-columns:1fr;row-gap:calc(var(--u)*1.4);justify-items:center}
@@ -482,9 +494,9 @@ body.presenter .pnav{display:flex}
     <li style="--t:110"><span class="segs"><i class="d" style="--t:50"></i><i class="d" style="--t:60"></i></span><span class="part">Tracer</span></li>
     <li style="--t:150"><span class="segs"><i class="dk" style="--t:150"></i></span><span class="part">You play</span></li>
     <li style="--t:120"><span class="segs"><i class="k" style="--t:60"></i><i class="d" style="--t:60"></i></span><span class="part">Build</span></li>
-    <li style="--t:105"><span class="segs"><i class="k" style="--t:45"></i><i class="d" style="--t:60"></i></span><span class="part">Test</span></li>
+    <li style="--t:155"><span class="segs"><i class="k" style="--t:45"></i><i class="d" style="--t:60"></i><i class="d" style="--t:50"></i></span><span class="part">Test</span></li>
     <li style="--t:105"><span class="segs"><i class="k" style="--t:60"></i><i class="dk" style="--t:45"></i></span><span class="part">Limits</span></li>
-    <li style="--t:200"><span class="segs"><i class="dk" style="--t:200"></i></span><span class="part">Questions</span></li>
+    <li style="--t:150"><span class="segs"><i class="dk" style="--t:150"></i></span><span class="part">Questions</span></li>
   </ol>
   <div class="foot"></div>
   <aside class="notes-src"><p>Nothing is said. Karissa starts when the instructor hands over.</p></aside>
@@ -741,7 +753,52 @@ body.presenter .pnav{display:flex}
 </section>
 
 <!-- 10 -->
-<section class="slide" data-beat="Limits" data-who="Karissa" data-start="9:55" data-end="10:55">
+<section class="slide" data-beat="From formula to network" data-who="Daniel" data-start="9:55" data-end="10:45">
+  <h2>From a formula to a network.</h2>
+  <div class="stage s6">
+    <ol class="pipe ver">
+      <li>
+        <p class="t">A formula</p>
+        <svg viewBox="0 0 224 78" role="img" aria-label="One tube on a single curve: the formula judges each specimen on its own.">
+          <path d="M10 66H214M10 66V8" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 14C78 14 98 60 210 62" fill="none" stroke="#9ea8c2" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="104" cy="37" r="12" fill="#eef2fa" opacity=".14"/><rect x="95.5" y="33" width="17" height="8" rx="4" fill="#eef2fa"/>
+        </svg>
+        <div class="more"><p class="sub">One tube at a time</p><p class="stat">13.6 <small>min</small></p></div>
+      </li>
+      <li>
+        <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+        <p class="t">A neural network</p>
+        <svg viewBox="0 0 224 78" role="img" aria-label="Many tubes feed one neural network: it reads the whole lab.">
+          <g stroke="#b99cff" stroke-width="1.4" opacity=".45" fill="none"><path d="M30 10L92 18M30 24L92 18M30 39L92 39M30 54L92 60M30 68L92 60M30 24L92 39M30 54L92 39M92 18L146 26M92 18L146 52M92 39L146 26M92 39L146 52M92 60L146 26M92 60L146 52M146 26L196 39M146 52L196 39"/></g>
+          <g fill="#eef2fa"><rect x="8" y="6" width="17" height="8" rx="4"/><rect x="8" y="20" width="17" height="8" rx="4"/><rect x="8" y="35" width="17" height="8" rx="4"/><rect x="8" y="50" width="17" height="8" rx="4"/><rect x="8" y="64" width="17" height="8" rx="4"/></g>
+          <g fill="#b99cff"><circle cx="92" cy="18" r="5.5"/><circle cx="92" cy="39" r="5.5"/><circle cx="92" cy="60" r="5.5"/><circle cx="146" cy="26" r="5.5"/><circle cx="146" cy="52" r="5.5"/></g>
+          <circle cx="198" cy="39" r="9" fill="#121829" stroke="#b99cff" stroke-width="3"/>
+        </svg>
+        <div class="more"><p class="sub">Reads the whole lab</p><p class="stat hi">23.3 <small>min</small></p></div>
+      </li>
+      <li class="plan">
+        <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+        <p class="t">Proposed</p>
+        <svg viewBox="0 0 224 78" role="img" aria-label="A dashed design: every waiting tube in the lab is judged together, each with its own score.">
+          <g fill="none" stroke="#9ea8c2" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="8" width="16" height="8" rx="4"/><rect x="28" y="8" width="16" height="8" rx="4"/><rect x="6" y="24" width="16" height="8" rx="4"/><rect x="28" y="24" width="16" height="8" rx="4"/><rect x="6" y="40" width="16" height="8" rx="4"/><rect x="28" y="40" width="16" height="8" rx="4"/><rect x="6" y="56" width="16" height="8" rx="4"/><rect x="28" y="56" width="16" height="8" rx="4"/></g>
+          <path d="M52 39H76M148 39H166" fill="none" stroke="#9ea8c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
+          <rect x="80" y="10" width="64" height="58" rx="12" fill="none" stroke="#9ea8c2" stroke-width="2.4" stroke-dasharray="6 6"/>
+          <g fill="none" stroke="#9ea8c2" stroke-width="2" stroke-dasharray="3 3"><circle cx="100" cy="28" r="5"/><circle cx="124" cy="28" r="5"/><circle cx="100" cy="50" r="5"/><circle cx="124" cy="50" r="5"/></g>
+          <g fill="none" stroke="#9ea8c2" stroke-width="2"><circle cx="186" cy="12" r="5"/><circle cx="186" cy="30" r="5"/><circle cx="186" cy="48" r="5"/><circle cx="186" cy="66" r="5"/></g>
+          <path d="M198 12h14M198 30h9M198 48h17M198 66h6" fill="none" stroke="#9ea8c2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="more"><p class="sub">All tubes at once</p><p class="stat todo">Not built: needs GPU time</p></div>
+      </li>
+    </ol>
+  </div>
+  <div class="plain"><span class="tag">In plain terms</span><p>Version one followed a formula we wrote. Version two learned its own patterns from thousands of practice lab weeks. Version three is designed, and needs more computer time to train.</p></div>
+  <div class="foot"><span class="who d">Daniel</span><span class="beat">From formula to network</span><span class="caveat">Synthetic data, no clinical review.</span></div>
+  <aside class="notes-src"><p class="who">Daniel</p><p>How did a formula become a neural network? Version one was a statistical model: a survival formula we wrote by hand, with a few numbers fitted from data. It judges one tube at a time, by how long it's been quiet. Version two, TracerNet, learns its own patterns from those simulated lab weeks, and it reads the whole lab. That's where the extra ten minutes of warning came from. Version three is designed but not built: training it takes more GPU time than we had. It would read the lab's recent scans, judge every waiting tube together, and give each lab an alert budget sized to its staff.</p><p><em>[About 110 words.]</em></p></aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-beat="Limits" data-who="Karissa" data-start="10:45" data-end="11:45">
   <h2>What Tracer cannot tell you yet.</h2>
   <div class="stage s10">
     <ul class="limits">
@@ -757,8 +814,8 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Karissa</p><p>Here's what Tracer can't tell you yet. First, every specimen here is synthetic. Neither the data nor the model has had clinical review. Second, Tracer watches only time and place, so it can't see a tube that's leaking or mislabeled. Third, the false alarms: at six a shift, about half of TracerNet's alerts go to specimens that would have arrived in time, about three a shift. Fourth, the policy table behind every deadline has forty-four rows, and ten of them still have no published source, so they're marked as assumptions. The next step is the real test: a real lab's scan log, with real receipt scans.</p><p><em>[About 105 words.]</em></p></aside>
 </section>
 
-<!-- 11 -->
-<section class="slide" data-beat="What we would tell a lab" data-who="Daniel, then Karissa" data-start="10:55" data-end="11:40">
+<!-- 12 -->
+<section class="slide" data-beat="What we would tell a lab" data-who="Daniel, then Karissa" data-start="11:45" data-end="12:30">
   <h2>What we would tell a lab.</h2>
   <div class="stage s11">
     <ul class="home">
@@ -789,8 +846,8 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Daniel</p><p>Our take-home messages. From me: the silence between two scans isn't empty. A model that reads the whole lab, not just one tube, turned it into twenty-three minutes of warning per late specimen, more than any simpler method, on a test we wrote down first. And it runs on the scans a lab already has.</p><p><em>[About 55 words.]</em></p><p class="who">Karissa</p><p>And from me: a missed window costs a patient a second collection, so every minute of warning matters. But a tool like this has to be tested on a lab's own specimens before anyone trusts it. Thank you. We're happy to take your questions.</p><p><em>[About 45 words.]</em></p></aside>
 </section>
 
-<!-- 12 -->
-<section class="slide" data-beat="Questions" data-who="Both" data-start="11:40" data-end="15:00">
+<!-- 13 -->
+<section class="slide" data-beat="Questions" data-who="Both" data-start="12:30" data-end="15:00">
   <h2>Questions?</h2>
   <p class="lead">Tracer warns the lab when a specimen goes quiet.</p>
   <div class="stage s12">

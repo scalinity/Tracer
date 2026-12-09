@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LENGTH = "15:00"  # the run of show, the length of the slot
-SLIDES = 13
+SLIDES = 14
 HEADLINE_WORDS = 8  # a headline a first-time viewer reads at a glance
 SLIDE_WORDS = 38  # the headline and at most 30 more words on screen, besides the plain-terms line
 RESULT = {"caption": "Minutes of warning per late specimen, at 6 alerts a shift.",
@@ -212,9 +212,9 @@ def plain_terms() -> dict[int, str]:
 
 
 def test_every_explaining_slide_says_it_in_plain_terms():
-    """Slides 1 to 11 each carry their plain-terms line, word for word, on screen and in the script."""
+    """Slides 1 to 12 each carry their plain-terms line, word for word, on screen and in the script."""
     lines = plain_terms()
-    assert sorted(lines) == list(range(1, 12)), sorted(lines)
+    assert sorted(lines) == list(range(1, SLIDES - 1)), sorted(lines)
     chunks = re.findall(r'<section class="slide".*?</section>', DECK, flags=re.S)
     for n, chunk in enumerate(chunks):
         band = re.search(r'<div class="plain">(.*?)</div>\s*<div class="foot">', chunk, flags=re.S)
@@ -393,7 +393,7 @@ def test_the_script_page_carries_every_line():
 def test_the_script_page_keeps_the_answers_and_run_of_show():
     page = script_page()
     tags = re.findall(r"^\d+\. \*\*.+?\*\* \[(Daniel|Karissa)\]", SCRIPT, flags=re.M)
-    assert len(tags) == 13 and page.answers == tags
+    assert len(tags) == 15 and page.answers == tags
     assert page.nav == [(str(n), f"#beat-{n}") for n in range(SLIDES)]
 
 
@@ -455,7 +455,7 @@ def test_the_script_page_keeps_every_prepared_question_and_answer():
               for n, q, who, a in re.findall(r"^(\d+)\. \*\*(.+?)\*\* \[(Daniel|Karissa)\] (.+)$", section, flags=re.M)]
     quiet = [md_plain(q) for q in re.findall(r"^- (.+)$", section, flags=re.M)]
     page = script_page()
-    assert len(readme) == 13 and page.qa == readme, "a prepared question or answer differs from docs/talk/README.md"
+    assert len(readme) == 15 and page.qa == readme, "a prepared question or answer differs from docs/talk/README.md"
     assert len(quiet) == 2 and page.quiet == quiet, "the questions for a quiet room differ from docs/talk/README.md"
 
 
