@@ -91,7 +91,7 @@ Words in brackets are stage directions, not lines. Both speakers' lines are writ
 
 ### Slide 0 · Title · on screen before the clock starts
 
-**Screen:** Tracer, with a scan dot and a dotted line running off into silence. Tracer warns the lab when a specimen goes quiet. Daniel Escalante and Karissa Kocourek, CAI 5724, December 9. Under the title, a strip of the talk's beats in order, each as long as its minutes and colored by its speaker, so the even split shows at a glance.
+**Screen:** Tracer, with a scan dot and a dotted line running off into silence. Tracer warns the lab when a specimen goes quiet. Daniel Escalante and Karissa Kocourek, CAI 5724, December 9. Under the title, a strip of the talk's beats in order, each as long as its minutes and colored by its speaker, so the split between the two speakers shows at a glance.
 
 **Notes:** Nothing is said. Karissa starts when the instructor hands over.
 
