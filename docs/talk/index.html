@@ -569,6 +569,10 @@ body[data-at="0"] .rail{opacity:0}
 @media (max-aspect-ratio: 4/5){.lanes{display:none}}
 @media print{.lanes{display:none}}
 
+/* Slide 9: the 776 weeks under their step (drawn by popRun). */
+.trial .pop{width:calc(var(--u)*13);height:calc(var(--u)*3);margin-top:calc(var(--u)*-.6)}
+@media (max-aspect-ratio: 4/5){.trial .pop{grid-column:2;width:calc(var(--u)*40);height:calc(var(--u)*10);margin-top:0}}
+
 
 /* ── controls, shown while the mouse moves ── */
 .chrome{position:fixed;right:calc(var(--u)*1.6);top:calc(var(--u)*1.4);display:flex;gap:6px;opacity:0;transition:opacity .15s ease;z-index:5}
@@ -1006,7 +1010,7 @@ body.presenter .pnav{display:flex}
     <ol class="trial">
       <li class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><p>First rule could not tell methods apart</p></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg><p>Second rule, written down</p><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stack"/></svg><p>776 new lab weeks made</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stack"/></svg><p>776 new lab weeks made</p><canvas class="pop" aria-hidden="true"></canvas></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-once"/></svg><p>Scored once</p></li>
       <li class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><p>Passed</p></li>
     </ol>
@@ -1378,12 +1382,45 @@ body.presenter .pnav{display:flex}
     var last = performance.now();
     (function frame(now) { tick(Math.min(.05, (now - last) / 1000)); last = now; draw(); lanesFrame = requestAnimationFrame(frame); })(last);
   }
+  /* Slide 9: the 776 fresh lab weeks, one dot each in its kind's color, pour in as their step lands, and one beam
+     scores them once. Counts by kind are those of docs/neural/results-v2.md (the fresh set). */
+  var pop = document.querySelector(".trial .pop"), POP_AT = pop ? slides.indexOf(pop.closest(".slide")) : -1, popFrame = 0;
+  function popRun(on) {
+    cancelAnimationFrame(popFrame);
+    if (!pop) return;
+    var w = pop.clientWidth, h = pop.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (!w || !h) return;
+    pop.width = Math.round(w * dpr); pop.height = Math.round(h * dpr);
+    var g = pop.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var list = [], seed = 9, rnd = function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+    [[232, "#8fe8a8"], [285, "#ffb454"], [172, "#ff6b86"], [87, "#c7cee0"]].forEach(function (k) { for (var i = 0; i < k[0]; i++) list.push(k[1]); });
+    for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), c = list[i]; list[i] = list[j]; list[j] = c; }
+    var cols = 49, sx = w / cols, sy = h / 16, r = Math.min(sx, sy) * .36, born = list.map(rnd);
+    function draw(t) {
+      g.clearRect(0, 0, w, h);
+      var beam = (t - 1.65) / .65;
+      list.forEach(function (c, i) {
+        var a = Math.min(1, Math.max(0, (t - 1.15 - born[i] * .5) / .2));
+        if (!a) return;
+        var x = (i % cols + .5) * sx, y = (Math.floor(i / cols) + .5) * sy, lit = beam > 0 && beam < 1.2 ? Math.max(0, 1 - Math.abs(x / w - beam) * 6) : 0;
+        g.globalAlpha = a * (.75 + .25 * lit); g.fillStyle = c;
+        g.beginPath(); g.arc(x, y, r * (1 + .5 * lit), 0, 7); g.fill();
+      });
+      if (beam > 0 && beam < 1) { g.globalAlpha = .9; g.fillStyle = "#7fe3ff"; g.fillRect(beam * w - 1, 0, 2, h); }
+      g.globalAlpha = 1;
+    }
+    draw(9);
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var t0 = performance.now();
+    (function frame(now) { var t = (now - t0) / 1000; draw(t); if (t < 3) popFrame = requestAnimationFrame(frame); })(t0);
+  }
   function media() {
     if (PRESENTER || state.i === shown) return;
     shown = state.i;
     replay(shown === THINK_AT);
     countUp(shown === VALS_AT);
     lanesRun(shown === LANES_AT);
+    popRun(shown === POP_AT);
     if (clip) {
       if (shown === CLIP_AT) {
         clip.currentTime = 0;
@@ -1553,7 +1590,7 @@ body.presenter .pnav{display:flex}
     idle = setTimeout(function () { document.body.classList.remove("pointer"); }, 2000);
   });
   window.addEventListener("hashchange", function () { show(fromHash()); });
-  window.addEventListener("resize", function () { fit(slides[state.i]); if (shown === LANES_AT) lanesRun(true); });  /* the canvases are sized in pixels */
+  window.addEventListener("resize", function () { fit(slides[state.i]); if (shown === LANES_AT) lanesRun(true); if (shown === POP_AT) popRun(false); });  /* the canvases are sized in pixels */
   /* The slides and the presenter window send the slide and the clock; the script page sends only the clock. */
   if (chan) chan.onmessage = function (m) {
     var d = m.data;
