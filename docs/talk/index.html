@@ -1222,28 +1222,50 @@ body.presenter .pnav{display:flex}
      lighting the network's layers in turn and adding a point to the risk line, then the alert and its reasons at the
      alert minute, and it holds on the last step. The page as written is that last step, so print, the presenter
      window and reduced motion show it still. */
-  var think = document.querySelector(".think"), THINK_AT = think ? slides.indexOf(think.closest(".slide")) : -1, thinkTimer = null;
-  function thinkStep(n) {
+  var think = document.querySelector(".think"), THINK_AT = think ? slides.indexOf(think.closest(".slide")) : -1, thinkTimer = null, zoomFrame = 0;
+  /* Until the alert the chart is drawn about seven times taller (2,250 units of height per unit of risk against
+     320), so the line can be seen crossing the alert line; on the next step it eases back to the full scale, where
+     it ends. The markup holds the full-scale last step. */
+  var FULL = 320, ZOOM = 2250, ALERT_P = think ? (108 - parseFloat(think.querySelector(".line").getAttribute("d").slice(4))) / FULL : 0;
+  function thinkStep(n, k) {
+    k = k || FULL;
     var P = think.dataset.p.split(",").map(Number), every = +think.dataset.every, m = n < 0 ? 0 : every * (n + 1), d = "";
-    for (var k = 0; k <= n; k++) d += (k ? "L" : "M") + (34 + every * (k + 1) * 272 / 70).toFixed(2) + " " + (108 - 320 * P[k]).toFixed(2);
+    var y = function (p) { return (108 - k * p).toFixed(2); };
+    for (var j = 0; j <= n; j++) d += (j ? "L" : "M") + (34 + every * (j + 1) * 272 / 70).toFixed(2) + " " + y(P[j]);
     think.querySelector(".risk").setAttribute("d", d);
-    Array.prototype.forEach.call(think.querySelectorAll(".dot"), function (c, k) { c.style.visibility = k <= n ? "" : "hidden"; });
+    Array.prototype.forEach.call(think.querySelectorAll(".dot"), function (c, j) { c.style.visibility = j <= n ? "" : "hidden"; c.setAttribute("cy", y(P[j])); });
+    var line = 108 - k * ALERT_P, ring = 108 - k * P[+think.dataset.alert / every - 1];
+    think.querySelector(".line").setAttribute("d", "M34 " + line.toFixed(2) + "H306");
+    think.querySelector(".chart > .t-alert").setAttribute("y", (line - 7).toFixed(2));
+    think.querySelector(".ring").setAttribute("cy", ring.toFixed(2));
+    think.querySelector(".drop").setAttribute("d", "M131.14 " + (ring - 8).toFixed(2) + "V" + (ring - 26.96).toFixed(2));
+    think.querySelector(".alert-mark .t-alert").setAttribute("y", (ring - 33.96).toFixed(2));
     think.querySelector(".min").textContent = m;
     var p = n < 0 ? 0 : P[n] * 100;
     think.querySelector(".now-pct").textContent = p < 10 ? p.toFixed(1) : Math.round(p);
     think.classList.toggle("alerted", n >= 0 && m >= +think.dataset.alert);
   }
+  function zoomOut(n) {
+    var t0 = performance.now();
+    (function frame(now) {
+      var x = Math.min(1, (now - t0) / 1400);
+      thinkStep(n, ZOOM + (FULL - ZOOM) * (1 - Math.pow(1 - x, 3)));
+      if (x < 1) zoomFrame = requestAnimationFrame(frame);
+    })(t0);
+  }
   function replay(on) {
     if (!think) return;
     clearTimeout(thinkTimer);
-    var last = think.dataset.p.split(",").length - 1, n = -1;
+    cancelAnimationFrame(zoomFrame);
+    var last = think.dataset.p.split(",").length - 1, alertAt = +think.dataset.alert / +think.dataset.every - 1, n = -1;
     think.classList.remove("fire");
     if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { think.classList.remove("playing"); thinkStep(last); return; }
     think.classList.add("playing");
-    thinkStep(n);
+    thinkStep(n, ZOOM);
     (function step() {
       thinkTimer = setTimeout(function () {
-        thinkStep(++n);
+        n++;
+        if (n <= alertAt) thinkStep(n, ZOOM); else if (n === alertAt + 1) zoomOut(n); else thinkStep(n);
         think.classList.remove("fire");
         void think.offsetWidth;
         think.classList.add("fire");
