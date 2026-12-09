@@ -227,7 +227,7 @@ So, does it work? We measured what a lab would actually feel: minutes of warning
 
 ### Slide 10 · From formula to network · 9:55 to 10:45 · Daniel
 
-**Screen:** "From a formula to a network." Three versions in a row. v1, a formula: one tube at a time, 13.6 minutes of warning. v2, a neural network: it reads the whole lab, 23.3 minutes. v3, proposed and drawn as a dashed plan: every waiting tube judged at once; not built, since it needs more GPU time.
+**Screen:** "From a formula to a network." Three versions in a row. v1, a formula: one tube at a time, 13.6 minutes of warning. v2, a neural network: it reads the whole lab, 23.3 minutes of warning. v3, proposed and drawn as a dashed plan: every waiting tube judged at once; not built, since it needs more GPU time.
 
 **In plain terms:** Version one followed a formula we wrote. Version two learned its own patterns from thousands of practice lab weeks. Version three is designed, and needs more computer time to train.
 
