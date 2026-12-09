@@ -1275,21 +1275,22 @@ body.presenter .pnav{display:flex}
       }, n < 0 ? 1500 : 3500);
     })();
   }
-  /* Slide 10's values count up with their bars, on the bars' delays (.1, .25 and .4 s) and length (.8 s). */
+  /* Slide 10's values ride the ends of their bars as the bars grow, and count up with them. Each frame reads the
+     bar's own scale, so a value and its bar cannot drift apart. */
   var vals = Array.prototype.slice.call(document.querySelectorAll(".bars .val")), VALS_AT = vals.length ? slides.indexOf(vals[0].closest(".slide")) : -1, countFrame = 0;
   function countUp(on) {
     cancelAnimationFrame(countFrame);
-    vals.forEach(function (v) { v.dataset.v = v.dataset.v || v.textContent; v.textContent = v.dataset.v; });
+    vals.forEach(function (v) { v.dataset.v = v.dataset.v || v.textContent; v.textContent = v.dataset.v; v.style.transform = ""; });
     if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var t0 = performance.now();
     (function frame(now) {
-      var going = false;
-      vals.forEach(function (v, k) {
-        var x = Math.min(1, Math.max(0, (now - t0 - 100 - 150 * k) / 800));
-        v.textContent = (v.dataset.v * (1 - Math.pow(1 - x, 3))).toFixed(1);
-        if (x < 1) going = true;
+      var done = now - t0 > 1500;
+      vals.forEach(function (v) {
+        var bar = v.previousElementSibling, t = getComputedStyle(bar).transform, k = done || t === "none" ? 1 : parseFloat(t.slice(7));
+        v.textContent = (v.dataset.v * k).toFixed(1);
+        v.style.transform = k < 1 ? "translateX(" + (-(1 - k) * bar.offsetWidth).toFixed(1) + "px)" : "";
       });
-      if (going) countFrame = requestAnimationFrame(frame);
+      if (!done) countFrame = requestAnimationFrame(frame);
     })(t0);
   }
   function media() {
