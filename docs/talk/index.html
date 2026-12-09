@@ -616,7 +616,8 @@ body.presenter .pnav{display:flex}
   .show .segs{width:calc(var(--t)/200*62%);height:calc(var(--u)*1.7);flex:none}
   .show .part{font-size:calc(var(--u)*2.2)}
   .quiet{height:calc(var(--u)*19.4)}
-  .quiet .mark{font-size:calc(var(--u)*2.3)}
+  .quiet .mark{font-size:calc(var(--u)*2.1)}
+  .byline .sep{display:none} .byline .when{flex-basis:100%}
   .quiet .none{top:calc(var(--u)*16.4)}
   .s2{grid-template-columns:1fr;row-gap:calc(var(--u)*3.5)}
   .share{grid-template-columns:calc(var(--u)*16) 1fr;column-gap:calc(var(--u)*2.5);text-align:left;justify-items:start;align-items:center}
@@ -723,7 +724,7 @@ body.presenter .pnav{display:flex}
   <h1 class="wordmark">Tracer</h1>
   <p class="trail" aria-hidden="true"><i></i><b></b></p>
   <p class="pitch">Tracer warns the lab when a specimen goes quiet.</p>
-  <p class="byline"><span class="who d">Daniel Escalante</span> and <span class="who k">Karissa Kocourek</span> · CAI 5724 · December 9</p>
+  <p class="byline"><span class="who d">Daniel Escalante</span> and <span class="who k">Karissa Kocourek</span><span class="sep">·</span><span class="when">CAI 5724 · December 9</span></p>
   <ol class="show" aria-label="The talk in order, in each speaker's tone">
     <li style="--t:110"><span class="segs"><i class="k" style="--t:60"></i><i class="k" style="--t:50"></i></span><span class="part">Problem</span></li>
     <li style="--t:110"><span class="segs"><i class="d" style="--t:50"></i><i class="d" style="--t:60"></i></span><span class="part">Tracer</span></li>
