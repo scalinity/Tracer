@@ -714,6 +714,12 @@ The history holds the design documents, system map and milestone submissions (Oc
 - **Went wrong:** a fair-test class name collided with an older slide's grid rule and squashed slide 9 until it was renamed; the title lanes first sized their canvas before layout and shrank the title's type, so the fit check now skips that canvas, which sizes itself to the band above the rail.
 - **Assumed:** not built, with reasons: bars across alert budgets (at 1 alert a shift the quantile rule beats TracerNet, 4.6 against 3.1 minutes, so a sweep needs its own explanation), animated transitions between slides (they would fight each slide's own build), one clock across slide 3's cards, an area for never-arriving on slide 8 (one word under the 38-word cap), glows behind each picture (banding over screen share) and a colony dish on slide 2 (no room). The video on slide 4 stays 59 to 67 percent of the screen width; the README already says to share at native resolution. A Codex review was planned and skipped for time; the deck had no third pass.
 
+### R replays the slide on show (#105, December 9, 2026)
+
+- **Agent:** added R to the deck: it restarts the slide on show from its start (its fade-in, every animation on it and the replays the page drives) without moving the slide or touching the clock, so the title's build can be shown again just before the talk. A browser test checks that R redraws the title's run-of-show strip after it has finished.
+- **Daniel:** asked for a key that replays a slide's animation, S or another key if S was taken.
+- **Assumed:** S stays the talk clock key, because the presenter window and the script page share that clock and the script page also starts it with S. The script PDF sent to Karissa predates this and lacks only the R key in its list of slide keys; her lines are unchanged.
+
 ## The Claude API jobs
 
 The dataset jobs (D4 to J2) call `claude-haiku-5-5` at low effort with thinking off. The demo's specimen stories (J3) and search briefs (J4) call `claude-sonnet-5-5`, the model for text a person reads. The reply must match a JSON schema, so replies parse and retries stay rare. Bulk jobs run through the Batch API at half price, and every call is logged to `data/claude/usage.jsonl` (kept local). The order for each job is a token count, a pilot, then the batch, and a job's estimate must be under the plan's gate before it starts.

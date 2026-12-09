@@ -12,7 +12,7 @@
    a scan is a cyan dot, silence is a dotted violet line, what Tracer infers is violet, an alert is amber,
    the deadline is red, on time is green, and the tube is a white capsule. The two speakers get neutral
    tones (paper and steel) so their marks never read as one of those meanings. The deck is always dark.
-   Keys: arrows, space, Page Up and Down, Home, End, 0 to 9, N notes, S clock, F full screen, P presenter.
+   Keys: arrows, space, Page Up and Down, Home, End, 0 to 9, N notes, R replay this slide, S clock, F full screen, P presenter.
    Every size on a slide is a multiple of --u, and nothing on a slide is set smaller than 1.7u: about 22 px
    of type (a line 27 px tall) on a 1280 by 800 screen and 33 px at 1920 by 1080. A tall screen (a phone held
    upright) gets a larger unit and the slides stack into one column. */
@@ -1551,6 +1551,17 @@ body.presenter .pnav{display:flex}
     else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
   }
 
+  /* R plays the slide on show again from its start, as arriving on it does: its fade-in, every animation on it and the
+     replays the page drives (slide 4's video starts over). It leaves the talk clock alone, and without motion it does
+     nothing. */
+  function replaySlide() {
+    if (PRESENTER || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var s = slides[state.i];
+    s.getAnimations({ subtree: true }).forEach(function (a) { if ("animationName" in a) { a.currentTime = 0; a.play(); } });
+    s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 40, easing: "ease", fill: "backwards" });
+    shown = -1;
+    media();
+  }
   function presenter() {
     window.open(location.pathname + "?presenter#" + state.i, "tracer-presenter", "width=900,height=720");
   }
@@ -1565,6 +1576,7 @@ body.presenter .pnav{display:flex}
     else if (/^[0-9]$/.test(k)) show(+k);
     else if ((k === "n" || k === "N") && !document.fullscreenElement) document.body.classList.toggle("shownotes");
     else if (k === "s" || k === "S") toggleClock();
+    else if (k === "r" || k === "R") replaySlide();
     else if (k === "f" || k === "F") fullscreen();
     else if ((k === "p" || k === "P") && !document.fullscreenElement) presenter();
   });
