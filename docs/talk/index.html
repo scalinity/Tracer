@@ -256,10 +256,10 @@ body[data-at="0"] .rail{opacity:0}
 .forecast svg{width:100%;height:auto}
 
 /* ── 8. Watch TracerNet think: its stored outputs for the stalled tube, replayed one 5-minute step at a time ── */
-.s-think{display:grid;grid-template-columns:calc(var(--u)*23) calc(var(--u)*21) minmax(0,1fr);column-gap:calc(var(--u)*2);align-items:center}
+.s-think{display:grid;grid-template-columns:calc(var(--u)*23) calc(var(--u)*23) minmax(0,1fr);column-gap:calc(var(--u)*2);align-items:center}
 .sees .min{font-variant-numeric:tabular-nums}
 .brain{position:relative;display:grid;justify-items:center}
-.brain svg{width:calc(var(--u)*21);height:calc(var(--u)*25.2)}
+.brain svg{width:calc(var(--u)*23);height:calc(var(--u)*25.2)}  /* 230 by 252 at one scale, so the stubs meet the rows */
 .brain figcaption{position:absolute;top:calc(100% + var(--u)*1);left:0;right:0;text-align:center;font:500 calc(var(--u)*1.9)/1.2 var(--ui);color:var(--lede)}
 .brain figcaption b{color:var(--infer);font-weight:600}
 .brain .stub{fill:none;stroke:var(--infer);stroke-width:2.5;stroke-linecap:round;opacity:.7}
@@ -642,7 +642,7 @@ body.presenter .pnav{display:flex}
   .forecast{width:100%}
   .forecast svg{width:82%;justify-self:center}
   .s-think{grid-template-columns:1fr;row-gap:calc(var(--u)*1.2);justify-items:center}
-  .brain svg{width:calc(var(--u)*15);height:calc(var(--u)*18)}
+  .brain svg{width:calc(var(--u)*16.4);height:calc(var(--u)*18)}
   .brain figcaption{position:static;margin-top:calc(var(--u)*.6)}
   .says{width:100%}
   .why{grid-template-columns:1fr;row-gap:calc(var(--u)*.4)}
