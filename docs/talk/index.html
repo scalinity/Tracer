@@ -346,8 +346,11 @@ body[data-at="0"] .rail{opacity:0}
 .addrs dd{margin-top:calc(var(--u)*.3)}
 .addrs a{font:500 calc(var(--u)*1.95)/1.3 var(--mono);color:var(--lede);text-decoration:none;white-space:nowrap;pointer-events:none}
 
-/* ── motion: only where time is the subject. A line of silence draws, a window runs out, bars grow. The title's
-   silence draws again every 8 seconds, so it is moving whenever the screen share starts. ── */
+/* ── motion: each slide acts out its picture once as it opens, in about three seconds, then holds: a line of silence
+   draws, a window runs out, a bell rings, bars grow. A few loops keep a scene alive while it is talked over: the
+   title's silence draws again every 8 seconds, so it is moving whenever the screen share starts; specimens flow past
+   the one that stalled; signals run into TracerNet; the unbuilt plan's dashes march. Every base style is the last
+   frame, so reduced motion and print show the finished picture. ── */
 @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes redraw{0%{clip-path:inset(0 100% 0 0)}27%,88%{clip-path:inset(0 0 0 0);opacity:1}96%,100%{clip-path:inset(0 0 0 0);opacity:0}}
 @keyframes grow{from{transform:scaleX(0)}}
@@ -364,6 +367,10 @@ body[data-at="0"] .rail{opacity:0}
 .slide.on .bars .bar{animation:grow .8s var(--ease) .1s both}
 .slide.on .bars .mid .bar{animation-delay:.25s}
 .slide.on .bars .low .bar{animation-delay:.4s}
+
+/* Slide 0: the run of show plays out in the order of the talk. */
+.slide.on .show{animation:draw 2.4s cubic-bezier(.45,0,.25,1) .6s both}
+
 
 /* ── controls, shown while the mouse moves ── */
 .chrome{position:fixed;right:calc(var(--u)*1.6);top:calc(var(--u)*1.4);display:flex;gap:6px;opacity:0;transition:opacity .15s ease;z-index:5}
