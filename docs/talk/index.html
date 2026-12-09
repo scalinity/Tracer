@@ -215,7 +215,7 @@ body[data-at="0"] .rail{opacity:0}
 .pipe .out{display:grid;row-gap:calc(var(--u)*1.1);align-self:center}
 .pipe .out svg{display:block;width:100%;height:auto}
 .pipe .t .sc{color:var(--scan);font-weight:inherit} .pipe .t .tr{color:var(--infer);font-weight:inherit}
-/* ── 10. From a formula to a network: the same pipeline, its counter read as a version, and the unbuilt third drawn as a dashed plan ── */
+/* ── 11. From a formula to a network: the same pipeline, its counter read as a version, and the unbuilt third drawn as a dashed plan ── */
 .ver .t::before{content:"v" counter(s);width:auto;padding:0 .5em;border-radius:99px}
 .ver>li{grid-template-rows:auto 1fr auto}
 .ver>li.plan{background:transparent;outline:2px dashed rgba(158,168,194,.55);outline-offset:-2px}
@@ -255,7 +255,45 @@ body[data-at="0"] .rail{opacity:0}
 .forecast .t{font:600 calc(var(--u)*2.3)/1.15 var(--ui)}
 .forecast svg{width:100%;height:auto}
 
-/* ── 8. A fair test: the order of events, with the rule fixed before the data ── */
+/* ── 8. Watch TracerNet think: its stored outputs for the stalled tube, replayed one 5-minute step at a time ── */
+.s8{display:grid;grid-template-columns:calc(var(--u)*23) calc(var(--u)*21) minmax(0,1fr);column-gap:calc(var(--u)*2);align-items:center}
+.sees .min{font-variant-numeric:tabular-nums}
+.brain{position:relative;display:grid;justify-items:center}
+.brain svg{width:calc(var(--u)*21);height:calc(var(--u)*25.2)}
+.brain figcaption{position:absolute;top:calc(100% + var(--u)*1);left:0;right:0;text-align:center;font:500 calc(var(--u)*1.9)/1.2 var(--ui);color:var(--lede)}
+.brain figcaption b{color:var(--infer);font-weight:600}
+.brain .stub{fill:none;stroke:var(--infer);stroke-width:2.5;stroke-linecap:round;opacity:.7}
+.brain .e{fill:none;stroke:var(--infer);stroke-width:1.3;opacity:.22}
+.brain .n{fill:var(--infer)}
+.says{display:grid;row-gap:calc(var(--u)*.6);padding:calc(var(--u)*1.4) calc(var(--u)*1.8) calc(var(--u)*1.3);border-radius:calc(var(--u)*1.6);background:var(--bench)}
+.says .t{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--u)*1);font:600 calc(var(--u)*2.3)/1.15 var(--ui)}
+.says .big{font:600 calc(var(--u)*3.8)/1 var(--ui);letter-spacing:-.02em;color:var(--infer);font-variant-numeric:tabular-nums}
+.says svg{width:100%;height:auto}
+.chart text{font-family:var(--ui);font-size:14px;font-weight:600}
+.chart .t-alert{fill:var(--alert)}
+.chart .base{stroke:rgba(255,255,255,.22);stroke-width:2;stroke-linecap:round}
+.chart .line{stroke:var(--alert);stroke-width:2;stroke-dasharray:5 6;opacity:.85}
+.chart .drop{stroke:var(--alert);stroke-width:2;stroke-linecap:round}
+.chart .ring{fill:none;stroke:var(--alert);stroke-width:2.5}
+.chart .risk{fill:none;stroke:var(--infer);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.chart .dot{fill:var(--infer)}
+.why{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*1.6);font:500 calc(var(--u)*1.9)/1.25 var(--ui);color:var(--lede)}
+.why li{display:flex;gap:.45em}
+.why li::before{content:"\2191";color:var(--alert);font-weight:700}
+.think.playing .why,.think.playing .alert-mark{opacity:0;transition:opacity .4s ease}
+.think.playing.alerted .why,.think.playing.alerted .alert-mark{opacity:1}
+/* each step lights the network's layers in turn, left to right */
+@keyframes lit{0%,100%{opacity:.22}30%{opacity:1}}
+@keyframes glow{0%,100%{filter:none}30%{filter:brightness(1.6) drop-shadow(0 0 4px #b99cff)}}
+.think.fire .sees svg{animation:glow .7s ease-out}
+.think.fire .l1{animation:lit .7s ease-out .15s}
+.think.fire .n1{animation:glow .7s ease-out .3s}
+.think.fire .l2{animation:lit .7s ease-out .45s}
+.think.fire .n2{animation:glow .7s ease-out .6s}
+.think.fire .l3{animation:lit .7s ease-out .75s}
+.think.fire .n3{animation:glow .8s ease-out .9s}
+
+/* ── 9. A fair test: the order of events, with the rule fixed before the data ── */
 .trial{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
 .trial::before{content:"";position:absolute;left:10%;right:10%;top:calc(var(--u)*4.4);height:calc(var(--u)*.3);border-radius:99px;
   background:linear-gradient(90deg,transparent 0 25%,var(--mute) 25% 100%),repeating-linear-gradient(90deg,var(--mute) 0 calc(var(--u)*.9),transparent calc(var(--u)*.9) calc(var(--u)*1.8))}
@@ -268,7 +306,7 @@ body[data-at="0"] .rail{opacity:0}
 .trial .yes svg{background:var(--ok);color:var(--ink);stroke-width:2.6}
 .trial .lock{position:absolute;left:100%;top:calc(var(--u)*4.5);transform:translate(-50%,-50%);width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);padding:calc(var(--u)*1);background:var(--ink);box-shadow:none;color:var(--alert)}
 
-/* ── 9. Does it work: three bars, the value at the end of each ── */
+/* ── 10. Does it work: three bars, the value at the end of each ── */
 .s9{gap:calc(var(--u)*2.2)}
 .bars{display:grid;row-gap:calc(var(--u)*1.7);width:100%}
 .bar-row{display:grid;grid-template-columns:calc(var(--u)*25) minmax(0,1fr);align-items:center;column-gap:calc(var(--u)*2)}
@@ -283,14 +321,14 @@ body[data-at="0"] .rail{opacity:0}
 .val{font:600 calc(var(--u)*4.6)/1 var(--ui);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .bar-row.top .val{color:var(--infer)}
 
-/* ── 11. Limits: four things Tracer cannot say yet, and what comes next ── */
+/* ── 12. Limits: four things Tracer cannot say yet, and what comes next ── */
 .s10{gap:calc(var(--u)*2)}
 .limits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:calc(var(--u)*3);width:100%}
 .limits li{display:grid;align-content:start;row-gap:calc(var(--u)*1.4);font:500 calc(var(--u)*2.4)/1.18 var(--ui);text-wrap:balance}
 .limits svg{width:100%;height:auto;border-radius:calc(var(--u)*1.4);background:var(--bench)}
 .next{display:flex;align-items:center;gap:calc(var(--u)*1);font:600 calc(var(--u)*2.7)/1.2 var(--ui);color:var(--ok)}
 
-/* ── 12. What we would tell a lab: one line from each speaker ── */
+/* ── 13. What we would tell a lab: one line from each speaker ── */
 .s11{gap:calc(var(--u)*1.8)}
 .home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--u)*3);width:100%}
 .home li{display:grid;align-content:start;row-gap:calc(var(--u)*1.1);padding:calc(var(--u)*1.8) calc(var(--u)*2.2) calc(var(--u)*2);border-radius:calc(var(--u)*1.6);background:var(--bench);box-shadow:inset 0 calc(var(--u)*.4) 0 var(--c)}
@@ -300,7 +338,7 @@ body[data-at="0"] .rail{opacity:0}
 .home .say{font:600 calc(var(--u)*3.2)/1.15 var(--ui);letter-spacing:-.018em;text-wrap:balance}
 .but{display:flex;align-items:center;gap:calc(var(--u)*1);font:400 calc(var(--u)*2.2)/1.3 var(--ui);color:var(--lede)}
 
-/* ── 13. Questions: the phone page's code and where everything lives ── */
+/* ── 14. Questions: the phone page's code and where everything lives ── */
 .s12{display:grid;grid-template-columns:calc(var(--u)*29) minmax(0,1fr);column-gap:calc(var(--u)*6);align-items:center;align-content:center}
 .addrs{display:grid;row-gap:calc(var(--u)*2.6)}
 .addrs dt{display:flex;align-items:center;gap:.5em;font:600 calc(var(--u)*2.6)/1.2 var(--ui)}
@@ -425,6 +463,11 @@ body.presenter .pnav{display:flex}
   .net svg{width:calc(var(--u)*8);height:calc(var(--u)*8)}
   .forecast{width:100%}
   .forecast svg{width:82%;justify-self:center}
+  .s8{grid-template-columns:1fr;row-gap:calc(var(--u)*1.2);justify-items:center}
+  .brain svg{width:calc(var(--u)*15);height:calc(var(--u)*18)}
+  .brain figcaption{position:static;margin-top:calc(var(--u)*.6)}
+  .says{width:100%}
+  .why{grid-template-columns:1fr;row-gap:calc(var(--u)*.4)}
   .trial{grid-template-columns:1fr;row-gap:calc(var(--u)*2)}
   .trial::before{left:calc(var(--u)*3.4);right:auto;top:calc(var(--u)*3.5);bottom:calc(var(--u)*3.5);width:calc(var(--u)*.3);height:auto;background:var(--mute)}
   .trial li{grid-template-columns:calc(var(--u)*7) 1fr;column-gap:calc(var(--u)*2.2);justify-items:start;align-items:center;text-align:left}
@@ -496,10 +539,9 @@ body.presenter .pnav{display:flex}
     <li style="--t:110"><span class="segs"><i class="k" style="--t:60"></i><i class="k" style="--t:50"></i></span><span class="part">Problem</span></li>
     <li style="--t:110"><span class="segs"><i class="d" style="--t:50"></i><i class="d" style="--t:60"></i></span><span class="part">Tracer</span></li>
     <li style="--t:150"><span class="segs"><i class="dk" style="--t:150"></i></span><span class="part">You play</span></li>
-    <li style="--t:120"><span class="segs"><i class="k" style="--t:60"></i><i class="d" style="--t:60"></i></span><span class="part">Build</span></li>
+    <li style="--t:225"><span class="segs"><i class="k" style="--t:60"></i><i class="d" style="--t:60"></i><i class="d" style="--t:105"></i></span><span class="part">Build</span></li>
     <li style="--t:155"><span class="segs"><i class="k" style="--t:45"></i><i class="d" style="--t:60"></i><i class="d" style="--t:50"></i></span><span class="part">Test</span></li>
-    <li style="--t:105"><span class="segs"><i class="k" style="--t:60"></i><i class="dk" style="--t:45"></i></span><span class="part">Limits</span></li>
-    <li style="--t:150"><span class="segs"><i class="dk" style="--t:150"></i></span><span class="part">Questions</span></li>
+    <li style="--t:150"><span class="segs"><i class="k" style="--t:60"></i><i class="dk" style="--t:45"></i><i class="dk" style="--t:45"></i></span><span class="part">Limits, Q&amp;A</span></li>
   </ol>
   <div class="foot"></div>
   <aside class="notes-src"><p>Nothing is said. Karissa starts when the instructor hands over.</p></aside>
@@ -722,7 +764,39 @@ body.presenter .pnav{display:flex}
 </section>
 
 <!-- 8 -->
-<section class="slide" data-beat="A fair test" data-who="Karissa" data-start="8:10" data-end="8:55">
+<section class="slide" data-beat="Watch TracerNet think" data-who="Daniel" data-start="8:10" data-end="9:55">
+  <h2>Watch TracerNet think, every 5 minutes.</h2>
+  <div class="stage s8 think" data-p="0.00741,0.00665,0.00853,0.01239,0.022,0.03614,0.06199,0.08431,0.11432,0.14308,0.17451,0.2487,0.28457" data-every="5" data-alert="25">
+    <ul class="inputs sees">
+      <li><svg viewBox="0 0 54 54" aria-hidden="true"><use href="#tube" x="7" y="19" width="40" height="15.6"/></svg><span>Silent <b class="min">65</b> min</span></li>
+      <li><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="8" y="35" width="2.8" height="8" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="12.4" y="31" width="2.8" height="12" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="16.8" y="33" width="2.8" height="10" rx="1.2" fill="#7fe3ff" opacity=".55"/><rect x="21.200000000000003" y="28" width="2.8" height="15" rx="1.2" fill="#7fe3ff"/><rect x="25.6" y="22" width="2.8" height="21" rx="1.2" fill="#7fe3ff"/><rect x="30" y="26" width="2.8" height="17" rx="1.2" fill="#7fe3ff"/><rect x="34.400000000000006" y="18" width="2.8" height="25" rx="1.2" fill="#7fe3ff"/><rect x="38.800000000000004" y="13" width="2.8" height="30" rx="1.2" fill="#7fe3ff"/><rect x="43.2" y="20" width="2.8" height="23" rx="1.2" fill="#7fe3ff"/></svg>The lab</li>
+      <li><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="32" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="42" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="32" cy="22" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="42" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="32" r="6.5" fill="#b99cff" opacity=".28"/><circle cx="22" cy="32" r="3.4" fill="#b99cff"/><circle cx="32" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="42" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="42" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="42" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="32" cy="42" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="42" cy="42" r="3.2" fill="#8fe8a8"/></svg>Sent with it</li>
+      <li><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M7 42C17 42 18 15 27 15s11 27 20 27z" fill="#9ea8c2" opacity=".35"/><path d="M7 42C17 42 18 15 27 15s11 27 20 27" fill="none" stroke="#c7cee0" stroke-width="2.2" stroke-linecap="round"/></svg>Usual trips</li>
+    </ul>
+    <figure class="brain"><svg viewBox="0 0 230 252" aria-hidden="true"><path class="stub" d="M0 27H12M0 93H12M0 159H12M0 225H12"/><path class="e l1" d="M18 27L84 36M18 27L84 72M18 27L84 108M18 27L84 144M18 27L84 180M18 27L84 216M18 93L84 36M18 93L84 72M18 93L84 108M18 93L84 144M18 93L84 180M18 93L84 216M18 159L84 36M18 159L84 72M18 159L84 108M18 159L84 144M18 159L84 180M18 159L84 216M18 225L84 36M18 225L84 72M18 225L84 108M18 225L84 144M18 225L84 180M18 225L84 216"/><path class="e l2" d="M84 36L150 36M84 36L150 72M84 36L150 108M84 36L150 144M84 36L150 180M84 36L150 216M84 72L150 36M84 72L150 72M84 72L150 108M84 72L150 144M84 72L150 180M84 72L150 216M84 108L150 36M84 108L150 72M84 108L150 108M84 108L150 144M84 108L150 180M84 108L150 216M84 144L150 36M84 144L150 72M84 144L150 108M84 144L150 144M84 144L150 180M84 144L150 216M84 180L150 36M84 180L150 72M84 180L150 108M84 180L150 144M84 180L150 180M84 180L150 216M84 216L150 36M84 216L150 72M84 216L150 108M84 216L150 144M84 216L150 180M84 216L150 216"/><path class="e l3" d="M150 36L214 126M150 72L214 126M150 108L214 126M150 144L214 126M150 180L214 126M150 216L214 126"/><g class="n n0"><circle cx="18" cy="27" r="6"/><circle cx="18" cy="93" r="6"/><circle cx="18" cy="159" r="6"/><circle cx="18" cy="225" r="6"/></g><g class="n n1"><circle cx="84" cy="36" r="6.5"/><circle cx="84" cy="72" r="6.5"/><circle cx="84" cy="108" r="6.5"/><circle cx="84" cy="144" r="6.5"/><circle cx="84" cy="180" r="6.5"/><circle cx="84" cy="216" r="6.5"/></g><g class="n n2"><circle cx="150" cy="36" r="6.5"/><circle cx="150" cy="72" r="6.5"/><circle cx="150" cy="108" r="6.5"/><circle cx="150" cy="144" r="6.5"/><circle cx="150" cy="180" r="6.5"/><circle cx="150" cy="216" r="6.5"/></g><g class="n n3"><circle cx="214" cy="126" r="15" opacity=".25"/><circle cx="214" cy="126" r="9"/></g></svg><figcaption><b>417,369</b> learned weights</figcaption></figure>
+    <div class="says">
+      <p class="t">Risk of missing<span class="big"><b class="pct">28</b>%</span></p>
+      <svg class="chart" viewBox="0 0 320 120" role="img" aria-label="TracerNet's risk that the stalled tube misses its deadline, every 5 minutes from 5 to 65 minutes of silence, rising from under 1% to 28%, and crossing the alert line at 25 minutes.">
+        <path class="base" d="M34 108H306"/>
+        <path class="line" d="M34 102.04H306"/>
+        <text class="t-alert" x="306" y="95.04" text-anchor="end">alert line</text>
+        <g class="alert-mark"><path class="drop" d="M131.14 92.96V74"/><circle class="ring" cx="131.14" cy="100.96" r="7"/><text class="t-alert" x="131.14" y="67" text-anchor="middle">Alert</text></g>
+        <path class="risk" d="M53.43 105.63L72.86 105.87L92.29 105.27L111.71 104.04L131.14 100.96L150.57 96.44L170.00 88.16L189.43 81.02L208.86 71.42L228.29 62.21L247.71 52.16L267.14 28.42L286.57 16.94"/>
+        <circle class="dot" cx="53.43" cy="105.63" r="3.2"/><circle class="dot" cx="72.86" cy="105.87" r="3.2"/><circle class="dot" cx="92.29" cy="105.27" r="3.2"/><circle class="dot" cx="111.71" cy="104.04" r="3.2"/><circle class="dot" cx="131.14" cy="100.96" r="3.2"/><circle class="dot" cx="150.57" cy="96.44" r="3.2"/><circle class="dot" cx="170.00" cy="88.16" r="3.2"/><circle class="dot" cx="189.43" cy="81.02" r="3.2"/><circle class="dot" cx="208.86" cy="71.42" r="3.2"/><circle class="dot" cx="228.29" cy="62.21" r="3.2"/><circle class="dot" cx="247.71" cy="52.16" r="3.2"/><circle class="dot" cx="267.14" cy="28.42" r="3.2"/><circle class="dot" cx="286.57" cy="16.94" r="3.2"/>
+      </svg>
+      <ul class="why">
+        <li>The one sent with it arrived</li>
+        <li>4 ER specimens still out</li>
+      </ul>
+    </div>
+  </div>
+  <div class="plain"><span class="tag">In plain terms</span><p>A neural network is layers of small sums, with weights tuned on millions of examples. Here it watches one tube go quiet.</p></div>
+  <div class="foot"><span class="who d">Daniel</span><span class="beat">Watch TracerNet think</span><span class="caveat">Synthetic data, no clinical review.</span></div>
+  <aside class="notes-src"><p class="who">Daniel</p><p>Here's TracerNet replaying the stalled tube from the video, five minutes at a time. On the left is what it reads. That becomes numbers, the numbers flow through the network in the middle, and out comes the chance this tube misses its deadline.</p><p>At twenty-five minutes it crosses the alert line. The risk is still small, but the line sits where a lab gets about six alerts a shift. And it says why: the tube sent with it has arrived, and four specimens from the same emergency department are still out.</p><p>So what is a neural network? Each circle adds up the numbers coming in, each multiplied by a weight, and passes the result on. Each copy of TracerNet has about four hundred seventeen thousand weights, and we wrote none of them. Training set them: it guessed, checked what really happened, and nudged every weight a little. Twenty million guesses a round, for twenty rounds.</p><p>Two things are new. The usual survival networks assume every tube shows up eventually; TracerNet also gives the chance it never does. And it reads the whole lab, using attention, the idea inside ChatGPT, to compare this tube with the ones that traveled with it. Take the rest of the lab away, and it gives about a minute and a half less warning. Last, we built it simple first, and kept each part only if it earned its place.</p><p><em>[About 230 words. The replay starts by itself when the slide opens: one step every 3.5 seconds, the alert at about 15 seconds, the last step, 65 minutes, at about 44 seconds, and then it holds.]</em></p></aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-beat="A fair test" data-who="Karissa" data-start="9:55" data-end="10:40">
   <h2>We wrote the test before we ran it.</h2>
   <div class="stage s8">
     <ol class="trial">
@@ -738,8 +812,8 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Karissa</p><p>How do you know a model really works, and that we didn't just keep testing until it looked good? You do what a clinical trial does: write down the goal before you see the data. Our first rule couldn't tell any method apart, so we wrote a second one, in advance. TracerNet had to give more warning than every simpler method, without more false alarms per alert and without ranking risk any worse. Then we made seven hundred seventy-six new lab weeks no one had seen, and scored them exactly once.</p><p><em>[About 95 words.]</em></p></aside>
 </section>
 
-<!-- 9 -->
-<section class="slide" data-beat="Does it work" data-who="Daniel" data-start="8:55" data-end="9:55">
+<!-- 10 -->
+<section class="slide" data-beat="Does it work" data-who="Daniel" data-start="10:40" data-end="11:40">
   <h2>TracerNet gives the most warning.</h2>
   <div class="stage s9">
     <p class="lead">Minutes of warning per late specimen, at 6 alerts a shift.</p>
@@ -755,8 +829,8 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Daniel</p><p>So, does it work? We measured what a lab would actually feel: minutes of warning per late specimen, at six alerts a shift. TracerNet gave twenty-three minutes. Our earlier survival model gave about fourteen, and a simple deadline rule under eight. It passed every condition Karissa described, on the first and only look: it ranked risk better, and fewer of its alerts were false alarms. It isn't magic. At six alerts a shift, about half its alerts still go to specimens that arrive in time, and it still misses most late ones. Allow one alert a shift instead, and the warning drops to about three minutes. That trade is the lab's choice.</p><p><em>[About 110 words.]</em></p></aside>
 </section>
 
-<!-- 10 -->
-<section class="slide" data-beat="From formula to network" data-who="Daniel" data-start="9:55" data-end="10:45">
+<!-- 11 -->
+<section class="slide" data-beat="From formula to network" data-who="Daniel" data-start="11:40" data-end="12:30">
   <h2>From a formula to a network.</h2>
   <div class="stage s6">
     <ol class="pipe ver">
@@ -800,8 +874,8 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Daniel</p><p>How did a formula become a neural network? Version one was a statistical model: a survival formula we wrote by hand, with a few numbers fitted from data. It judges one tube at a time, by how long it's been quiet. Version two, TracerNet, learns its own patterns from those simulated lab weeks, and it reads the whole lab. That's where the extra ten minutes of warning came from. Version three is designed but not built: training it takes more GPU time than we had. It would read the lab's recent scans, judge every waiting tube together, and give each lab an alert budget sized to its staff.</p><p><em>[About 110 words.]</em></p></aside>
 </section>
 
-<!-- 11 -->
-<section class="slide" data-beat="Limits" data-who="Karissa" data-start="10:45" data-end="11:45">
+<!-- 12 -->
+<section class="slide" data-beat="Limits" data-who="Karissa" data-start="12:30" data-end="13:30">
   <h2>What Tracer cannot tell you yet.</h2>
   <div class="stage s10">
     <ul class="limits">
@@ -817,8 +891,8 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Karissa</p><p>Here's what Tracer can't tell you yet. First, every specimen here is synthetic. Neither the data nor the model has had clinical review. Second, Tracer watches only time and place, so it can't see a tube that's leaking or mislabeled. Third, the false alarms: at six a shift, about half of TracerNet's alerts go to specimens that would have arrived in time, about three a shift. Fourth, the policy table behind every deadline has forty-four rows, and ten of them still have no published source, so they're marked as assumptions. The next step is the real test: a real lab's scan log, with real receipt scans.</p><p><em>[About 105 words.]</em></p></aside>
 </section>
 
-<!-- 12 -->
-<section class="slide" data-beat="What we would tell a lab" data-who="Daniel, then Karissa" data-start="11:45" data-end="12:30">
+<!-- 13 -->
+<section class="slide" data-beat="What we would tell a lab" data-who="Daniel, then Karissa" data-start="13:30" data-end="14:15">
   <h2>What we would tell a lab.</h2>
   <div class="stage s11">
     <ul class="home">
@@ -849,8 +923,8 @@ body.presenter .pnav{display:flex}
   <aside class="notes-src"><p class="who">Daniel</p><p>Our take-home messages. From me: the silence between two scans isn't empty. A model that reads the whole lab, not just one tube, turned it into twenty-three minutes of warning per late specimen, more than any simpler method, on a test we wrote down first. And it runs on the scans a lab already has.</p><p><em>[About 55 words.]</em></p><p class="who">Karissa</p><p>And from me: a missed window costs a patient a second collection, so every minute of warning matters. But a tool like this has to be tested on a lab's own specimens before anyone trusts it. Thank you. We're happy to take your questions.</p><p><em>[About 45 words.]</em></p></aside>
 </section>
 
-<!-- 13 -->
-<section class="slide" data-beat="Questions" data-who="Both" data-start="12:30" data-end="15:00">
+<!-- 14 -->
+<section class="slide" data-beat="Questions" data-who="Both" data-start="14:15" data-end="15:00">
   <h2>Questions?</h2>
   <p class="lead">Tracer warns the lab when a specimen goes quiet.</p>
   <div class="stage s12">
@@ -970,9 +1044,43 @@ body.presenter .pnav{display:flex}
       .then(function (b) { wholeClip = URL.createObjectURL(b); swapClip(); })
       .catch(function () {});
   }
+  /* Slide 8 replays TracerNet's stored outputs for the stalled tube: one 5-minute step every 3.5 seconds, each step
+     lighting the network's layers in turn and adding a point to the risk line, then the alert and its reasons at the
+     alert minute, and it holds on the last step. The page as written is that last step, so print, the presenter
+     window and reduced motion show it still. */
+  var think = document.querySelector(".think"), THINK_AT = think ? slides.indexOf(think.closest(".slide")) : -1, thinkTimer = null;
+  function thinkStep(n) {
+    var P = think.dataset.p.split(",").map(Number), every = +think.dataset.every, m = n < 0 ? 0 : every * (n + 1), d = "";
+    for (var k = 0; k <= n; k++) d += (k ? "L" : "M") + (34 + every * (k + 1) * 272 / 70).toFixed(2) + " " + (108 - 320 * P[k]).toFixed(2);
+    think.querySelector(".risk").setAttribute("d", d);
+    Array.prototype.forEach.call(think.querySelectorAll(".dot"), function (c, k) { c.style.visibility = k <= n ? "" : "hidden"; });
+    think.querySelector(".min").textContent = m;
+    var p = n < 0 ? 0 : P[n] * 100;
+    think.querySelector(".pct").textContent = p < 10 ? p.toFixed(1) : Math.round(p);
+    think.classList.toggle("alerted", n >= 0 && m >= +think.dataset.alert);
+  }
+  function replay(on) {
+    if (!think) return;
+    clearTimeout(thinkTimer);
+    var last = think.dataset.p.split(",").length - 1, n = -1;
+    think.classList.remove("fire");
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { think.classList.remove("playing"); thinkStep(last); return; }
+    think.classList.add("playing");
+    thinkStep(n);
+    (function step() {
+      thinkTimer = setTimeout(function () {
+        thinkStep(++n);
+        think.classList.remove("fire");
+        void think.offsetWidth;
+        think.classList.add("fire");
+        if (n < last) step();
+      }, n < 0 ? 1500 : 3500);
+    })();
+  }
   function media() {
     if (PRESENTER || state.i === shown) return;
     shown = state.i;
+    replay(shown === THINK_AT);
     if (clip) {
       if (shown === CLIP_AT) {
         clip.currentTime = 0;

@@ -1,11 +1,11 @@
 # The Tracer talk, December 9
 
-The in-class presentation for CAI 5724: the run of show, the slides, and both speakers' lines. It runs 15:00, the length of the slot, with a title and thirteen slides. Each slide carries one idea, one picture and an "In plain terms" line, so a first-time viewer gets it in about five seconds.
+The in-class presentation for CAI 5724: the run of show, the slides, and both speakers' lines. It runs 15:00, the length of the slot, with a title and fourteen slides. Each slide carries one idea, one picture and an "In plain terms" line, so a first-time viewer gets it in about five seconds.
 
 - **Slides:** `docs/talk/index.html`, published at <https://scalinity.github.io/Tracer/talk/>. Everything the talk shows plays inside this one page: the 3D demo as a video on slide 4 and the Beat Tracer game, live, on slide 5. Nothing else needs to be opened, so one shared screen carries the whole talk.
 - **Script:** `docs/talk/script.html`, published at <https://scalinity.github.io/Tracer/talk/script.html>. It is this file as a reading page: each speaker's part with the slide beside it, its time, and its plain-terms line. It prints as one PDF.
 - **Demo:** <https://scalinity.github.io/Tracer/demo/>, the phone page. The class plays Beat Tracer on their phones from slide 5's QR code.
-- **Speakers:** Daniel Escalante and Karissa Kocourek. Both parts are written out word for word; either of us may change the wording. The speaking time is split about evenly: 580 words for Karissa over slides 1, 2, 5, 6, 8, 11 and 12, and 677 for Daniel over slides 3, 4, 5, 7, 9, 10 and 12, about 46 and 54 percent. The talk changes speaker eight times.
+- **Speakers:** Daniel Escalante and Karissa Kocourek. Both parts are written out word for word; either of us may change the wording. Daniel carries the technical part, so the speaking time leans to Daniel: 580 words for Karissa over slides 1, 2, 5, 6, 9, 12 and 13, and 911 for Daniel over slides 3, 4, 5, 7, 8, 10, 11 and 13, about 39 and 61 percent. The talk changes speaker eight times.
 
 Every headline is eight words or fewer, and the detail is in the lines below. Every technical slide says the same thing in plain terms, on screen and in the script. The numbers from the demo and its results come from synthetic data that had no clinical review, and each slide that shows the demo or one of its numbers says so on screen. The others are not synthetic: the 60-minute urine window and the 44 policy rows come from Karissa's policy table and the guidelines it cites, and the 62% from a published audit. "Where the numbers come from" below gives the source of each.
 
@@ -17,11 +17,11 @@ From the revised guidelines (`docs/course/ai-design-project-guidelines.pdf`):
 - The interactive demo should take about 10 minutes and must be reachable at a public URL.
 - The prototype does not have to be finished by the talk, but it has to work.
 
-The rubric gives the talk 10 points: a clear narrative for a mixed audience (2), the rationale for the design (2), a correct understanding of how the system works (2), and class engagement and answers to questions (4). The hand vote opens the talk, Beat Tracer puts the class's hands on the prototype early, and the questions get the last 3:20.
+The rubric gives the talk 10 points: a clear narrative for a mixed audience (2), the rationale for the design (2), a correct understanding of how the system works (2), and class engagement and answers to questions (4). The hand vote opens the talk, Beat Tracer puts the class's hands on the prototype early, and the questions get the last 0:45.
 
 ## Run of show
 
-The story runs in this order: the problem, what Tracer does, watch it work, play against it, how v2 was built, how TracerNet works, the fair test, does it work, how it grew from a formula to a network, its limits, take-home, questions.
+The story runs in this order: the problem, what Tracer does, watch it work, play against it, how v2 was built, how TracerNet works, watch it think, the fair test, does it work, how it grew from a formula to a network, its limits, take-home, questions.
 
 | Clock | Slide | Beat | Who | On the screen | The room is |
 |---|---|---|---|---|---|
@@ -33,12 +33,13 @@ The story runs in this order: the problem, what Tracer does, watch it work, play
 | 3:40 to 6:10 | 5 | Beat Tracer | Daniel, then Karissa | QR code for the seeded game and the one-line rule, with the game live beside it | playing on phones |
 | 6:10 to 7:10 | 6 | The v2 lab weeks | Karissa | How v2 was made: an AI model writes a lab week, our simulator plays it out | listening |
 | 7:10 to 8:10 | 7 | How TracerNet works | Daniel | TracerNet's four inputs and its one forecast | listening |
-| 8:10 to 8:55 | 8 | A fair test | Karissa | The fair test as a timeline: rule first, fresh weeks, scored once | listening |
-| 8:55 to 9:55 | 9 | Does it work | Daniel | One chart: minutes of warning for TracerNet, our survival model and a simple deadline rule | listening |
-| 9:55 to 10:45 | 10 | From formula to network | Daniel | Three versions: v1 a statistical formula, v2 the neural network, v3 designed but not built | listening |
-| 10:45 to 11:45 | 11 | Limits | Karissa | Four limits and the next step | listening |
-| 11:45 to 12:30 | 12 | What we would tell a lab | Daniel, then Karissa | One take-home line from each speaker | listening |
-| 12:30 to 15:00 | 13 | Questions | Both | The phone page's QR code, the short explainer and the repository | asking |
+| 8:10 to 9:55 | 8 | Watch TracerNet think | Daniel | The stalled tube from slide 4, replayed from TracerNet's stored outputs: what it reads, the network lighting up, its risk rising, and why it alerted | watching |
+| 9:55 to 10:40 | 9 | A fair test | Karissa | The fair test as a timeline: rule first, fresh weeks, scored once | listening |
+| 10:40 to 11:40 | 10 | Does it work | Daniel | One chart: minutes of warning for TracerNet, our survival model and a simple deadline rule | listening |
+| 11:40 to 12:30 | 11 | From formula to network | Daniel | Three versions: v1 a statistical formula, v2 the neural network, v3 designed but not built | listening |
+| 12:30 to 13:30 | 12 | Limits | Karissa | Four limits and the next step | listening |
+| 13:30 to 14:15 | 13 | What we would tell a lab | Daniel, then Karissa | One take-home line from each speaker | listening |
+| 14:15 to 15:00 | 14 | Questions | Both | The phone page's QR code, the short explainer and the repository | asking |
 
 Minute by minute, for whoever keeps time:
 
@@ -52,15 +53,15 @@ Minute by minute, for whoever keeps time:
 | 5 | Last round. Karissa's debrief at about 5:40. |
 | 6 | Karissa on the v2 lab weeks at 6:10. |
 | 7 | Daniel on TracerNet at 7:10. |
-| 8 | Karissa on the fair test at 8:10. Daniel's result at 8:55. |
-| 9 | Daniel's result. Daniel on the three versions at 9:55. |
-| 10 | Daniel's versions. Karissa on the limits at 10:45. |
-| 11 | Karissa's limits. Take-home messages at 11:45. |
-| 12 | Questions from 12:30. |
-| 13 | Questions. |
-| 14 | Questions. Stop at 15:00 even mid-question, and offer to talk after. |
+| 8 | Daniel's replay of TracerNet thinking at 8:10. |
+| 9 | The replay's last lines. Karissa on the fair test at 9:55. |
+| 10 | Karissa's fair test. Daniel's result at 10:40. |
+| 11 | Daniel's result. Daniel on the three versions at 11:40. |
+| 12 | Daniel's versions. Karissa on the limits at 12:30. |
+| 13 | Karissa's limits. Take-home messages at 13:30. |
+| 14 | Questions from 14:15. Stop at 15:00 even mid-question, and offer to talk after. |
 
-If the talk runs long, cut in this order: the second Beat Tracer round (Daniel plays one round, then Karissa asks for hands), then the answer from the room in the debrief, then Daniel's sentence on one alert a shift on slide 9, then Daniel's last sentence on slide 12 ("And it runs on the scans a lab already has."), which slide 3 already said. Never cut the result chart or the limits.
+If the talk runs long, cut in this order: the second Beat Tracer round (Daniel plays one round, then Karissa asks for hands), then the answer from the room in the debrief, then Daniel's last sentence on slide 8 ("Last, we built it simple first, and kept each part only if it earned its place."), then Daniel's sentence on one alert a shift on slide 10, then Daniel's last sentence on slide 13 ("And it runs on the scans a lab already has."), which slide 3 already said. Never cut the result chart or the limits.
 
 ## Before the talk
 
@@ -69,15 +70,15 @@ The slides run on the M5, whose screen is shared. The script is read from a seco
 1. Turn on Do Not Disturb on both laptops.
 2. On the M5, open the slides in a Chrome window with no toolbar: `open -na "Google Chrome" --args --app=https://scalinity.github.io/Tracer/talk/`. Press **Cmd-0**, since Chrome remembers a zoom level for each site, then **F** for full screen.
 3. Share the M5's whole screen at its own resolution, not mirrored to 1080p, so the small labels inside the slide 4 video stay readable. After the share starts, come back to the slides with **Cmd-Tab**, not a click, since a click moves to the next slide. Until then the arrows and the clicker go to the sharing app, so check that the right and left arrows move the slides.
-4. Step through all fourteen slides once, so the video and the game have loaded, then press **Home** to go back to the title. Home also puts the game back to its first round if anyone played it. A reload (**Cmd-R**) after this drops what was loaded, so step through again after one.
+4. Step through all fifteen slides once, so the video and the game have loaded, then press **Home** to go back to the title. Home also puts the game back to its first round if anyone played it. A reload (**Cmd-R**) after this drops what was loaded, so step through again after one.
 5. Try the clicker both ways. On many clickers the start or stop button sends F5 or Esc, which leaves full screen; if that happens, press **F**.
 6. On the M1, open the script: <https://scalinity.github.io/Tracer/talk/script.html>, or the PDF copy. The slides and the script do not follow each other across two laptops, so each speaker keeps their place by the slide numbers in the script. The script's **Follow** button, off at first, scrolls to each beat as the talk clock reaches it.
 
 Daniel advances every slide from the M5, with the clicker or the right arrow: at the last sentence of each beat, and on Karissa's slides at Karissa's last sentence. Daniel moves to slide 1 as Karissa says "Good afternoon."
 
-Slide keys: right arrow, space, Page Down or a click for next (on slide 5 a click belongs to the game, so use the right arrow there); left arrow or Page Up for back; **Home** and **End** for the first and last slide; **F** full screen; **N** notes on this screen and **P** a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; **S** starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9; for 10 to 12, press **End** for slide 13, then the left arrow. A slide clicker that sends Page Down and Page Up works too.
+Slide keys: right arrow, space, Page Down or a click for next (on slide 5 a click belongs to the game, so use the right arrow there); left arrow or Page Up for back; **Home** and **End** for the first and last slide; **F** full screen; **N** notes on this screen and **P** a presenter window with the notes and the clock, both for rehearsal: in full screen they do nothing, and the controls that appear with the mouse stay hidden, so none of them can reach the shared screen; **S** starts or resets the talk clock; the number keys 0 to 9 jump to slides 0 to 9; for 10 to 13, press **End** for slide 14, then the left arrow. A slide clicker that sends Page Down and Page Up works too.
 
-Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On a laptop the slides keep the whole video in memory once it has loaded, a few seconds after they open, so a network that drops mid-talk cannot stop it. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on.
+Slide 4 plays its video from the start each time the slide opens, and holds on the last frame until the next slide. On a laptop the slides keep the whole video in memory once it has loaded, a few seconds after they open, so a network that drops mid-talk cannot stop it. On slide 5, the game is live inside the slide: click it to play. After playing, the right arrow still moves on. Slide 8 replays TracerNet's stored outputs by itself each time it opens, one 5-minute step every 3.5 seconds, and holds on the last step; it needs no network.
 
 The backups: the phone hotspot, and an offline copy of `docs/` on the M5. The slides and the video open straight from disk, but the live game needs a server, so serve the copy first and open <http://localhost:8000/talk/>:
 
@@ -201,7 +202,25 @@ On those lab weeks we trained TracerNet, a neural network, and it's now Tracer's
 
 [About 125 words.]
 
-### Slide 8 · A fair test · 8:10 to 8:55 · Karissa
+### Slide 8 · Watch TracerNet think · 8:10 to 9:55 · Daniel
+
+**Screen:** "Watch TracerNet think, every 5 minutes." The stalled tube from slide 4, replayed from TracerNet's stored outputs one 5-minute step at a time. On the left, what it reads, with the silence counting up. In the middle, a drawn network, a picture of the idea rather than its real layers, whose circles light up layer by layer at each step, and under it the count of its learned weights, 417,369. On the right, its risk of missing the deadline, drawn as a rising line. At 25 minutes the line crosses the alert line and its reasons appear: the one sent with it arrived, and 4 specimens from the same emergency department are still out.
+
+**In plain terms:** A neural network is layers of small sums, with weights tuned on millions of examples. Here it watches one tube go quiet.
+
+**Daniel:**
+
+Here's TracerNet replaying the stalled tube from the video, five minutes at a time. On the left is what it reads. That becomes numbers, the numbers flow through the network in the middle, and out comes the chance this tube misses its deadline.
+
+At twenty-five minutes it crosses the alert line. The risk is still small, but the line sits where a lab gets about six alerts a shift. And it says why: the tube sent with it has arrived, and four specimens from the same emergency department are still out.
+
+So what is a neural network? Each circle adds up the numbers coming in, each multiplied by a weight, and passes the result on. Each copy of TracerNet has about four hundred seventeen thousand weights, and we wrote none of them. Training set them: it guessed, checked what really happened, and nudged every weight a little. Twenty million guesses a round, for twenty rounds.
+
+Two things are new. The usual survival networks assume every tube shows up eventually; TracerNet also gives the chance it never does. And it reads the whole lab, using attention, the idea inside ChatGPT, to compare this tube with the ones that traveled with it. Take the rest of the lab away, and it gives about a minute and a half less warning. Last, we built it simple first, and kept each part only if it earned its place.
+
+[About 230 words. The replay starts by itself when the slide opens: one step every 3.5 seconds, the alert at about 15 seconds, the last step, 65 minutes, at about 44 seconds, and then it holds.]
+
+### Slide 9 · A fair test · 9:55 to 10:40 · Karissa
 
 **Screen:** "We wrote the test before we ran it." A timeline: the first rule could not tell any method apart; the second rule written down; 776 new lab weeks made; scored once; passed.
 
@@ -213,7 +232,7 @@ How do you know a model really works, and that we didn't just keep testing until
 
 [About 95 words.]
 
-### Slide 9 · Does it work · 8:55 to 9:55 · Daniel
+### Slide 10 · Does it work · 10:40 to 11:40 · Daniel
 
 **Screen:** "TracerNet gives the most warning." One chart: minutes of warning per late specimen, at 6 alerts a shift. TracerNet 23.3, our survival model 13.6, a simple deadline rule 7.6. 776 fresh synthetic lab weeks, scored once.
 
@@ -225,7 +244,7 @@ So, does it work? We measured what a lab would actually feel: minutes of warning
 
 [About 110 words.]
 
-### Slide 10 · From formula to network · 9:55 to 10:45 · Daniel
+### Slide 11 · From formula to network · 11:40 to 12:30 · Daniel
 
 **Screen:** "From a formula to a network." Three versions in a row. v1, a formula: one tube at a time, 13.6 minutes of warning. v2, a neural network: it reads the whole lab, 23.3 minutes of warning. v3, proposed and drawn as a dashed plan: every waiting tube judged at once; not built, since it needs more GPU time.
 
@@ -237,7 +256,7 @@ How did a formula become a neural network? Version one was a statistical model: 
 
 [About 110 words.]
 
-### Slide 11 · Limits · 10:45 to 11:45 · Karissa
+### Slide 12 · Limits · 12:30 to 13:30 · Karissa
 
 **Screen:** "What Tracer cannot tell you yet." Four limits side by side: synthetic data, no clinical review; blind to leaks and wrong labels; about half the alerts are false; 10 of 44 policy rows are assumptions. Next: a real lab's scan log.
 
@@ -249,7 +268,7 @@ Here's what Tracer can't tell you yet. First, every specimen here is synthetic. 
 
 [About 105 words.]
 
-### Slide 12 · What we would tell a lab · 11:45 to 12:30 · Daniel, then Karissa
+### Slide 13 · What we would tell a lab · 13:30 to 14:15 · Daniel, then Karissa
 
 **Screen:** "What we would tell a lab." Two take-home lines, one under each speaker's name, and the limits in one line beneath them.
 
@@ -267,7 +286,7 @@ And from me: a missed window costs a patient a second collection, so every minut
 
 [About 45 words.]
 
-### Slide 13 · Questions · 12:30 to 15:00 · Both
+### Slide 14 · Questions · 14:15 to 15:00 · Both
 
 **Screen:** "Questions?" Under it, the title's sentence again: Tracer warns the lab when a specimen goes quiet. The phone page's QR code, and three addresses: scan to try it (the phone page), read it (the short explainer), code (the repository).
 
@@ -292,6 +311,8 @@ The suggested speaker is in brackets. Either of us can take any of them. Keep ea
 13. **Is any real patient or hospital data in this?** [Karissa] No. We checked a public 100-patient MIMIC-IV extract and set it aside, because it describes intensive care, not a general lab. No data from any workplace is used anywhere.
 14. **Could a lab use it tomorrow?** [Karissa] Not yet. It needs a real lab's scan log to test on, clinical review of the deadlines, and a decision about who answers the alerts. It needs no new hardware, though: only the scans the lab already records.
 15. **How did you use AI to build it?** [Daniel] Claude Code, a coding agent, wrote the code and tests under rules I set, and I made the calls the repo couldn't. A small Claude model wrote the first version's scan trails: 11,967 of 12,000 passed a nine-check validator, for about two dollars. For version two, OpenAI models wrote the lab weeks, about seventy-three dollars in all. It's all in the AI teaming log in the repo.
+16. **Why did it alert when the risk was only about 2 percent?** [Daniel] The alert line isn't a fixed percentage. It's set so a lab gets about six alerts a shift, and a lung wash counts three times, so for this tube the line sits near 2 percent. Alerting while the risk is still small is what buys the warning time.
+17. **Can you trust the reasons it gives?** [Daniel] Partly. We test them by removing the top three reasons and checking that the risk drops more than when we remove three at random. That held in about 69 percent of alerts on our validation weeks, just under the 70 percent we set in advance, so treat the reasons as hints, not proof.
 
 Questions to ask the room if it goes quiet:
 
@@ -316,6 +337,13 @@ Questions to ask the room if it goes quiet:
 | Trained on HiPerGator: each copy on one B200 GPU for 95 to 101 minutes, 20 epochs of 20 million samples | `docs/neural/phase2-log.md`, Phase 2 |
 | v1, the survival model: a formula written by hand with a few fitted numbers, judging one specimen at a time; 13.6 minutes on the fresh weeks, refit to each lab week | `docs/architecture.md` §5; `results/neural/test_fresh/evaluation.json`, `analytic_local` at 6 per shift and 3-2-1 weights |
 | v3, designed and not built: a calibrated simulator, an alert budget scaled to receiving staff with no alert under 15 minutes left, and a network that reads recent scans and scores every waiting specimen together, each change fixed before the next is judged, under its own rule written in advance | `docs/neural/v3-proposal.md` §0, §4, §6 and §10 |
+| The replay on slide 8: the stalled tube's risk of missing every 5 minutes from 5 to 65 minutes (0.7% to 28.5%), its alert at 25 minutes, the alert line (1.9% for this tier-1 specimen at 6 alerts a shift and 3-2-1 weights), and its reasons (4 specimens from the emergency department still outstanding; 1 of 1 sent with it arrived) | `docs/demo/neural.json`, specimen `SP-r24-000247` (`p_miss`, `headline.alert_min`, `headline.factors`); the line in `visuals/exhibit-3d/src/model/tracernet-stories.json` |
+| 417,369 learned weights in each of TracerNet's three copies | `artifacts/tracernet/v2/model.pt`, counted: 98 tensors, every one learned, none a stored constant; more than the spec's estimate of about 0.31 million, since the search chose 48 temporal channels (`artifacts/tracernet/v2/config.yaml`) |
+| Twenty rounds of twenty million guesses for each copy | `docs/neural/phase2-log.md`, Phase 2 |
+| The usual survival networks have no "never arrives" outcome; TracerNet's forecast includes never; attention over up to 16 specimens that left with it | `docs/neural/spec.md` §7.1 to §7.3 |
+| About a minute and a half less warning without the rest of the lab | `results/neural/REPORT.md` §6, ablation A6: 21.85 minutes with the lab and 20.29 without it on test (22.25 and 20.71 on validation) |
+| Built simple first, each part kept only if it earned its place | `docs/neural/spec.md` §7.9; `results/neural/selection.json` (rung C chosen) |
+| The reasons' check: the top three beat three random in 68.9% of validation alerts, against 70% | `docs/neural/results-v2.md`, the explanation deletion check |
 | The first rule could not separate the methods: every method's median warning was 0, since no method catches half the late specimens at 6 alerts a shift | `results/neural/REPORT.md` §1 |
 | TracerNet 23.3 minutes against 13.6 (our survival model, refit to each lab week) and 7.6 (the simple deadline rule) on 776 fresh lab weeks, the average warning per late specimen at 6 alerts per 8-hour shift and 3-2-1 weights, a miss counting as zero and each warning capped at 2 hours; the rule it passed, written down before the fresh weeks existed; scored once | `docs/neural/results-v2.md`, `results/neural/test_fresh/evaluation.json`; the rule in `docs/neural/preregistration-v2.md`; the fresh set in `datasets/scenarios-v2-fresh.manifest.json` |
 | Ranked risk better: AUROC at 30 minutes 0.955 against at most 0.914; fewer false alarms per alert: 0.50 against at least 0.59 | `docs/neural/results-v2.md`, G2 and G3 |
