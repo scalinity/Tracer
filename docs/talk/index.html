@@ -377,6 +377,30 @@ body[data-at="0"] .rail{opacity:0}
 .slide.on .pct .v{animation:arc 1.4s cubic-bezier(.3,.6,.3,1) 2.4s both}
 .slide.on .pct b{animation:fade .5s ease 2.8s both}
 
+/* Slide 3: the three questions answer in turn. The usual trip rises and the silence runs past it to now; the places
+   fill, the likeliest last; the bell rings and calls someone. The two halos breathe. Only elements without a
+   transform attribute are moved, since a CSS transform replaces the attribute's. */
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes ring{0%,100%{transform:rotate(0)}12%{transform:rotate(18deg)}26%{transform:rotate(-15deg)}40%{transform:rotate(10deg)}54%{transform:rotate(-6deg)}68%{transform:rotate(3deg)}}
+@keyframes breathe{50%{transform:scale(1.35);opacity:.06}}
+.asks .usual,.asks circle,.asks .body,.asks g.bell>path{transform-box:fill-box;transform-origin:50% 50%}
+.asks .usual{transform-origin:50% 100%}
+.asks g.bell>path:first-child{transform-origin:50% 0}
+.slide.on .asks .usual{animation:rise .7s var(--ease) .2s both}
+.slide.on .asks .silent{animation:draw 1.2s cubic-bezier(.3,.5,.3,1) .5s both}
+.slide.on .asks li:nth-child(1) .now{animation:pop .45s var(--ease) 1.6s both}
+.slide.on .asks li:nth-child(1) .halo{animation:pop .45s var(--ease) 1.6s both,breathe 2.8s ease-in-out 2.1s infinite}
+.slide.on .asks .route{animation:draw .8s var(--ease) 1.6s both}
+.slide.on .asks li:nth-child(2) circle:nth-of-type(1){animation:pop .4s var(--ease) 1.9s both}
+.slide.on .asks li:nth-child(2) circle:nth-of-type(2){animation:pop .4s var(--ease) 2.1s both}
+.slide.on .asks li:nth-child(2) circle:nth-of-type(4){animation:pop .5s var(--ease) 2.35s both}
+.slide.on .asks li:nth-child(2) .halo{animation:pop .5s var(--ease) 2.35s both,breathe 2.8s ease-in-out 2.9s infinite}
+.slide.on .asks g.bell>path:first-child{animation:ring 1.2s ease-in-out 2.9s both}
+.slide.on .asks g.bell>path:last-child{animation:fade .25s ease 2.9s both}
+.slide.on .asks path.bell{animation:draw .5s var(--ease) 3.3s both}
+.slide.on .asks .body{animation:pop .5s var(--ease) 3.6s both}
+
 
 /* ── controls, shown while the mouse moves ── */
 .chrome{position:fixed;right:calc(var(--u)*1.6);top:calc(var(--u)*1.4);display:flex;gap:6px;opacity:0;transition:opacity .15s ease;z-index:5}
