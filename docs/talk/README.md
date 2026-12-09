@@ -204,7 +204,7 @@ On those lab weeks we trained TracerNet, a neural network, and it's now Tracer's
 
 ### Slide 8 · Watch TracerNet think · 8:10 to 9:55 · Daniel
 
-**Screen:** "Watch TracerNet think, every 5 minutes." The stalled tube from slide 4, replayed from TracerNet's stored outputs one 5-minute step at a time. On the left, what it reads, with the silence counting up. In the middle, a drawn network, a picture of the idea rather than its real layers, whose circles light up layer by layer at each step, and under it the count of its learned weights, 417,369. On the right, its risk of missing the deadline, drawn as a rising line. At 25 minutes the line crosses the alert line and its reasons appear: the one sent with it arrived, and 4 specimens from the same emergency department are still out.
+**Screen:** "Watch TracerNet think, every 5 minutes." The stalled tube from slide 4, replayed from TracerNet's stored outputs one 5-minute step at a time. On the left, what it reads, with the silence counting up. In the middle, a drawn network, a picture of the idea rather than its real layers, whose circles light up layer by layer at each step, and under it the count of its learned weights, 417,369. On the right, its risk of missing the deadline, drawn as a rising line. At 25 minutes the line crosses the alert line and its reasons appear: 4 specimens from the same emergency department are still out, and the one sent with it arrived.
 
 **In plain terms:** A neural network is layers of small sums, with weights tuned on millions of examples. Here it watches one tube go quiet.
 
@@ -212,7 +212,7 @@ On those lab weeks we trained TracerNet, a neural network, and it's now Tracer's
 
 Here's TracerNet replaying the stalled tube from the video, five minutes at a time. On the left is what it reads. That becomes numbers, the numbers flow through the network in the middle, and out comes the chance this tube misses its deadline.
 
-At twenty-five minutes it crosses the alert line. The risk is still small, but the line sits where a lab gets about six alerts a shift. And it says why: the tube sent with it has arrived, and four specimens from the same emergency department are still out.
+At twenty-five minutes it crosses the alert line. The risk is still small, but the line sits where a lab gets about six alerts a shift. And it says why: four specimens from the same emergency department are still out, and the tube sent with it has arrived.
 
 So what is a neural network? Each circle adds up the numbers coming in, each multiplied by a weight, and passes the result on. Each copy of TracerNet has about four hundred seventeen thousand weights, and we wrote none of them. Training set them: it guessed, checked what really happened, and nudged every weight a little. Twenty million guesses a round, for twenty rounds.
 
