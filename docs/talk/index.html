@@ -113,9 +113,9 @@ body[data-at="0"] .rail{opacity:0}
 .quiet .span{position:absolute;left:calc(var(--u)*5);right:calc(var(--u)*5);top:0;bottom:0}
 .quiet .line{position:absolute;left:0;right:0;top:calc(var(--u)*8.5);height:calc(var(--u)*1);
   background:radial-gradient(circle at calc(var(--u)*.5) 50%,var(--infer) 0 calc(var(--u)*.4),transparent calc(var(--u)*.46)) 0 0/calc(var(--u)*2.2) 100% repeat-x}
-.quiet .mark{position:absolute;left:var(--x);top:calc(var(--u)*2.6);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.1);
+.quiet .mark{position:absolute;left:calc(var(--x)*(100% + var(--u)*6.6) - var(--u)*3.3);top:calc(var(--u)*2.6);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.1);
   font:600 calc(var(--u)*2.9)/1 var(--ui);white-space:nowrap}
-.quiet .mark::after{content:"";width:calc(var(--u)*.38);height:calc(var(--u)*4.8);border-radius:99px;background:var(--alert)}
+.quiet .mark::after{content:"";width:calc(var(--u)*.38);height:calc(var(--u)*4.8);border-radius:99px;background:var(--alert);box-shadow:0 0 0 calc(var(--u)*.45) var(--ink)}
 .quiet .end,.quiet .none{position:absolute;top:calc(var(--u)*12.4);font:500 calc(var(--u)*2.2)/1.2 var(--ui)}
 .quiet .end.a{left:0;color:var(--scan)} .quiet .end.b{right:0;color:var(--mute)}
 .quiet .none{left:50%;transform:translateX(-50%);font-weight:400;font-size:calc(var(--u)*2);color:var(--infer)}
@@ -748,9 +748,9 @@ body.presenter .pnav{display:flex}
       <span class="ring"></span>
       <div class="span">
         <span class="line"></span>
-        <p class="mark" style="--x:21.4%"><b>15 min</b></p>
-        <p class="mark" style="--x:42.9%"><b>30 min</b></p>
-        <p class="mark" style="--x:85.7%"><b>1 hour</b></p>
+        <p class="mark" style="--x:.2143"><b>15 min</b></p>
+        <p class="mark" style="--x:.4286"><b>30 min</b></p>
+        <p class="mark" style="--x:.8571"><b>1 hour</b></p>
       </div>
       <p class="end a">Collected</p>
       <p class="none">nothing recorded</p>
