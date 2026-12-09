@@ -149,7 +149,7 @@ Here's one specimen in our 3D demo. The white capsule is where the tube really i
 
 The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes of silence the risk crosses the line, and Tracer raises the alert: check the tube station. That's ninety-five minutes before the deadline. Someone finds it, and it's scanned in at sixty-eight minutes, well inside its window. That alert is TracerNet's own, on synthetic data.
 
-[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame.]
+[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame. If asked why the small dial reads 72: it counts minutes since the tube left the ward, so it keeps going after the scan at 68.]
 
 ### Slide 5 · Beat Tracer · 3:40 to 6:10 · Daniel, then Karissa · hands-on
 
