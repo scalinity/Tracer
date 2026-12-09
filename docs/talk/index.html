@@ -284,7 +284,7 @@ body[data-at="0"] .rail{opacity:0}
 .think.playing.alerted .why,.think.playing.alerted .alert-mark{opacity:1}
 /* each step lights the network's layers in turn, left to right */
 @keyframes lit{0%,100%{opacity:.22}30%{opacity:1}}
-@keyframes glow{0%,100%{filter:none}30%{filter:brightness(1.6) drop-shadow(0 0 4px #b99cff)}}
+@keyframes glow{30%{filter:brightness(1.6) drop-shadow(0 0 4px #b99cff)}}
 .think.fire .sees svg{animation:glow .7s ease-out}
 .think.fire .l1{animation:lit .7s ease-out .15s}
 .think.fire .n1{animation:glow .7s ease-out .3s}
@@ -292,6 +292,10 @@ body[data-at="0"] .rail{opacity:0}
 .think.fire .n2{animation:glow .7s ease-out .6s}
 .think.fire .l3{animation:lit .7s ease-out .75s}
 .think.fire .n3{animation:glow .8s ease-out .9s}
+/* the output circle glows with the risk it gives, and turns amber once it has alerted */
+.brain .n3{filter:brightness(1) drop-shadow(0 0 calc(2px + var(--risk,0)*70px) rgba(185,156,255,.9));transition:filter .6s ease}
+.think.alerted .n3{filter:brightness(1) drop-shadow(0 0 calc(2px + var(--risk,0)*70px) rgba(255,180,84,.9))}
+.think.alerted .n3 circle{fill:var(--alert);transition:fill .4s ease}
 
 /* ── 9. A fair test: the order of events, with the rule fixed before the data ── */
 .trial{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
@@ -1244,6 +1248,7 @@ body.presenter .pnav{display:flex}
     var p = n < 0 ? 0 : P[n] * 100;
     think.querySelector(".now-pct").textContent = p < 10 ? p.toFixed(1) : Math.round(p);
     think.classList.toggle("alerted", n >= 0 && m >= +think.dataset.alert);
+    think.style.setProperty("--risk", n < 0 ? 0 : P[n]);
   }
   function zoomOut(n) {
     var t0 = performance.now();
