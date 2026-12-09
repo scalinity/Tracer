@@ -114,6 +114,21 @@ const { chromium } = require(PLAYWRIGHT);
     await ctx.close();
   }
 
+  // R plays the slide on show again from its start: the title's run-of-show strip, drawn by 3 s, draws again.
+  {
+    const rctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const rp = await rctx.newPage();
+    const r = out.replay = { errors: [] };
+    watch(rp, r.errors);
+    await rp.goto(BASE + "/talk/index.html#0", { waitUntil: "load" });
+    await rp.waitForTimeout(3600);
+    const at = () => rp.evaluate(() => { const a = document.querySelector(".slide.on .show").getAnimations()[0]; return a ? Math.round(a.currentTime) : null; });
+    r.before = await at();
+    await rp.keyboard.press("r");
+    r.after = await at();
+    await rctx.close();
+  }
+
   // The presenter's keys, on a laptop whose system setting is light: the deck still opens dark.
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: "light", reducedMotion: "reduce" });
   const page = await ctx.newPage();
@@ -387,6 +402,13 @@ def test_every_slide_fits_and_reads_from_the_back_of_the_room(browser_result):
                 assert s["smallest"] >= SMALLEST_PX, (where, "a line of text is too small to read projected", s)
             if i in SYNTHETIC:
                 assert s["caveatOnScreen"], (where, "the synthetic-data caveat is not on screen")
+
+
+def test_r_replays_the_slide_on_show(browser_result):
+    r = browser_result["replay"]
+    assert r["errors"] == [], r["errors"]
+    assert r["before"] is not None and r["before"] >= 2900, ("the title's strip had finished drawing", r)
+    assert r["after"] is not None and r["after"] < 500, ("R drew it again from its start", r)
 
 
 def test_the_presenter_keys_work(browser_result):
