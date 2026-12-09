@@ -371,6 +371,12 @@ body[data-at="0"] .rail{opacity:0}
 /* Slide 0: the run of show plays out in the order of the talk. */
 .slide.on .show{animation:draw 2.4s cubic-bezier(.45,0,.25,1) .6s both}
 
+/* Slide 2: once the window has run out, the share of errors before testing fills its ring. */
+@keyframes fade{from{opacity:0}}
+@keyframes arc{from{stroke-dashoffset:62}}
+.slide.on .pct .v{animation:arc 1.4s cubic-bezier(.3,.6,.3,1) 2.4s both}
+.slide.on .pct b{animation:fade .5s ease 2.8s both}
+
 
 /* ── controls, shown while the mouse moves ── */
 .chrome{position:fixed;right:calc(var(--u)*1.6);top:calc(var(--u)*1.4);display:flex;gap:6px;opacity:0;transition:opacity .15s ease;z-index:5}
