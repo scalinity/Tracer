@@ -679,6 +679,13 @@ The history holds the design documents, system map and milestone submissions (Oc
 - **Went wrong:** two tests fix the number of prepared answers at 12; both now say 13.
 - **Assumed:** Daniel gives the answer, since slide 4 and its video are Daniel's part, which leaves Karissa's material unchanged.
 
+### Dec 9 · Final talk · A slide on how the model grew, and the v3 proposal (this pull request)
+
+- **Agent:** added slide 10, "From a formula to a network" (Daniel, 9:55 to 10:45). It shows three versions as one pipeline: v1, the survival model, a formula written by hand that judges one specimen at a time (13.6 minutes of warning on the fresh weeks); v2, TracerNet, the neural network that reads the whole lab (23.3); and v3, proposed and drawn as a dashed plan, not built for lack of GPU time. Questions now run 12:30 to 15:00 and the later slides move down one. Two prepared answers cover how the network was built (the data, the design, training on HiPerGator with three copies of 95 to 101 minutes each on one B200, and the test) and what v3 would change. The v3 design (draft 2, November 16) is committed as `docs/neural/v3-proposal.md`, its status set to designed, not built. Daniel now speaks 677 words and Karissa 580, 54 and 46 percent, with eight changes of speaker as before.
+- **Daniel:** asked for the talk to show how v2 was made, the proposed v3, and how the model went from a statistical model to a neural network, since audiences ask how the network was put together; chose a new slide after the result, and publishing the v3 design as a proposal.
+- **Went wrong:** the v3 card's first title, "Designed, not built", wrapped at laptop width and pushed its drawing out of line with the other two; it now reads "Proposed", with "Not built: needs GPU time" beneath.
+- **Assumed:** the slide is Daniel's, so Karissa's lines stay as they were and only Karissa's slide numbers change (limits 11, take-home 12). Its 50 seconds come from questions. Its beat joins the title strip's Test group rather than adding a label. The design's unverified scratch figure (its section 1.3) is not shown.
+
 ## The Claude API jobs
 
 The dataset jobs (D4 to J2) call `claude-haiku-5-5` at low effort with thinking off. The demo's specimen stories (J3) and search briefs (J4) call `claude-sonnet-5-5`, the model for text a person reads. The reply must match a JSON schema, so replies parse and retries stay rare. Bulk jobs run through the Batch API at half price, and every call is logged to `data/claude/usage.jsonl` (kept local). The order for each job is a token count, a pilot, then the batch, and a job's estimate must be under the plan's gate before it starts.
