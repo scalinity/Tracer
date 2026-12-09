@@ -270,7 +270,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
   .speaker-name{font-size:11pt}
   .speaker-meta{font-size:9pt}
   .after{padding:0;border:0;margin-top:14pt}
-  .beat{display:grid;grid-template-columns:2.3in minmax(0,1fr);column-gap:14pt;align-items:start;padding:8pt 0 0;margin-top:12pt;border:0;border-top:1.5pt solid var(--ink)}
+  .beat{display:grid;grid-template-columns:2.3in minmax(0,1fr);column-gap:14pt;align-items:start;padding:8pt 0 0;margin-top:12pt;border:0;border-top:1.5pt solid var(--ink);break-inside:avoid-page;page-break-inside:avoid}
   .beat > .block{grid-column:2}
   .beat-head + .block{margin-top:0}
   .thumb{margin-top:5pt;max-width:none}
@@ -287,7 +287,8 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
   .chip{padding:0;border:0;background:none;font:700 10pt/1.4 var(--sans)}
   .tag-hands{border:0;padding:0;font-style:italic}
   .screen{margin-top:4pt;font-size:9.5pt}
-  .block{margin-top:9pt;padding-left:9pt;border-left:1pt solid var(--hair);break-inside:avoid;page-break-inside:avoid}
+  .block{margin-top:9pt;padding-left:9pt;border-left:2.5pt solid var(--c);break-inside:avoid;page-break-inside:avoid}
+  .block.notes{border-left-width:1pt}
   .block .who{font:700 10.5pt/1.3 var(--sans);margin-bottom:2pt;break-after:avoid}
   .line{font:400 12pt/1.45 var(--serif);max-width:none}
   .line + .line{margin-top:5pt}
@@ -380,7 +381,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <h2 class="beat-name t-beat" id="beat-0-name">Title</h2>
 <p class="beat-who t-meta"><span class="room">The room is: settling in</span></p>
 <figure class="thumb"><img src="thumbs/slide-00.jpg" alt="Slide 0: Title" width="640" height="360" decoding="async"></figure>
-<p class="screen t-small"><span class="screen-label">On screen</span> Tracer, with a scan dot and a dotted line running off into silence. Tracer warns the lab when a specimen goes quiet. Daniel Escalante and Karissa Kocourek, CAI 5724, December 9. Under the title, a strip of the talk's beats in order, each as long as its minutes and colored by its speaker, so the even split shows at a glance.</p>
+<p class="screen t-small"><span class="screen-label">On screen</span> Tracer, with a scan dot and a dotted line running off into silence. Tracer warns the lab when a specimen goes quiet. Daniel Escalante and Karissa Kocourek, CAI 5724, December 9. Under the title, a strip of the talk's beats in order, each as long as its minutes and colored by its speaker, so the split between the two speakers shows at a glance.</p>
 </header>
 <div class="block notes">
 <p class="who t-label">Notes</p>
@@ -456,7 +457,7 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <p class="line">Here's one specimen in our 3D demo. The white capsule is where the tube really is. The glow is where Tracer thinks it is, because Tracer never sees the tube itself. The clock at the bottom counts minutes since it left the ward, and the bar is the risk that it misses its two-hour deadline.</p>
 <p class="line sd">[Point at the bar as it climbs. The alert fires about 27 seconds in; say the next part once it shows.]</p>
 <p class="line">The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes of silence the risk crosses the line, and Tracer raises the alert: check the tube station. That's ninety-five minutes before the deadline. Someone finds it, and it's scanned in at sixty-eight minutes, well inside its window. That alert is TracerNet's own, on synthetic data.</p>
-<p class="line sd">[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame.]</p>
+<p class="line sd">[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame. If asked why the small dial reads 72: it counts minutes since the tube left the ward, so it keeps going after the scan at 68.]</p>
 </div>
 </section>
 
@@ -561,8 +562,8 @@ td:first-child{font-variant-numeric:tabular-nums;color:var(--ink-mute);width:4.5
 <h2 class="beat-name t-beat" id="beat-10-name">From formula to network</h2>
 <p class="beat-who t-meta"><span class="who-list"><span class="chip" data-chip="Daniel">Daniel</span></span><span class="room">The room is: listening</span></p>
 <figure class="thumb"><img src="thumbs/slide-10.jpg" alt="Slide 10: From formula to network" width="640" height="360" decoding="async"></figure>
-<p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> Version one followed a formula we wrote. Version two learned its own patterns from thousands of practice lab weeks. Version three is designed, and needs more computer time to train.</p>
-<p class="screen t-small"><span class="screen-label">On screen</span> &quot;From a formula to a network.&quot; Three versions in a row. v1, a formula: one tube at a time, 13.6 minutes of warning. v2, a neural network: it reads the whole lab, 23.3 minutes. v3, proposed and drawn as a dashed plan: every waiting tube judged at once; not built, since it needs more GPU time.</p>
+<p class="plain-box"><span class="plain-label">In plain terms, on the slide</span> Version one followed a formula we wrote. Version two learned its own patterns from thousands of practice lab weeks. Version three is designed, not yet trained.</p>
+<p class="screen t-small"><span class="screen-label">On screen</span> &quot;From a formula to a network.&quot; Three versions in a row. v1, a formula: one tube at a time, 13.6 minutes of warning. v2, a neural network: it reads the whole lab, 23.3 minutes of warning. v3, proposed and drawn as a dashed plan: every waiting tube judged at once; not built, since it needs more GPU time.</p>
 </header>
 <div class="block" data-who="Daniel">
 <p class="who t-label">Daniel</p>

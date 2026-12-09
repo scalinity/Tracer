@@ -215,16 +215,17 @@ body[data-at="0"] .rail{opacity:0}
 .pipe .out{display:grid;row-gap:calc(var(--u)*1.1);align-self:center}
 .pipe .out svg{display:block;width:100%;height:auto}
 .pipe .t .sc{color:var(--scan);font-weight:inherit} .pipe .t .tr{color:var(--infer);font-weight:inherit}
-/* Slide 10: the same pipeline, its counter read as a version, and the unbuilt third drawn as a dashed plan. */
+/* ── 10. From a formula to a network: the same pipeline, its counter read as a version, and the unbuilt third drawn as a dashed plan ── */
 .ver .t::before{content:"v" counter(s);width:auto;padding:0 .5em;border-radius:99px}
 .ver>li{grid-template-rows:auto 1fr auto}
-.ver>li.plan{background:transparent;outline:2px dashed var(--edge);outline-offset:-2px}
+.ver>li.plan{background:transparent;outline:2px dashed rgba(158,168,194,.55);outline-offset:-2px}
 .ver .more{display:grid;row-gap:calc(var(--u)*.5)}
 .ver .sub{margin:0;font:400 calc(var(--u)*2)/1.3 var(--ui);color:var(--lede)}
 .ver .stat{margin:0;font:600 calc(var(--u)*3.6)/1.05 var(--ui);letter-spacing:-.01em;color:var(--text)}
 .ver .stat small{font-size:.5em;font-weight:500;color:var(--lede)}
 .ver .stat.hi{color:var(--infer)}
-.ver .stat.todo{font:500 calc(var(--u)*2)/1.3 var(--ui);color:var(--mute)}
+.ver>li:nth-child(2){box-shadow:0 0 calc(var(--u)*3) rgba(185,156,255,.18),inset 0 0 0 1px rgba(185,156,255,.45)}  /* the result, in slide 9's TracerNet violet */
+.ver .stat.todo{display:flex;align-items:flex-end;min-height:calc(var(--u)*3.78);font:500 calc(var(--u)*2)/1.3 var(--ui);color:var(--mute)}  /* as tall as a 3.6u number line, so all three cards align */
 .vary{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(var(--u)*4);width:100%}
 .vary>div{display:grid;row-gap:calc(var(--u)*.8)}
 .vary .k{font:500 calc(var(--u)*2.1)/1.2 var(--ui);color:var(--lede)}
@@ -282,14 +283,14 @@ body[data-at="0"] .rail{opacity:0}
 .val{font:600 calc(var(--u)*4.6)/1 var(--ui);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .bar-row.top .val{color:var(--infer)}
 
-/* ── 10. Limits: four things Tracer cannot say yet, and what comes next ── */
+/* ── 11. Limits: four things Tracer cannot say yet, and what comes next ── */
 .s10{gap:calc(var(--u)*2)}
 .limits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:calc(var(--u)*3);width:100%}
 .limits li{display:grid;align-content:start;row-gap:calc(var(--u)*1.4);font:500 calc(var(--u)*2.4)/1.18 var(--ui);text-wrap:balance}
 .limits svg{width:100%;height:auto;border-radius:calc(var(--u)*1.4);background:var(--bench)}
 .next{display:flex;align-items:center;gap:calc(var(--u)*1);font:600 calc(var(--u)*2.7)/1.2 var(--ui);color:var(--ok)}
 
-/* ── 11. What we would tell a lab: one line from each speaker ── */
+/* ── 12. What we would tell a lab: one line from each speaker ── */
 .s11{gap:calc(var(--u)*1.8)}
 .home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--u)*3);width:100%}
 .home li{display:grid;align-content:start;row-gap:calc(var(--u)*1.1);padding:calc(var(--u)*1.8) calc(var(--u)*2.2) calc(var(--u)*2);border-radius:calc(var(--u)*1.6);background:var(--bench);box-shadow:inset 0 calc(var(--u)*.4) 0 var(--c)}
@@ -299,7 +300,7 @@ body[data-at="0"] .rail{opacity:0}
 .home .say{font:600 calc(var(--u)*3.2)/1.15 var(--ui);letter-spacing:-.018em;text-wrap:balance}
 .but{display:flex;align-items:center;gap:calc(var(--u)*1);font:400 calc(var(--u)*2.2)/1.3 var(--ui);color:var(--lede)}
 
-/* ── 12. Questions: the phone page's code and where everything lives ── */
+/* ── 13. Questions: the phone page's code and where everything lives ── */
 .s12{display:grid;grid-template-columns:calc(var(--u)*29) minmax(0,1fr);column-gap:calc(var(--u)*6);align-items:center;align-content:center}
 .addrs{display:grid;row-gap:calc(var(--u)*2.6)}
 .addrs dt{display:flex;align-items:center;gap:.5em;font:600 calc(var(--u)*2.6)/1.2 var(--ui)}
@@ -607,7 +608,7 @@ body.presenter .pnav{display:flex}
   </div>
   <div class="plain"><span class="tag">In plain terms</span><p class="legend"><span>The white capsule is the real tube.</span> <span>The glow is Tracer's best guess of where it is.</span> <span>The bar is the risk that it arrives too late.</span></p></div>
   <div class="foot"><span class="who d">Daniel</span><span class="beat">Watch it work</span><span class="caveat">Synthetic data, no clinical review.</span></div>
-  <aside class="notes-src"><p class="who">Daniel</p><p>Here's one specimen in our 3D demo. The white capsule is where the tube really is. The glow is where Tracer thinks it is, because Tracer never sees the tube itself. The clock at the bottom counts minutes since it left the ward, and the bar is the risk that it misses its two-hour deadline.</p><p><em>[Point at the bar as it climbs. The alert fires about 27 seconds in; say the next part once it shows.]</em></p><p>The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes of silence the risk crosses the line, and Tracer raises the alert: check the tube station. That's ninety-five minutes before the deadline. Someone finds it, and it's scanned in at sixty-eight minutes, well inside its window. That alert is TracerNet's own, on synthetic data.</p><p><em>[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame.]</em></p></aside>
+  <aside class="notes-src"><p class="who">Daniel</p><p>Here's one specimen in our 3D demo. The white capsule is where the tube really is. The glow is where Tracer thinks it is, because Tracer never sees the tube itself. The clock at the bottom counts minutes since it left the ward, and the bar is the risk that it misses its two-hour deadline.</p><p><em>[Point at the bar as it climbs. The alert fires about 27 seconds in; say the next part once it shows.]</em></p><p>The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes of silence the risk crosses the line, and Tracer raises the alert: check the tube station. That's ninety-five minutes before the deadline. Someone finds it, and it's scanned in at sixty-eight minutes, well inside its window. That alert is TracerNet's own, on synthetic data.</p><p><em>[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame. If asked why the small dial reads 72: it counts minutes since the tube left the ward, so it keeps going after the scan at 68.]</em></p></aside>
 </section>
 
 <!-- 5 -->
@@ -764,7 +765,7 @@ body.presenter .pnav{display:flex}
           <path d="M14 14C78 14 98 60 210 62" fill="none" stroke="#9ea8c2" stroke-width="3.5" stroke-linecap="round"/>
           <circle cx="104" cy="37" r="12" fill="#eef2fa" opacity=".14"/><rect x="95.5" y="33" width="17" height="8" rx="4" fill="#eef2fa"/>
         </svg>
-        <div class="more"><p class="sub">One tube at a time</p><p class="stat">13.6 <small>min</small></p></div>
+        <div class="more"><p class="sub">One tube at a time</p><p class="stat">13.6 <small>min warning</small></p></div>
       </li>
       <li>
         <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -775,7 +776,7 @@ body.presenter .pnav{display:flex}
           <g fill="#b99cff"><circle cx="92" cy="18" r="5.5"/><circle cx="92" cy="39" r="5.5"/><circle cx="92" cy="60" r="5.5"/><circle cx="146" cy="26" r="5.5"/><circle cx="146" cy="52" r="5.5"/></g>
           <circle cx="198" cy="39" r="9" fill="#121829" stroke="#b99cff" stroke-width="3"/>
         </svg>
-        <div class="more"><p class="sub">Reads the whole lab</p><p class="stat hi">23.3 <small>min</small></p></div>
+        <div class="more"><p class="sub">Reads the whole lab</p><p class="stat hi">23.3 <small>min warning</small></p></div>
       </li>
       <li class="plan">
         <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -784,7 +785,7 @@ body.presenter .pnav{display:flex}
           <g fill="none" stroke="#9ea8c2" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="8" width="16" height="8" rx="4"/><rect x="28" y="8" width="16" height="8" rx="4"/><rect x="6" y="24" width="16" height="8" rx="4"/><rect x="28" y="24" width="16" height="8" rx="4"/><rect x="6" y="40" width="16" height="8" rx="4"/><rect x="28" y="40" width="16" height="8" rx="4"/><rect x="6" y="56" width="16" height="8" rx="4"/><rect x="28" y="56" width="16" height="8" rx="4"/></g>
           <path d="M52 39H76M148 39H166" fill="none" stroke="#9ea8c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
           <rect x="80" y="10" width="64" height="58" rx="12" fill="none" stroke="#9ea8c2" stroke-width="2.4" stroke-dasharray="6 6"/>
-          <g fill="none" stroke="#9ea8c2" stroke-width="2" stroke-dasharray="3 3"><circle cx="100" cy="28" r="5"/><circle cx="124" cy="28" r="5"/><circle cx="100" cy="50" r="5"/><circle cx="124" cy="50" r="5"/></g>
+          <g fill="none" stroke="#9ea8c2" stroke-width="2.2"><circle cx="100" cy="28" r="5"/><circle cx="124" cy="28" r="5"/><circle cx="100" cy="50" r="5"/><circle cx="124" cy="50" r="5"/></g>
           <g fill="none" stroke="#9ea8c2" stroke-width="2"><circle cx="186" cy="12" r="5"/><circle cx="186" cy="30" r="5"/><circle cx="186" cy="48" r="5"/><circle cx="186" cy="66" r="5"/></g>
           <path d="M198 12h14M198 30h9M198 48h17M198 66h6" fill="none" stroke="#9ea8c2" stroke-width="3" stroke-linecap="round"/>
         </svg>
@@ -792,7 +793,7 @@ body.presenter .pnav{display:flex}
       </li>
     </ol>
   </div>
-  <div class="plain"><span class="tag">In plain terms</span><p>Version one followed a formula we wrote. Version two learned its own patterns from thousands of practice lab weeks. Version three is designed, and needs more computer time to train.</p></div>
+  <div class="plain"><span class="tag">In plain terms</span><p>Version one followed a formula we wrote. Version two learned its own patterns from thousands of practice lab weeks. Version three is designed, not yet trained.</p></div>
   <div class="foot"><span class="who d">Daniel</span><span class="beat">From formula to network</span><span class="caveat">Synthetic data, no clinical review.</span></div>
   <aside class="notes-src"><p class="who">Daniel</p><p>How did a formula become a neural network? Version one was a statistical model: a survival formula we wrote by hand, with a few numbers fitted from data. It judges one tube at a time, by how long it's been quiet. Version two, TracerNet, learns its own patterns from those simulated lab weeks, and it reads the whole lab. That's where the extra ten minutes of warning came from. Version three is designed but not built: training it takes more GPU time than we had. It would read the lab's recent scans, judge every waiting tube together, and give each lab an alert budget sized to its staff.</p><p><em>[About 110 words.]</em></p></aside>
 </section>

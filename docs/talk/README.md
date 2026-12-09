@@ -91,7 +91,7 @@ Words in brackets are stage directions, not lines. Both speakers' lines are writ
 
 ### Slide 0 · Title · on screen before the clock starts
 
-**Screen:** Tracer, with a scan dot and a dotted line running off into silence. Tracer warns the lab when a specimen goes quiet. Daniel Escalante and Karissa Kocourek, CAI 5724, December 9. Under the title, a strip of the talk's beats in order, each as long as its minutes and colored by its speaker, so the even split shows at a glance.
+**Screen:** Tracer, with a scan dot and a dotted line running off into silence. Tracer warns the lab when a specimen goes quiet. Daniel Escalante and Karissa Kocourek, CAI 5724, December 9. Under the title, a strip of the talk's beats in order, each as long as its minutes and colored by its speaker, so the split between the two speakers shows at a glance.
 
 **Notes:** Nothing is said. Karissa starts when the instructor hands over.
 
@@ -149,7 +149,7 @@ Here's one specimen in our 3D demo. The white capsule is where the tube really i
 
 The tube gets stuck at a tube station, and no scan comes. At twenty-five minutes of silence the risk crosses the line, and Tracer raises the alert: check the tube station. That's ninety-five minutes before the deadline. Someone finds it, and it's scanned in at sixty-eight minutes, well inside its window. That alert is TracerNet's own, on synthetic data.
 
-[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame.]
+[About 115 words. The video starts by itself when the slide opens; the end card shows at about 51 seconds and holds on its last frame. If asked why the small dial reads 72: it counts minutes since the tube left the ward, so it keeps going after the scan at 68.]
 
 ### Slide 5 · Beat Tracer · 3:40 to 6:10 · Daniel, then Karissa · hands-on
 
@@ -227,9 +227,9 @@ So, does it work? We measured what a lab would actually feel: minutes of warning
 
 ### Slide 10 · From formula to network · 9:55 to 10:45 · Daniel
 
-**Screen:** "From a formula to a network." Three versions in a row. v1, a formula: one tube at a time, 13.6 minutes of warning. v2, a neural network: it reads the whole lab, 23.3 minutes. v3, proposed and drawn as a dashed plan: every waiting tube judged at once; not built, since it needs more GPU time.
+**Screen:** "From a formula to a network." Three versions in a row. v1, a formula: one tube at a time, 13.6 minutes of warning. v2, a neural network: it reads the whole lab, 23.3 minutes of warning. v3, proposed and drawn as a dashed plan: every waiting tube judged at once; not built, since it needs more GPU time.
 
-**In plain terms:** Version one followed a formula we wrote. Version two learned its own patterns from thousands of practice lab weeks. Version three is designed, and needs more computer time to train.
+**In plain terms:** Version one followed a formula we wrote. Version two learned its own patterns from thousands of practice lab weeks. Version three is designed, not yet trained.
 
 **Daniel:**
 
