@@ -583,7 +583,7 @@ body.presenter .pnav{display:flex}
 
 @media (prefers-reduced-motion: reduce){
   .slide,.slide.on{transition:opacity .15s linear,visibility 0s}
-  .slide *{animation:none !important}
+  .slide *,.slide *::before,.slide *::after{animation:none !important}
 }
 /* A phone held upright: every visual stacks into one column. */
 @media (max-aspect-ratio: 4/5){
@@ -666,7 +666,7 @@ body.presenter .pnav{display:flex}
   .slide{position:relative;inset:auto;width:1920px;height:1080px;--u:19.2px !important;opacity:1 !important;visibility:visible !important;transition:none;
     overflow:hidden;break-after:page;break-inside:avoid}
   .slide:last-of-type{break-after:auto}
-  .slide *{animation:none !important;transition:none !important}
+  .slide *,.slide *::before,.slide *::after{animation:none !important;transition:none !important}
   .slide:has(.phone){--ph:calc(var(--u)*46.85)}
   .chrome,.rail,.notes,.count{display:none !important}
   .clip,.game{display:none}
