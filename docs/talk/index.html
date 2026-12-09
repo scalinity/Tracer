@@ -564,6 +564,11 @@ body[data-at="0"] .rail{opacity:0}
 .slide.on .inputs:not(.sees) circle[fill="#8fe8a8"]{animation:landed .25s ease calc(.9s + var(--i)*.09s) both}
 .slide.on .inputs:not(.sees) circle[opacity=".28"]{animation:breathe 2.4s ease-in-out 2s infinite}
 
+/* Slide 0: the lanes under the run of show (drawn by lanesRun). */
+.lanes{position:absolute;left:0;width:100%;height:0;pointer-events:none;opacity:.85}  /* sized by lanesRun to the band above the rail */
+@media (max-aspect-ratio: 4/5){.lanes{display:none}}
+@media print{.lanes{display:none}}
+
 
 /* ── controls, shown while the mouse moves ── */
 .chrome{position:fixed;right:calc(var(--u)*1.6);top:calc(var(--u)*1.4);display:flex;gap:6px;opacity:0;transition:opacity .15s ease;z-index:5}
@@ -744,6 +749,7 @@ body.presenter .pnav{display:flex}
     <li style="--t:155"><span class="segs"><i class="k" style="--t:45"></i><i class="d" style="--t:60"></i><i class="d" style="--t:50"></i></span><span class="part">Test</span></li>
     <li style="--t:150"><span class="segs"><i class="k" style="--t:60"></i><i class="dk" style="--t:45"></i><i class="dk" style="--t:45"></i></span><span class="part">Limits, Q&amp;A</span></li>
   </ol>
+    <canvas class="lanes" aria-hidden="true"></canvas>
   <div class="foot"></div>
   <aside class="notes-src"><p>Nothing is said. Karissa starts when the instructor hands over.</p></aside>
 </section>
@@ -1316,11 +1322,68 @@ body.presenter .pnav{display:flex}
       if (!done) countFrame = requestAnimationFrame(frame);
     })(t0);
   }
+  /* The title's lower band: specimens run right on faint lanes and turn green as they arrive. Every 7 seconds one
+     stops: its silence runs on in violet, an amber ring calls for it, and it turns green when found. It runs only
+     while the title shows; without motion, and before the title first shows, it holds one still frame. */
+  var lanes = document.querySelector(".lanes"), LANES_AT = lanes ? slides.indexOf(lanes.closest(".slide")) : -1, lanesFrame = 0;
+  function lanesRun(on) {
+    cancelAnimationFrame(lanesFrame);
+    if (!lanes) return;
+    var slide = lanes.closest(".slide"), sr = slide.getBoundingClientRect(), u = Math.min(window.innerWidth / 100, window.innerHeight * .0178);
+    var rail = document.querySelector(".rail"), floor = rail && rail.offsetHeight ? rail.getBoundingClientRect().top - sr.top : sr.height;
+    var show = slide.querySelector(".show"), top = show.offsetTop + show.offsetHeight + 1.5 * u, w = sr.width, h = floor - top - 1.5 * u, dpr = window.devicePixelRatio || 1;
+    if (h < 6 * u) { lanes.style.visibility = "hidden"; return; }
+    lanes.style.visibility = ""; lanes.style.top = top + "px"; lanes.style.height = h + "px";
+    lanes.width = Math.round(w * dpr); lanes.height = Math.round(h * dpr);
+    var g = lanes.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var seed = 7, rnd = function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+    var L = 5, r = Math.max(1.5, u * .3), dots = [], next = [], stallAt = 2.5, t = 0;
+    for (var i = 0; i < L; i++) next[i] = rnd() * 2;
+    function tick(dt) {
+      t += dt;
+      for (var i = 0; i < L; i++) if (t >= next[i]) { dots.push({ lane: i, x: -2 * r, v: w / (6 + rnd() * 4), at: -1 }); next[i] = t + 1.1 + rnd() * 2.4; }
+      if (t >= stallAt) {
+        var free = dots.filter(function (d) { return d.at < 0 && d.x > w * .22 && d.x < w * .55; });
+        if (free.length) { free[Math.floor(rnd() * free.length)].at = t; stallAt = t + 7; } else stallAt = t + .2;
+      }
+      dots.forEach(function (d) { if (d.at < 0) d.x += d.v * dt; });
+      dots = dots.filter(function (d) { return d.at < 0 ? d.x < w + 2 * r : t - d.at < 5.2; });
+    }
+    function draw() {
+      g.clearRect(0, 0, w, h);
+      for (var i = 0; i < L; i++) { g.globalAlpha = .05; g.fillStyle = "#eef2fa"; g.fillRect(0, h * (i + .5) / L - .5, w, 1); }
+      dots.forEach(function (d) {
+        var y = h * (d.lane + .5) / L;
+        if (d.at >= 0) {
+          var age = t - d.at, found = age > 4, gone = age > 4.4 ? Math.max(0, 1 - (age - 4.4) / .8) : 1, run = Math.min(age * d.v * .9, w * .3);
+          g.globalAlpha = .75 * (found ? Math.max(0, 1 - (age - 4) / .6) : 1); g.fillStyle = "#b99cff";
+          for (var x = d.x + 3.2 * r; x < d.x + run; x += 3.2 * r) { g.beginPath(); g.arc(x, y, r * .7, 0, 7); g.fill(); }
+          if (age > 1.6 && !found) {
+            var ph = (age - 1.6) % 1.2 / 1.2;
+            g.globalAlpha = .9 * (1 - ph); g.strokeStyle = "#ffb454"; g.lineWidth = Math.max(1.5, u * .2);
+            g.beginPath(); g.arc(d.x, y, r * (2 + 2.6 * ph), 0, 7); g.stroke();
+          }
+          g.globalAlpha = .9 * gone; g.fillStyle = found ? "#8fe8a8" : "#7fe3ff";
+        } else {
+          var e = (d.x - w * .86) / (w * .14);
+          g.globalAlpha = e > 0 ? .8 * (1 - e) : .55; g.fillStyle = e > 0 ? "#8fe8a8" : "#7fe3ff";
+        }
+        g.beginPath(); g.arc(d.x, y, r, 0, 7); g.fill();
+      });
+      g.globalAlpha = 1;
+    }
+    for (var k = 0; k < 90; k++) tick(1 / 15);
+    draw();
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var last = performance.now();
+    (function frame(now) { tick(Math.min(.05, (now - last) / 1000)); last = now; draw(); lanesFrame = requestAnimationFrame(frame); })(last);
+  }
   function media() {
     if (PRESENTER || state.i === shown) return;
     shown = state.i;
     replay(shown === THINK_AT);
     countUp(shown === VALS_AT);
+    lanesRun(shown === LANES_AT);
     if (clip) {
       if (shown === CLIP_AT) {
         clip.currentTime = 0;
@@ -1394,7 +1457,7 @@ body.presenter .pnav{display:flex}
   function overflows(s) {
     var limit = s.clientHeight - parseFloat(getComputedStyle(s).paddingBottom) + 1;
     return Array.prototype.some.call(s.children, function (c) {
-      return !c.classList.contains("foot") && !c.classList.contains("notes-src") && c.offsetTop + c.offsetHeight > limit
+      return !c.classList.contains("foot") && !c.classList.contains("notes-src") && !c.classList.contains("lanes") && c.offsetTop + c.offsetHeight > limit
         || c.scrollWidth > c.clientWidth + 1;
     });
   }
@@ -1490,7 +1553,7 @@ body.presenter .pnav{display:flex}
     idle = setTimeout(function () { document.body.classList.remove("pointer"); }, 2000);
   });
   window.addEventListener("hashchange", function () { show(fromHash()); });
-  window.addEventListener("resize", function () { fit(slides[state.i]); });
+  window.addEventListener("resize", function () { fit(slides[state.i]); if (shown === LANES_AT) lanesRun(true); });  /* the canvases are sized in pixels */
   /* The slides and the presenter window send the slide and the clock; the script page sends only the clock. */
   if (chan) chan.onmessage = function (m) {
     var d = m.data;
