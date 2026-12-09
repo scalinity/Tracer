@@ -433,6 +433,34 @@ body[data-at="0"] .rail{opacity:0}
 .slide.on .weeks li:nth-child(3){animation-delay:3.2s}
 .slide.on .weeks li:nth-child(4){animation-delay:3.35s}
 
+/* Slide 7: the four inputs arrive, their wires draw into the network, its circles light layer by layer, and the
+   forecast draws, deadline, risk and all. Signals keep running down the wires; without motion they are hidden. */
+@keyframes signal{from{stroke-dashoffset:.16;opacity:1}to{stroke-dashoffset:-.84;opacity:1}}
+.wires .sig path{stroke:#e9dfff;stroke-width:3.5;stroke-dasharray:.16 .84;opacity:0}
+.net g circle{transform-box:fill-box;transform-origin:50% 50%}
+.forecast rect,.forecast .post{transform-box:fill-box;transform-origin:50% 100%}
+.slide.on .inputs li{animation:arrive .45s var(--ease) both}
+.slide.on .inputs li:nth-child(2){animation-delay:.15s}
+.slide.on .inputs li:nth-child(3){animation-delay:.3s}
+.slide.on .inputs li:nth-child(4){animation-delay:.45s}
+.slide.on .wires>path{animation:draw .9s cubic-bezier(.4,0,.2,1) .6s both}
+.slide.on .wires .sig path{animation:signal 2.6s cubic-bezier(.5,0,.5,1) 1.6s infinite}
+.slide.on .wires .sig path:nth-child(2){animation-delay:2.2s}
+.slide.on .wires .sig path:nth-child(3){animation-delay:1.9s}
+.slide.on .wires .sig path:nth-child(4){animation-delay:2.5s}
+.slide.on .net svg>path{animation:draw .6s var(--ease) 1.3s both}
+.slide.on .net g circle{animation:pop .4s var(--ease) 1.3s both}
+.slide.on .net g circle:nth-child(4),.slide.on .net g circle:nth-child(5){animation-delay:1.5s}
+.slide.on .net g circle:nth-child(6){animation-delay:1.7s}
+.slide.on .flow{animation:draw .5s var(--ease) 1.9s both}
+.slide.on .forecast .pic>path:nth-of-type(1),.slide.on .forecast .pic>path:nth-of-type(3){animation:draw 1.2s cubic-bezier(.3,.5,.3,1) 2.2s both}
+.slide.on .forecast .post{animation:rise .5s var(--ease) 2.9s both}
+.slide.on .forecast .t-dead{animation:fade .4s ease 3s both}
+.slide.on .forecast .pic>path:nth-of-type(2){animation:fade .5s ease 3.3s both}
+.slide.on .forecast rect{animation:rise .5s var(--ease) 3.5s both}
+.slide.on .forecast text:nth-of-type(3){animation:fade .4s ease 3.6s both}
+.slide.on .forecast .pic>path:nth-of-type(5),.slide.on .forecast text:nth-of-type(1){animation:fade .5s ease 3.7s both}
+
 
 /* ── controls, shown while the mouse moves ── */
 .chrome{position:fixed;right:calc(var(--u)*1.6);top:calc(var(--u)*1.4);display:flex;gap:6px;opacity:0;transition:opacity .15s ease;z-index:5}
@@ -803,7 +831,7 @@ body.presenter .pnav{display:flex}
       <li><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="32" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="42" cy="12" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="32" cy="22" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="42" cy="22" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="32" r="6.5" fill="#b99cff" opacity=".28"/><circle cx="22" cy="32" r="3.4" fill="#b99cff"/><circle cx="32" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="42" cy="32" r="3.2" fill="#8fe8a8"/><circle cx="12" cy="42" r="3.2" fill="#8fe8a8"/><circle cx="22" cy="42" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="32" cy="42" r="3.2" fill="#9ea8c2" opacity=".6"/><circle cx="42" cy="42" r="3.2" fill="#8fe8a8"/></svg>Up to 16 that left with it</li>
       <li><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M7 42C17 42 18 15 27 15s11 27 20 27z" fill="#9ea8c2" opacity=".35"/><path d="M7 42C17 42 18 15 27 15s11 27 20 27" fill="none" stroke="#c7cee0" stroke-width="2.2" stroke-linecap="round"/></svg>This lab's usual trips</li>
     </ul>
-    <svg class="wires" viewBox="0 0 80 252" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27C46 27 36 118 80 122"/><path d="M0 93C40 93 42 122 80 124.5"/><path d="M0 159C40 159 42 130 80 127.5"/><path d="M0 225C46 225 36 134 80 130"/></svg>
+    <svg class="wires" viewBox="0 0 80 252" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27C46 27 36 118 80 122"/><path d="M0 93C40 93 42 122 80 124.5"/><path d="M0 159C40 159 42 130 80 127.5"/><path d="M0 225C46 225 36 134 80 130"/><g class="sig"><path pathLength="1" d="M0 27C46 27 36 118 80 122"/><path pathLength="1" d="M0 93C40 93 42 122 80 124.5"/><path pathLength="1" d="M0 159C40 159 42 130 80 127.5"/><path pathLength="1" d="M0 225C46 225 36 134 80 130"/></g></svg>
     <p class="net"><svg viewBox="0 0 115 115" aria-hidden="true">
       <circle cx="57.5" cy="57.5" r="55" fill="#121829" stroke="#b99cff" stroke-width="2.5"/>
       <path d="M32 34 57.5 45 83 57.5M32 57.5 57.5 45M32 57.5 57.5 70 83 57.5M32 81 57.5 70M32 34 57.5 70M32 81 57.5 45" fill="none" stroke="#b99cff" stroke-width="1.8" opacity=".55"/>
