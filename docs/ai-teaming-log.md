@@ -693,6 +693,13 @@ The history holds the design documents, system map and milestone submissions (Oc
 - **Went wrong:** the video's held last frame shows the "minutes since it left the ward" dial at 72 after the scan at 68. The dial is right, since it keeps counting once the risk clock stops, and re-rendering the video on the day would move the cues the script is timed to, so slide 4's note carries the answer instead. Neither reviewer could write a report file (the harness refuses report files from subagents), so their reports were taken from their final messages.
 - **Assumed:** Karissa's lines and prepared answers stay as they were; they were checked word for word against the version before the new slide.
 
+### Dec 9 · Final talk · The title's dotted line draws again every 8 seconds (this pull request)
+
+- **Agent:** slide 0's dotted line drew once, when the slide first turned on, so a screen share started after that showed a still title. It now runs an 8-second loop: it draws in about 2.2 seconds as before, holds, fades over about 0.6 seconds and draws again. The other slides' motion is unchanged, and reduced motion and print still show the line drawn and still. Frames at 0.6, 1.5, 3.5, 7.5, 8.6 and 11.5 seconds, at 1440 by 900 and 390 by 844, show the draw, the hold, the fade and the second draw; `tests/test_talk.py`, `tests/test_talk_browser.py` and `tests/test_no_key_in_site.py` pass (37).
+- **Daniel:** asked for the title's animation to be playing when the screen share starts, by a key such as S or a repeating pulse; approved the loop after a preview.
+- **Went wrong:** the preview opened from disk failed with ERR_ACCESS_DENIED, since Chrome on this Mac has no permission to read `~/Documents`; served from `docs/` on localhost it opened. The offline backup in `docs/talk/README.md` already serves the copy before opening it.
+- **Assumed:** S stays the talk clock's key, since a second meaning would reset the clock whenever the title replayed; the loop needs no key.
+
 ## The Claude API jobs
 
 The dataset jobs (D4 to J2) call `claude-haiku-5-5` at low effort with thinking off. The demo's specimen stories (J3) and search briefs (J4) call `claude-sonnet-5-5`, the model for text a person reads. The reply must match a JSON schema, so replies parse and retries stay rare. Bulk jobs run through the Batch API at half price, and every call is logged to `data/claude/usage.jsonl` (kept local). The order for each job is a token count, a pilot, then the batch, and a job's estimate must be under the plan's gate before it starts.

@@ -308,12 +308,14 @@ body[data-at="0"] .rail{opacity:0}
 .addrs dd{margin-top:calc(var(--u)*.3)}
 .addrs a{font:500 calc(var(--u)*1.95)/1.3 var(--mono);color:var(--lede);text-decoration:none;white-space:nowrap;pointer-events:none}
 
-/* ── motion: only where time is the subject. A line of silence draws, a window runs out, bars grow. ── */
+/* ── motion: only where time is the subject. A line of silence draws, a window runs out, bars grow. The title's
+   silence draws again every 8 seconds, so it is moving whenever the screen share starts. ── */
 @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes redraw{0%{clip-path:inset(0 100% 0 0)}27%,88%{clip-path:inset(0 0 0 0);opacity:1}96%,100%{clip-path:inset(0 0 0 0);opacity:0}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes arrive{from{opacity:0;transform:translateY(calc(var(--u)*.6))}}
 @keyframes arrive-mark{from{opacity:0;transform:translateX(-50%) translateY(calc(var(--u)*.6))}}
-.slide.on .trail b{animation:draw 2.2s var(--ease) .15s both}
+.slide.on .trail b{animation:redraw 8s var(--ease) .15s infinite both}
 .slide.on .quiet .line{animation:draw 1.8s cubic-bezier(.3,.5,.3,1) .15s both}
 .slide.on .quiet .mark{animation:arrive-mark .45s var(--ease) both}
 .slide.on .quiet .mark:nth-of-type(1){animation-delay:.5s}
